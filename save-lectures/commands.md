@@ -9,4 +9,13 @@ python grab_5.py urls.txt --selector "div.page__content:has(article.article)" --
 python grab_5.py urls.txt --selector "div.page__content:has(article.article)" --scroll-pause 0.15 --delay 0 --force
 
 
+
+
 python grab_5.py urls.txt --selector "div.page__content:has(article.article)" --login --force --scroll-pause 0.15 --delay 0
+
+
+
+
+start chrome --user-data-dir="%cd%\chrome-profile" "https://javarush.com/login"
+
+python grab_5.py urls.txt --selector "div.page__content:has(article.article)" --force --scroll-pause 0.15 --delay 0
