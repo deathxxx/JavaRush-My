@@ -1,0 +1,29 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.hitechrush.javarush">
+        <taskRunDebug implementation="com.homework.plugin.service.WebTaskRunDebugService"/>
+        <pluginPlatform implementation="com.homework.plugin.service.WebPluginPlatformService"/>
+        <sdk implementation="com.homework.plugin.service.WebSdkService"/>
+        <sourceCodeFile implementation="com.homework.plugin.service.WebSourceCodeFileService"/>
+        <styleCheck implementation="com.homework.plugin.service.WebStyleCheckService"/>
+        <taskFiles implementation="com.homework.plugin.service.WebTaskFilesService"/>
+
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskRunDebugService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaTaskRunDebugService"-->
+        <!--                            id="com.homework.plugin.service.lang.TaskRunDebugService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SdkService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaSdkService"-->
+        <!--                            id="com.homework.plugin.service.lang.SdkService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SourceCodeFileService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaSourceCodeFileService"-->
+        <!--                            id="com.homework.plugin.service.lang.SourceCodeFileService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.StyleCheckService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaStyleCheckService"-->
+        <!--                            id="com.homework.plugin.service.lang.StyleCheckService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskFilesService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaTaskFilesService"-->
+        <!--                            id="com.homework.plugin.service.lang.TaskFilesService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.PluginPlatformService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaPluginPlatformService"-->
+        <!--                            id="com.homework.plugin.service.lang.PluginPlatformService"/>-->
+    </extensions>
+</idea-plugin>

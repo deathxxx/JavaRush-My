@@ -1,0 +1,28 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.hitechrush.javarush">
+        <taskRunDebug implementation="com.homework.plugin.service.PythonTaskRunDebugService"/>
+        <pluginPlatform implementation="com.homework.plugin.service.PythonPluginPlatformService"/>
+        <sdk implementation="com.homework.plugin.service.PythonSdkService"/>
+        <sourceCodeFile implementation="com.homework.plugin.service.PythonSourceCodeFileService"/>
+        <styleCheck implementation="com.homework.plugin.service.PythonStyleCheckService"/>
+        <taskFiles implementation="com.homework.plugin.service.PythonTaskFilesService"/>
+<!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskRunDebugService"-->
+<!--                            serviceImplementation="com.homework.plugin.service.PythonTaskRunDebugService"-->
+<!--                            id="com.homework.plugin.service.lang.TaskRunDebugService"/>-->
+<!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SdkService"-->
+<!--                            serviceImplementation="com.homework.plugin.service.PythonSdkService"-->
+<!--                            id="com.homework.plugin.service.lang.SdkService"/>-->
+<!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SourceCodeFileService"-->
+<!--                            serviceImplementation="com.homework.plugin.service.PythonSourceCodeFileService"-->
+<!--                            id="com.homework.plugin.service.lang.SourceCodeFileService"/>-->
+<!--        <applicationService serviceInterface="com.homework.plugin.service.lang.StyleCheckService"-->
+<!--                            serviceImplementation="com.homework.plugin.service.PythonStyleCheckService"-->
+<!--                            id="com.homework.plugin.service.lang.StyleCheckService"/>-->
+<!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskFilesService"-->
+<!--                            serviceImplementation="com.homework.plugin.service.PythonTaskFilesService"-->
+<!--                            id="com.homework.plugin.service.lang.TaskFilesService"/>-->
+<!--        <applicationService serviceInterface="com.homework.plugin.service.lang.PluginPlatformService"-->
+<!--                            serviceImplementation="com.homework.plugin.service.PythonPluginPlatformService"-->
+<!--                            id="com.homework.plugin.service.lang.PluginPlatformService"/>-->
+    </extensions>
+</idea-plugin>

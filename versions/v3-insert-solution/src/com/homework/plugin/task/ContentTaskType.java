@@ -1,0 +1,33 @@
+package com.homework.plugin.task;
+
+public enum ContentTaskType {
+   UNKNOWN,
+   TYPING,
+   PRACTIC,
+   HOMEWORK,
+   BONUS,
+   BIG_PROJECT,
+   VIDEO,
+   PAIR_WORK,
+   GWT_GRAPHIC,
+   PROJECT,
+   TUTORIAL,
+   WEBINAR,
+   PYTHON,
+   FRONTEND,
+   DOCKER,
+   SQL,
+   C_SHARP,
+   JAVA_25,
+   CHATGPT_APPS,
+   GO,
+   KOTLIN,
+   CPP,
+   SWIFT,
+   SPRING,
+   CLAUDE_CODE,
+   PYTHON_2026,
+   JAVA_2026,
+   DOCKER_2026,
+   GIT_2026;
+}

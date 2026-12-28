@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Puppy Crawl//DTD Check Configuration 1.3//EN"
+        "http://www.puppycrawl.com/dtds/configuration_1_3.dtd">
+
+
+<module name="Checker">
+    <!--    LIST OF STANDARD CHECKS http://checkstyle.sourceforge.net/checks.html  -->
+
+    <!--    google checkstyle configuration:
+     https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/google_checks.xml  -->
+
+    <!--    sun checkstyle configuration:
+     https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/sun_checks.xml  -->
+
+    <property name="charset" value="UTF-8"/>
+
+    <property name="severity" value="error"/>
+    
+    <property name="haltOnException" value="false"/>
+
+    <property name="fileExtensions" value="java"/>
+
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!--http://checkstyle.sourceforge.net/config_sizes.html#LineLength -->
+    <module name="LineLength">
+        <property name="max" value="150"/>
+        <property name="ignorePattern" value="(\d+.?,.?){64,}"/>
+        <message key="maxLineLen"
+                 value="Рядки не мають бути довшими за {0,number,integer} символів (знайдено рядок довжиною {1,number,integer})."/>
+    </module>
+
+    <module name="TreeWalker">
+        <!--http://checkstyle.sourceforge.net/config_naming.html#AbbreviationAsWordInName -->
+        <module name="AbbreviationAsWordInName">
+            <property name="ignoreFinal" value="true"/>
+            <property name="allowedAbbreviationLength" value="3"/>
+            <message key="abbreviation.as.word"
+                     value="Занадто довга абревіатура ''{0}''. Кількість великих літер поспіль не має бути більшою за ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#ArrayTypeStyle -->
+        <module name="ArrayTypeStyle">
+            <property name="javaStyle" value="true"/>
+            <message key="array.type.style" value="Рекомендовано використовувати Java стиль оголошення масивів."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#BooleanExpressionComplexity -->
+        <module name="BooleanExpressionComplexity">
+            <property name="max" value="3"/>
+            <message key="booleanExpressionComplexity"
+                     value="Складність логічного виразу є {0,number,integer} операцій, (максимальна складність повинна бути {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#CatchParameterName -->
+        <module name="CatchParameterName">
+            <property name="format" value="^(e|t|ex|[a-z][a-z][a-zA-Z]+)$"/>
+            <message key="name.invalidPattern" value="Назва змінної винятку ''{0}'' не відповідає патерну ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#ConstantName -->
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+            <property name="applyToPublic" value="true"/>
+            <property name="applyToProtected" value="true"/>
+            <property name="applyToPackage" value="true"/>
+            <property name="applyToPrivate" value="true"/>
+            <message key="name.invalidPattern"
+                     value="Ім`я константи ''{0}'' має складатися з великих латинських літер і цифр. Дозволено використання нижнього підкреслювання. Цифра не повинна бути першим символом."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#DefaultComesLast -->
+        <module name="DefaultComesLast">
+            <property name="skipIfLastAndSharedWithCase" value="false"/>
+            <message key="default.comes.last" value="Блок default повинен бути останнім в операторі switch."/>
+            <message key="default.comes.last.in.casegroup" value="Блок default повинен бути останнім в операторі switch."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#EmptyCatchBlock -->
+        <module name="EmptyCatchBlock">
+            <property name="exceptionVariableName" value="ignore"/>
+            <message key="catch.block.empty" value="Блок catch не має бути порожнім, окрім винятків з іменем ignore."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#EmptyStatement -->
+        <module name="EmptyStatement">
+            <message key="empty.statement" value="Порожній вираз."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#FallThrough -->
+        <module name="FallThrough">
+            <message key="fall.through" value="Не порожній блок ''case'' повинен містити оператор ''break''"/>
+            <message key="fall.through.last" value="Останній блок ''case'' повинен містити оператор ''break''"/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#LocalVariableName -->
+        <module name="LocalVariableName">
+            <property name="tokens" value="VARIABLE_DEF"/>
+            <property name="format" value="^[a-züßöñó][a-züßöñóA-ZÜẞÖÑÓ0-9]*$"/>
+            <property name="allowOneCharVarInForLoop" value="true"/>
+            <message key="name.invalidPattern" value="Ім`я змінної ''{0}'' має відповідати стилю lowerCamelCase."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#MethodName -->
+        <module name="MethodName">
+            <property name="format" value="^[a-züßöñó][a-züßöñóA-ZÜẞÖÑÓ0-9]*$"/>
+            <property name="allowClassName" value="false"/>
+            <property name="applyToPublic" value="true"/>
+            <property name="applyToProtected" value="true"/>
+            <property name="applyToPackage" value="true"/>
+            <property name="applyToPrivate" value="true"/>
+            <message key="method.name.equals.class.name"
+                     value="Ім`я методу ''{0}'' не повинне збігатися з іменем класу."/>
+            <message key="name.invalidPattern" value="Ім`я методу ''{0}'' має відповідати стилю lowerCamelCase."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MissingSwitchDefault -->
+        <module name="MissingSwitchDefault">
+            <message key="missing.switch.default" value="Знайдено оператор switch без блоку &quot;default&quot;."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#ModifiedControlVariable -->
+        <module name="ModifiedControlVariable">
+            <property name="skipEnhancedForLoopVariable" value="false"/>
+            <message key="modified.control.variable" value="Змінна-лічильник ''{0}'' не повинна змінитися в блоці циклу."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MultipleVariableDeclarations -->
+        <module name="MultipleVariableDeclarations">
+            <message key="multiple.variable.declarations" value="Варто оголошувати лише одну змінну на рядок."/>
+            <message key="multiple.variable.declarations.comma"
+                     value="Оголошення кожної змінної має відбуватися в окремому виразі."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#NeedBraces -->
+        <module name="NeedBraces">
+            <property name="allowSingleLineStatement" value="false"/>
+            <property name="allowEmptyLoopBody" value="false"/>
+            <message key="needBraces" value="''{0}'' конструкція має знаходитися в фігурних дужках '''{}'''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#NPathComplexity -->
+        <module name="NPathComplexity">
+            <property name="max" value="200"/>
+            <message key="npathComplexity"
+                     value="NPath складність є {0,number,integer} (максимально допустима {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#OneStatementPerLine -->
+        <module name="OneStatementPerLine">
+            <message key="multiple.statements.line" value="Має бути лише один вираз на рядок."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_imports.html#RedundantImport -->
+        <module name="RedundantImport">
+            <message key="import.duplicate" value="Дублювання імпортів на рядку {0,number,integer} - {1}."/>
+            <message key="import.lang" value="Зайвий імпорт з пакету java.lang - {0}."/>
+            <message key="import.same" value="Зайвий імпорт з того ж пакету - {0}."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#RightCurly -->
+        <module name="RightCurly">
+            <property name="option" value="alone"/>
+            <property name="tokens"
+                      value="LITERAL_FINALLY, LITERAL_ELSE, CLASS_DEF, METHOD_DEF,
+                       CTOR_DEF, LITERAL_FOR, LITERAL_WHILE, STATIC_INIT, INSTANCE_INIT"/>
+            <message key="line.alone" value="''{0}'' на позиції {1} має бути на окремому рядку."/>
+            <message key="line.break.before" value="''{0}'' на позиції {1} має стояти після переведення рядка."/>
+            <message key="line.same" value="''{0}'' на позиції {1} має бути на тому ж рядку, що й наступна частина \"/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_imports.html#UnusedImports -->
+        <module name="UnusedImports">
+            <message key="import.unused" value="Імпорт, що не використовується - {0}."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#UpperEll -->
+        <module name="UpperEll">
+            <message key="upperEll" value="Для літералів типу long рекомендовано використовувати велику ''L''."/>
+        </module>
+    </module>
+</module>

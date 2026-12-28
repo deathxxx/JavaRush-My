@@ -1,0 +1,21 @@
+<idea-plugin>
+    <!-- Под-дескриптор плагина Terminal (курсы-оболочки, шаг 6 плана docs/plan/shell-courses-2026.md, с 251.1.191).
+         Подключает его plugin.xml необязательной зависимостью от org.jetbrains.plugins.terminal: плагин Terminal есть
+         во всех шести IDE, но студент может его выключить. Только классы, названные здесь (и их вложенные), имеют право
+         ссылаться на классы плагина Terminal (org.jetbrains.plugins.terminal и его пакеты под com.intellij.terminal —
+         frontend, backend, completion, emulator и другие; ядро там — поимённо). Сторожа — TerminalDescriptorTest и
+         TerminalLayerIsolationTest (plugin-main).
+
+         Файл стоит в списке expand в plugin-main/build.gradle.kts, как все дескрипторы (так требует
+         tools/check-twins.py), но подставлять в нём нечего: знака доллара здесь нет. -->
+    <extensions defaultExtensionNs="org.jetbrains.plugins.terminal">
+        <!-- Git Bash по стандарту во вкладках учебного проекта и папка текущей задачи (решения 72-74, 76). Первым:
+             Python 251/261 на той же точке положил бы activate.ps1 в окружение, увидев PowerShell. -->
+        <localTerminalCustomizer implementation="com.homework.plugin.terminal.CourseTerminalCustomizer" order="first"/>
+    </extensions>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- «Открыть терминал в папке задачи» (меню корня «Файлов задачи»): меню зовёт его через TaskTerminal.get(). -->
+        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskTerminal"
+                            serviceImplementation="com.homework.plugin.terminal.CourseTerminalTabs"/>
+    </extensions>
+</idea-plugin>

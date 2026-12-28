@@ -1,0 +1,60 @@
+<idea-plugin>
+    <!-- Поддержка Gradle (Java 2026, с 251.1.190). Классы внешних систем платформы есть не в каждой
+         IDE, поэтому весь код с ними — в классах, которые регистрирует только этот под-дескриптор:
+         он подключается, лишь когда в IDE есть плагин Gradle, а сам этот файл — лишь когда есть Java.
+         Остальной код зовёт его через GradleProjects.get() и получает null, если его нет.
+         Сторожа — GradleDescriptorTest и GradleLayerIsolationTest в plugin-main. -->
+    <depends optional="true" config-file="com.hitechrush.javarush-gradle.xml">com.intellij.gradle</depends>
+    <!-- Папка задачи Java 2026 (обёртка Gradle, с 251.1.190). Только здесь и без аннотации Service: лёгкий
+         сервис платформа создала бы и в PyCharm. JavaTaskFilesService зовёт его через getService. -->
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.homework.plugin.service.Java2026Workspace"/>
+        <!-- «Запустить» и «Отладка» Java 2026 (шаг 7): JavaTaskRunDebugService зовёт его одной строкой через
+             getService — по той же причине только здесь и без аннотации Service. -->
+        <applicationService serviceImplementation="com.homework.plugin.service.Java2026Runner"/>
+        <!-- Баллон «Ошибки компиляции» всех курсов Java (251.1.193, вопрос 64): старый путь JavaTaskRunDebugService и
+             Java2026Runner зовут его через getService — по той же причине только здесь и без аннотации Service. -->
+        <applicationService serviceImplementation="com.homework.plugin.service.JavaCompileErrors"/>
+        <!-- «Запустить» без годного JDK — «JDK не установлен», а не «не найден метод main» (251.1.194, прогон 119): старый
+             путь и Java2026Runner зовут его через getService — по той же причине только здесь и без аннотации Service. -->
+        <applicationService serviceImplementation="com.homework.plugin.service.JavaRunJdk"/>
+        <!-- ▶ на полях, Ctrl+Shift+F10 и отладка собирают перед запуском только папку задачи, а не весь модуль курса (вопрос 83,
+             docs/plan/task-only-build.md): исполнитель сборки перед JPS отвечает «нет» на всё, кроме шага «Build» конфигурации с
+             main в одной папке задачи; рабочая папка такого запуска — папка задачи, как у «Запустить» (Java 2026).
+             Выключатель — -Djavarush.plugin.task-only-build=false. -->
+        <projectTaskRunner implementation="com.homework.plugin.service.JavaTaskOnlyBuild" id="javarushTaskOnly" order="before jps"/>
+        <runConfigurationExtension implementation="com.homework.plugin.service.JavaTaskOnlyWorkingDir"/>
+    </extensions>
+    <!-- Из какого файла запущена конфигурация ▶ (вопрос 83, задачи без пакета): одноимённый Main разных папок различает файл запуска;
+         платформа сообщает о запуске до шага «Build». -->
+    <projectListeners>
+        <listener class="com.homework.plugin.service.JavaTaskOnlyLaunch" topic="com.intellij.execution.ExecutionListener"/>
+    </projectListeners>
+    <extensions defaultExtensionNs="com.hitechrush.javarush">
+        <taskRunDebug implementation="com.homework.plugin.service.JavaTaskRunDebugService"/>
+        <pluginPlatform implementation="com.homework.plugin.service.JavaPluginPlatformService"/>
+        <sdk implementation="com.homework.plugin.service.JavaSdkService"/>
+        <sourceCodeFile implementation="com.homework.plugin.service.JavaSourceCodeFileService"/>
+        <styleCheck implementation="com.homework.plugin.service.JavaStyleCheckService"/>
+        <taskFiles implementation="com.homework.plugin.service.JavaTaskFilesService"/>
+
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskRunDebugService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaTaskRunDebugService"-->
+        <!--                            id="com.homework.plugin.service.lang.TaskRunDebugService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SdkService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaSdkService"-->
+        <!--                            id="com.homework.plugin.service.lang.SdkService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SourceCodeFileService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaSourceCodeFileService"-->
+        <!--                            id="com.homework.plugin.service.lang.SourceCodeFileService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.StyleCheckService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaStyleCheckService"-->
+        <!--                            id="com.homework.plugin.service.lang.StyleCheckService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskFilesService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaTaskFilesService"-->
+        <!--                            id="com.homework.plugin.service.lang.TaskFilesService"/>-->
+        <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.PluginPlatformService"-->
+        <!--                            serviceImplementation="com.homework.plugin.service.JavaPluginPlatformService"-->
+        <!--                            id="com.homework.plugin.service.lang.PluginPlatformService"/>-->
+    </extensions>
+</idea-plugin>

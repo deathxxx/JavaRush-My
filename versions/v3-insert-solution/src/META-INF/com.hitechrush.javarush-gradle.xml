@@ -1,0 +1,30 @@
+<idea-plugin>
+    <!-- Под-дескриптор поддержки Gradle (Java 2026, с 251.1.190). Подключает его
+         com.hitechrush.javarush-java.xml необязательной зависимостью от плагина com.intellij.gradle,
+         то есть он грузится только в IDE с Java и Gradle. Только классы, названные здесь (и их
+         вложенные), имеют право ссылаться на com.intellij.openapi.externalSystem и
+         org.jetbrains.plugins.gradle: остальной код плагина грузится и в PyCharm, и в IDEA
+         с выключенным Gradle. Сторожа — GradleDescriptorTest и GradleLayerIsolationTest (plugin-main).
+
+         Файл стоит в списке expand в plugin-main/build.gradle.kts, как все дескрипторы (так требует
+         tools/check-twins.py), но подставлять в нём нечего: знака доллара здесь нет, и лишний такой знак
+         уронил бы подстановку Gradle. -->
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="com.homework.plugin.service.lang.GradleProjects"
+                            serviceImplementation="com.homework.plugin.service.JavaGradleProjects"/>
+        <!-- Java 2026, шаг 7: «Запустить» и «Отладка» задач Gradle — build с исходом, bootRun и run постоянной
+             конфигурацией. Java2026Runner зовёт его через GradleTaskRunner.get(). -->
+        <applicationService serviceInterface="com.homework.plugin.service.lang.GradleTaskRunner"
+                            serviceImplementation="com.homework.plugin.service.JavaGradleTaskRunner"/>
+        <!-- Java 2026, шаг 5б: начало синхронизации подтверждает отметку «идёт», конец снимает её, гасит
+             баллон «Подключаю…» и ставит сверку папок задачи (Java2026Workspace). -->
+        <externalSystemTaskNotificationListener implementation="com.homework.plugin.service.JavaGradleSyncListener"/>
+        <!-- Отключение папки студентом (окно Gradle) — больше не подключать её автоматически. -->
+        <externalSystemSettingsListener implementation="com.homework.plugin.service.JavaGradleUnlinkListener"/>
+    </extensions>
+    <!-- Конец импорта: модули Gradle уже в модели, исключение папки можно снять. -->
+    <projectListeners>
+        <listener class="com.homework.plugin.service.JavaGradleImportListener"
+                  topic="com.intellij.openapi.externalSystem.service.project.manage.ProjectDataImportListener"/>
+    </projectListeners>
+</idea-plugin>

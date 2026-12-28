@@ -1,0 +1,433 @@
+<idea-plugin>
+  <change-notes><![CDATA[<h2>Version 251.1.281</h2>
+    <p><b>New in this build</b></p>
+    <ul>
+        <li>TypeScript 2026: "Run" now checks the types of the task with tsc and then runs npm start in the task folder, as the course does in the terminal: errors of tsc are links to the line, the program reads what you type in the Run window, and a Node.js too old to run TypeScript files is named together with what to update. "Debug" and "Code style" are hidden, and selecting a task opens its main.ts</li>
+        <li>TypeScript 2026: "Validate" now sends what the course needs — the result of the check and your answer files first, then tests and code — and no longer sends installed packages, build output, databases, logs, .env files with secrets and the service folders of the course</li>
+        <li>Project parts: when the plugin writes the files of a part over the folder — for example, a part started in VS Code or in another IDE and not validated yet — your files that differ are first copied to the .backups folder of the project, and a notification names it; before, such changes were lost</li>
+        <li>TypeScript 2026: in a task that is a web page (a Vite project without the start script) "Run" starts the page with npm run dev; the address in the Run window is a link. Selecting a task also opens src/main.ts or catalog/main.ts</li>
+        <li>SQL 2026: "Run" executes solution.sql of the task on your PostgreSQL, as WebIDE does: in the task database created anew from init.sql of the task on every run, or in your own database when the task names it; the password is asked once and kept in the password storage of the IDE</li>
+        <li>SQL 2026: a settings page for PostgreSQL (Settings | Tools): the port, the host and the user of your server and of the pgvector container, and the path to psql — for those whose PostgreSQL is not installed the way the course does it. When the server does not answer or refuses the connection, the notification has a button that opens this page</li>
+        <li>"Run" and "Debug" with no task selected now say so; before, nothing happened and the IDE showed an internal error</li>
+        <li>PHP 2026: in a task that runs inside the site — for example, a WordPress plugin of the shop — "Run" no longer starts a useless PHP server in the task folder and says that the task has no run of its own in the IDE; the task conditions say how to start it</li>
+        <li>"Validate" no longer cancels the whole submission when your program removes its temporary folder in the task folder at that very moment: the vanished folder is skipped, as a vanished file already was</li>
+    </ul>
+    <p><b>Everything below arrived earlier and is new to you if you are updating from a build older than 251.1.278</b></p>
+    <p><b>Arrived in 251.1.278</b></p>
+    <ul>
+        <li><b>The AI mentor in the IDE terminal.</b> When you work with the JavaRush AI mentor in Claude Code in the terminal of the IDE, the mentor now sees your current task, the result of "Validate" and the output of the program you run, can open a file and point to a line in the editor, and its buttons in the terminal validate the task, open the next task and run the program the same way as the buttons of the plugin</li>
+        <li>"Validate" no longer hides the terminal: when the Terminal window is open on the same side as the task description, the description stays closed during validation and a red or green dot on its icon shows the result; selecting a task opens the description as before</li>
+        <li>The task description no longer moves to the lower half of the right side every time the IDE starts: it opens in the upper half and then stays where you put it; if the plugin had moved it to the lower half, it moves up once</li>
+        <li>The window "The task was successfully validated!" closes when you switch to another task</li>
+        <li>Java courses: "Run", "Debug" and the green arrow in the editor now build only the folder of the current task, so a compile error in another task no longer stops your program; of two classes named Main without a package in different tasks, the one in the folder you run it from is started</li>
+        <li>Python 2026 in PyCharm without the installer: selecting a task sets up the course module, and the "No Python interpreter" notification leads to the PyCharm bar where you choose an interpreter</li>
+        <li>PHP 2026: "Run" starts a task the way the task needs it — the PHP built-in web server on port 8000 with the page in the browser, PHPUnit tests or a script</li>
+        <li>TypeScript 2026: the terminal tab of the course project opens in the folder of the current task, with Git Bash on Windows, as in the other terminal courses</li>
+        <li>Pictures, Excel workbooks and other binary files of a task are now downloaded and sent unchanged, large files of a task are downloaded in the background, and "Validate" names the files it did not send</li>
+        <li>C++ in CLion and C# in Rider: when the IDE has not created a run configuration, "Run" now says so in a notification instead of failing with an error, and in CLion 2026.3 the first "Run" no longer reports an IDE error</li>
+        <li>After the IDE starts with an expired session, the plugin opens the task you chose last instead of an earlier one</li>
+        <li>Data Analytics 2026: when a solution is too large to send, "Validate" now says that this is usually because of an Excel workbook in the task folder and what to remove from the folder and from the workbook, instead of advice about packages, archives and program output that do not apply to the course</li>
+        <li>After File | Close Project and opening the course project again from the list of recent projects, selecting a task opens its description again, and the IDE no longer reports an error about the tool windows of the closed project</li>
+        <li>Git 2026, Docker 2026, Kubernetes 2026 and QA 2026 on macOS and Linux: in IDE version 2026.3 a new bash or zsh terminal tab of the course project now opens in the folder of the current task also after you select another task or restart the IDE, instead of the folder of the previous task or the project root — such a tab moves there after your .bashrc, profile or .zshrc and the IDE's shell integration have run, while a tab that opens in another folder, such as the folder of a shell script you run or of Open In | Terminal, or a start directory of your own set in the terminal settings, stays there, and a shell command of your own, with other options, or fish or sh, is not touched</li>
+        <li>Python 2026, Java 2026, Git 2026, Docker 2026, Kubernetes 2026, QA 2026 and Data Analytics 2026: "Validate" now names the files of the task folder that it did not send because they are larger than 100 KB; pictures and videos, which it never sends, are not named</li>
+        <li>"Solution" on a task for which the server does not give the correct solution now shows a notification that the correct solution could not be loaded</li>
+    </ul>
+    <p><b>Arrived in 251.1.199</b></p>
+    <ul>
+        <li>QA 2026: selecting a task that comes with the shop now opens its README.md, which says what is in the folder and how to start the shop, and the other tasks of the course open the same file as before</li>
+        <li>QA 2026 and Data Analytics 2026: when the folder of the task you are working on gets its own Git repository — from git init in the terminal, from an AI agent in the terminal tab or from a program outside the IDE — the IDE now shows it in the Commit and Log windows within a few seconds without setting up Directory Mappings by hand, and the plugin disconnects the repository again when the task is reset or its folder or .git folder is deleted</li>
+        <li>Selecting a task no longer opens a file from a Python virtual environment in the task folder (.venv, venv, env or site-packages), such as the index.html of Django after pip install, and "Run" in PyCharm no longer runs a .py file from it</li>
+        <li>"Validate" no longer sends a Python virtual environment from the task folder — a folder with a pyvenv.cfg file under any name, and site-packages and __pycache__ folders — so validating a task with a .venv folder in it no longer ends with "Unknown Error"</li>
+        <li>When a solution is too large to send, "Validate" now says so and what to remove from the task folder instead of "Unknown Error"</li>
+        <li>The confirmation windows of the plugin for resetting a task, disabling the plugin, synchronizing tasks and logging out now label their buttons in the language of the plugin rather than in the language of the IDE</li>
+        <li>Resetting a task right after the IDE starts, before you select a task, no longer reports an IDE error: the plugin now confirms the reset and shows the condition of the task, which used to stay at "loading…"</li>
+    </ul>
+    <p><b>Arrived in 251.1.198</b></p>
+    <ul>
+        <li><b>QA 2026: "Run" runs the Playwright tests of the task.</b> On a task with a Playwright project (a package.json file in the task folder) "Run" starts npx playwright test in the task folder and shows its output in the Run window; on the other tasks of the course, whose answer is text, "Run" is hidden. "Debug" and "Code style" are hidden on all tasks of the course, and so are "Check Code Style" on the toolbar and its shortcut. If the packages of the project are not installed yet (the task folder has no node_modules folder), the Run window first says to run npm install, and npx does not download packages by itself. If Node.js is not found on the computer, the Run window does not suggest npm install, which needs Node.js too, and "Run" brings the notification "Node.js is needed" with the lecture of the course that shows how to install it</li>
+        <li>The Task Files panel no longer reads task files from disk in the window thread of the IDE to pick their icons and to decide how a file opens: the icon of a file comes from its name at once and its final form a moment later, as in the Project tool window, so the panel no longer waits on files with an unknown extension and the IDE no longer reports "Slow operations are prohibited on EDT" for the plugin</li>
+        <li>Switching the IDE between the light and dark theme with the day/night toggle of the plugin panel or with "Light color scheme" in the plugin settings no longer reports an IDE error in Rider 2026.3: the plugin now switches the theme the way the theme action of the IDE does</li>
+        <li>Selecting a task no longer opens a file from the node_modules folder after npm install, such as an index.html of a package instead of the test file of a Playwright task. On the QA 2026 tasks that come with the shop, it no longer opens the built shop file</li>
+    </ul>
+    <p><b>Arrived in 251.1.197</b></p>
+    <ul>
+        <li><b>"Install" on requirements.txt and package.json in the Task Files panel and "Run" on ChatGPT Apps tasks in WebStorm: a program of the command that ignores Ctrl+C no longer keeps running after "Stop", as in builds before 251.1.196.</b> In IDE versions up to 2026.2 such a program, if it printed nothing, such as a dev server, used to stay running after the Run window showed the exit code and kept its port, also after "Stop and Restart", so every restart left one more copy behind. The first "Stop" still asks the programs to stop, as Ctrl+C does, and when the command has ended, the plugin ends those of its programs that are still running. From IDE version 2026.3, if such a program keeps the Run window running, the second "Stop" ends it, as before. Programs the command did not start, such as one started in a terminal, are not touched</li>
+        <li><b>Data Analytics 2026: "Validate" warns when a workbook of the task is open in Excel.</b> Excel keeps an owner file (~$…) next to an open workbook; when "Validate" finds one, a notification names the workbook and says that the last saved version is sent for validation: if something is not saved, save the workbook and click "Validate" again. The check still goes ahead, with the workbook as it is on disk. The warning comes with every "Validate" while the workbook is open in Excel, and a new one replaces the previous one. If Excel is already closed (it crashed with the workbook open, for example), the owner file stays; the notification says what to do: open the workbook in Excel and close it, and the next "Validate" no longer warns</li>
+        <li>Data Analytics 2026: selecting a task opens its answer.txt, if the task has one, and on these tasks the "Run", "Debug" and "Code style" buttons are hidden, and so are "Check Code Style" on the toolbar and its shortcut — the tasks are solved in Excel and in answer.txt, there is no program to run or style-check. The plugin does not look for Excel and does not say that it is missing</li>
+    </ul>
+    <p><b>Arrived in 251.1.196</b></p>
+    <ul>
+        <li><b>"Repair" also sets the Java 13 language level that earlier course templates left behind to the course one.</b> Course projects that the plugin set up from such a template and has not set up again since have the language level JDK_13 in .idea/misc.xml: tasks with records, switch expressions or text blocks are red in the editor and do not build with the green ▶ next to main. "Repair" in "Restore Project Structure" now sets it to the course level (JDK_25), as "Recreate" does, and keeps the previous file in the copy next to the project folder. Other language levels stay as they are, such as JDK_24 or JDK_17</li>
+        <li>"Install" on requirements.txt and package.json in the Task Files panel and "Run" on ChatGPT Apps tasks in WebStorm: the Run window now starts with the command and its folder and ends with the exit code, and error output is shown in red. The first "Stop" asks the program to stop, as Ctrl+C does, and the second one ends it. Open editors are saved first. If the program does not start, the Run window says so instead of nothing happening, and files the command adds, such as node_modules, appear in the project at once</li>
+        <li>The same commands now start in the background, so the IDE no longer freezes for a moment while the program starts</li>
+        <li>The same commands now find npm the way a terminal does. On macOS an IDE started from the Dock finds Node installed with Homebrew or nvm, and on Windows Node installed while the IDE is open, or updated by the installer, is found without restarting the IDE. The folder of the Node that was found goes first in PATH of the command, so npm scripts that call node and other tools of that Node work too</li>
+        <li>The output of npm and pip in these commands is read as UTF-8, so non-English text, such as Cyrillic in file paths, is readable on Windows</li>
+        <li>"Install" on requirements.txt installs the packages into the Python interpreter of the project, its Python SDK or the .venv folder at the top of the project, so the program you run from the IDE sees them. It now works on macOS and Linux too, where it did nothing; on Windows it used to install into the system Python. If the project has no Python interpreter, a notification says how to set one</li>
+        <li>Clicking "Install" or "Run" of these commands again while the same command is still running in the same folder now asks whether to "Stop and Restart" it instead of starting a second copy: two dev servers clash on one port, and two npm install runs in one folder can break node_modules. The command starts again in the same tab of the Run window. A double click never starts a second copy, and "Install" in the folder of another task runs alongside in its own tab</li>
+        <li><b>Excel workbooks and Power BI files now open in the program of your computer.</b> A double click on an .xlsx, .xls, .xlsm, .pbix or .abf file in the Project window or in the Task Files panel opens it in Excel or Power BI Desktop instead of the IDE dialog that asked to register a file type or unreadable text in the editor. In the Task Files panel .pdf and .docx files now open in their program too, as they already did in the Project window. There such files open with a double click or Enter, and a double click starts the program once: a single click or going through the files with the arrow keys does not start it. Selecting a task never opens a workbook: the plugin opens another file of the task, if there is one. To open these files in the IDE again, remove their extensions from "Files opened in associated applications" in Settings | Editor | File Types</li>
+        <li>Data Analytics 2026: "Validate" no longer sends the owner files that Excel keeps next to an open workbook (~$…), the Power BI Desktop cache, or the inbox and versions folders of the task, and it reads workbooks from disk, so it sends what Excel or Power BI Desktop has saved even if the IDE has not noticed the change yet</li>
+        <li><b>Git 2026, Docker 2026 and Kubernetes 2026: the plugin now tells you when a program that the first module of the course needs is not on your computer.</b> When you open the course project, the plugin looks for Docker (Docker 2026 and Kubernetes 2026), Node.js and Git (Git 2026) and, on Linux, kubectl and kind (Kubernetes 2026) in the same places where the commands of the course look for them. On Windows Git for Windows keeps its own notification, and on Windows and macOS Docker Desktop provides kubectl and the cluster. If programs are missing, one notification lists them and, for each, names the lecture of the course that shows how to install it, or the course installer. It offers "Check again", "How to install", which opens the installation pages of the programs, and "Don't remind me", which stops reminding you about these programs until they are found. The plugin installs nothing by itself. The notification appears once per IDE session for each program, and again after the course project is reopened. It fades by itself, stays in the Notifications tool window and disappears when all the programs are found. The same notification appears when "Install" on package.json in a Git 2026 task does not find Node.js, if it has not been shown in this session. When "Check again" finds a program, the plugin says in which folder and whether the terminal sees it. On Windows a new Git Bash tab of the course project gets that folder at the end of its PATH, so Node or Docker Desktop installed while the IDE is open works there without restarting the IDE; a shell of your own chosen in the terminal settings sees it after a restart of the IDE. On macOS and Linux the plugin does not change the PATH of the terminal: if the folder is not in PATH, add it to your shell profile</li>
+    </ul>
+    <p><b>Arrived in 251.1.195</b></p>
+    <ul>
+        <li><b>Projects, games and marathons: opening a part no longer replaces your code with the code of another part.</b> All parts of a project share one task folder. The plugin now goes by the part statuses from the server. A solved part opens with the folder as it is, without downloading anything, also in an IDE where it was never opened before — a fresh IDE, a second IDE or VS Code on the same folder: there it used to replace the files of the folder with the code of that part. A part that is not open to you yet ("It will open once you solve the previous part"), for example named in the shared settings file, no longer brings its files. When the task folder is gone or empty — after "Recreate" in "Restore Project Structure" or deleted by hand — the plugin lays out the part you are working on, whichever part you open, so a part opened first no longer takes over the others. After resetting a project, its first part opens with its template instead of the part you reset, which is locked again. When the part you are working on has already been validated but was not opened in this IDE, only the files missing from the folder are added; if the folder holds older code than your last check (you validated in the browser or on another computer), a notification offers to take the code of the last check and keeps the current files as a copy in the .backups folder of the course project. A part you have not validated yet still brings its files over the folder the first time you open it in an IDE, as before. "Validate" on a solved part now warns that it overwrites the solution of that part saved on the server, except on a project of a single part, and on the last part you solved if it was opened in this IDE and no later part is open yet (until the IDE restarts, also not on a game you reset). When two or more parts of a project are open to you at once, opening a part works as before, except for the change in the next item; resetting such a project and "Validate" on its solved parts work as described above</li>
+        <li><b>Projects, games and marathons with two or more parts open at once: when the task folder is gone, the part you open first no longer takes over the later ones.</b> When the task folder is gone — after "Recreate" in "Restore Project Structure" or deleted by hand — the part opened first used to win: the later parts you had opened before showed its code, and "Validate" there would overwrite their saved solution on the server. Now the later parts bring their own code from the server the next time you open them, and it replaces the files in the folder: changes you made after the folder was gone and have not sent with "Validate" are lost in those files (before, they stayed, but that part showed the code of the part opened first). An earlier part opens with the folder as it is, as before, so it is still best to open the part you are working on first. For parts first opened before September 21, 2026, this works as before</li>
+        <li><b>"Restore Project Structure" no longer deletes the course project: it asks what to do.</b> It also works again where the IDE has the course JDK registered (in IntelliJ IDEA this happens once the course JDK is set up): it used to stop at once with an IDE error and do nothing — in 251.1.192 and earlier too. It closes the projects first, and if a project does not close — for example, you choose not to stop a program that is running — it stops there, and the project folder and the course JDK are left as they are. "Repair" brings back from the template the project files that are missing or damaged (the .idea folder, the module file, .gitignore and the other project files) and removes the VCS roots that the IDE added in task folders. IDE settings that can be read are not rewritten, only completed with what is missing — the course module, the src folder as sources — so the interpreter, the modules and the attached Maven and Gradle projects stay; only a language level that earlier course templates left behind and the course JDK cannot compile (JDK_24_PREVIEW) is set to the course one, and the Gradle JDK name "openjdk-24" they brought from another computer is removed; in IntelliJ IDEA a Java course gets its JDK set up again. The src folder with your tasks is not touched, and the project files it changes are kept in a copy next to the project folder; if the project still does not build or run, choose "Recreate". "Recreate" renames the project folder into such a copy and sets the project up from scratch: your files stay in the copy, and solutions sent for validation come from the server when you open the task. If the folder cannot be renamed (on Windows, for example, when a terminal, another IDE or a background Gradle process holds a file in it), nothing is deleted or changed, the project opens as it was, and a notification says what to close before trying again. The name of a copy ends with .backup- and the date and time; the plugin does not open copies as the course project. The plugin of an older build in another IDE still deletes the whole folder on "Restore Project Structure", so update it there too</li>
+        <li><b>Git 2026, Docker 2026, Kubernetes 2026, SQL 2026, TypeScript 2026, QA 2026, Data Analytics 2026, Prompt 2026 and Python 2026: the plugin no longer downloads a JDK.</b> These courses have no Java tasks, so when the plugin sets up the course project in IntelliJ IDEA for their students, it no longer downloads and installs JDK 25 (about 220 MB) and does not change the project SDK, and "Restore Project Structure" keeps the course SDK entry. A JDK already on your computer stays where it is. Without a course JDK, Java files in the course project (Docker 2026 has a few: they are compiled inside containers) show that the project JDK is missing — the tasks do not need it. When you move to a Java course, the plugin sets up the JDK, as before, the next time it sets up the course project, for example when you log in. Until then, if the course project has no JDK, a notification offers to install it with an "Install JDK" button when the plugin notices the new course, when you refresh the tasks and each time the IDE opens the course project. On any course, "Run" and "Debug" of a Java task in a course project without a usable JDK now say that the JDK is not installed instead of "main method was not found" and offer the same "Install JDK" button (on these nine courses there is no button: the plugin does not install a JDK for them)</li>
+        <li><b>Apple Silicon Macs and ARM Linux: the course JDK is now built for your processor.</b> The plugin used to download the Intel (x64) build of JDK 25 on every computer: on a Mac with Apple Silicon it ran through Rosetta and noticeably slower, and on ARM Linux it did not run at all. A new installation now gets the build for your processor. If the plugin has already installed the Intel JDK on your Apple Silicon Mac, a notification offers the Apple Silicon one (about 220 MB to download) with "Install JDK", "Not now" and "Don't remind me"; the Intel JDK stays until you click "Install JDK" — except when the course SDK entry is gone (after "Restore Project Structure" or in a new IDE without your settings): then the JDK for your processor is installed without asking, as the Intel one used to be. On a Mac without Rosetta the Intel JDK does not run at all, so there, as on ARM Linux, it is replaced by itself the next time the course project is set up. "Restore Project Structure" no longer downloads the JDK again when the one the course used is still in place and suits your processor: the course gets it back at the same path, so JAVA_HOME or Gradle settings pointing to it keep working. On macOS and Linux a new JDK (after the move to the build for your processor, or when the old one is older than 25 or unreadable) goes into a new folder next to the old one, so programs and Gradle started from the old JDK keep working. The old folder is removed in a later IDE session only if no JDK entry of the JetBrains IDEs on this computer points to it — the plugin looks through the SDK lists in their usual settings folders, so a second IntelliJ IDEA with your imported settings keeps its JDK, but settings outside the IDEs, such as JAVA_HOME, are not looked at; otherwise the old folder stays, as before this build. Windows keeps the x64 JDK, as before</li>
+        <li><b>Games compile in Java 25 and Java Fullstack when the course JDK was set up by the installer.</b> The game engine library used to arrive only together with a JDK the plugin downloaded itself, so a course SDK registered by the installer had no engine: games from the games section and the Fullstack game projects did not compile, and reinstalling the plugin did not help. The plugin now checks the engine every time it sets up the course project and when the IDE starts with it open, adds it to the course SDK without touching the JDK, and downloads it (25 KB, in the background) only if the file is missing or damaged — a truncated file or a web page saved instead of the library is replaced. Courses without games no longer get the engine added</li>
+        <li><b>QA 2026: the terminal of the course project works as for Git, Docker and Kubernetes 2026.</b> For students of QA 2026 (and anyone with a QA 2026 task open) a new terminal tab in the course project opens in the folder of the current task, and the task folder menu has "Open Terminal in Task Folder", on Windows, macOS and Linux. On Windows the tab is Git Bash, with the "Git for Windows is needed" notification when Git Bash is not found; these tabs do not get MSYS_NO_PATHCONV, so Claude Code and other programs get Git Bash paths converted as usual. The task buttons stay as on other courses</li>
+        <li><b>QA 2026: "Validate" sends what the reviewer needs.</b> On QA 2026 tasks "Validate" no longer sends Playwright output (test-results, playwright-report, blob-report), Playwright MCP snapshots (.playwright-mcp), Newman reports, Python virtual environments, the local "Polka" shop (the shop folder at the top of the task folder, or a copy of it deeper down), .zip, .bin, .exe, .xlsx, .docx and .pdf files, images and videos whose extension is in capitals (.JPEG, .MP4), Claude Code local settings (.claude/settings.local.json) and, from the Claude Code session log folder, anything but cc-transcript.txt. answer.txt goes first, then your answer files, tests and configuration, the session log after them, and the course material (README, requirements, templates) and other files, such as a JSON report of a test run, last; files over 100 KB are not sent, except TypeScript files, the session log, the Markdown and text files at the top of the task folder, collection.json and environment.json there and the Postman exports in postman/ (*.postman_collection.json, *.postman_environment.json). .env and .mcp.json are sent as they are. Files are read from disk, so changes Claude Code or Playwright made outside the IDE are sent at once</li>
+        <li>Git 2026, Docker 2026 and Kubernetes 2026: clean.sh at the top of the task folder is now sent at the end, right after init.sh — it is a course script, not your answer, so when the server drops the tail of a long submission for the reviewer, it goes before init.sh and your answer</li>
+        <li>Windows, Git 2026, Docker 2026, Kubernetes 2026 and QA 2026: Git Bash tabs of the course project set core.autocrlf=input for git. Commits in task scripts no longer print "LF will be replaced by CRLF", files git writes (restore, switch, clone) keep LF line endings, and the CRLF line endings of a file created in the IDE editor become LF when you add it to git, so git diff does not show every line changed. For such a file git add prints "CRLF will be replaced by LF", and so does every git diff until you add the file again; a file whose line endings alone were changed outside git (say, the line separator was switched in the editor) shows as modified in git status while git diff shows no lines, until you add it. Like core.quotepath=false, the setting comes through GIT_CONFIG_* variables of the tab: your Git settings on disk are not changed, but in these tabs the two settings win over your own --global and repository values (git config --show-origin shows them as "command line"), while a value you already pass through GIT_CONFIG_* is kept. In a separate Git Bash window and in the Git windows of the IDE your own settings apply</li>
+        <li><b>Python 2026, Java 2026 and Docker 2026: the task panel opens where you work.</b> With no task open, the panel used to expand the first level of module 1 even if you work in module 5. It now expands the level of the task "Continue" would open — your task in progress, otherwise the first assigned one — in whatever module it is. Until the task statuses arrive, shortly after the panel opens, the first level of the course is expanded as before, and then the panel moves to that level, collapsing module 1 again when the level is in another module; a level or module you expanded yourself stays as it is</li>
+        <li>The same courses: each module in the task panel shows how many of its tasks you have solved, the same count as on its levels, for example "4. AI Coding Assistant (0/109)", also while you have not expanded it, and the count follows the task statuses. When the module title is too long for the panel, hover over the module to see the whole line. The levels of a module you have not expanded yet show a lock when they are not open to you; the lock follows the task statuses too, so a level opened by reading its lectures in the browser loses it without "Refresh"</li>
+        <li>The same courses: in the Project tool window the levelNN folders of the course project are labelled in grey with their module and level, for example "level46 module 5 · level 2", and the tooltip shows the full module title. The folder numbers run through the whole course, while the task panel counts levels within each module</li>
+        <li>Projects, games and marathons: resetting a project task no longer makes another student who studies on the same computer lose the changes they have not sent yet in that project. For parts first opened before September 21, 2026, this works as before</li>
+        <li>Games: the editor marks System.in, System.exit, File, Path and the like as errors only in games of the games section (packages with "games" in their name, such as the Snake game) in the course project. It used to do so in any package with "game" in its name in any project — for example, in a Java 2026 task with the "Bulls and Cows" game (package game), where reading System.in is correct, and its quick fix deleted the whole line</li>
+        <li>The "Git for Windows is needed" notification now shows "Check again" first, so it is no longer hidden under "More", and the download button is now "Download Git". The text names the site to download Git for Windows from, git-scm.com, and so does the text shown when "Check again" is clicked before Git is installed: on a narrow notification "Download Git" can be under "More". The notification now opens in the window of the course project: when the course project was opened over another project, it used to go to that other project and close with it, and did not come back until the IDE was restarted. When the course project is closed and opened again in the same IDE session, also after "Check again" or "Restore Project Structure", the notification comes back with the first terminal tab without Git Bash. The texts no longer promise that no restart is needed for Git in a folder of your own: Git in the installer's folder is found at once, but Git found through Path is seen only after you close the IDE with File → Exit and open it again, because "Restart IDE" keeps the old Path</li>
+        <li><b>All Java courses: compilation errors are shown when you click "Run" or "Debug".</b> A notification names the task and its first error and has a button that opens the Build window with all of them, as on Java 2026 since 251.1.190. Before, nothing happened on these courses: the errors were only in the Build window, which you had to open yourself. The next click on "Run" or "Debug" removes the notification</li>
+        <li>Java 2026, module 4 (Claude Code): "Run" and "Debug" on a task folder that is a Gradle project you have not linked yet now say how to link it — right-click build.gradle in the Task Files panel or in the Project window → Link Gradle Project — instead of compiling the Java files of the folder without the libraries its build.gradle declares: that ran Main in tasks without tests and libraries, and failed to compile where the folder had JUnit tests or used a library such as Jackson. Once the folder is linked, "Run" goes through Gradle, as before. The plugin still does not link these folders itself: in this module linking is part of the task</li>
+        <li>PyCharm: "Run" and "Debug" of a Java course task now say that Java courses run in IntelliJ IDEA, instead of "No source file was found for the task"</li>
+        <li>"Validate": when the server refuses to check a solution and gives a reason meant for you — for example, no Docker Hub login in submission.txt on a task checked through Docker Hub, or the checking service is not available — the notification shows that reason instead of "Unknown error"</li>
+    </ul>
+    <p><b>Arrived in 251.1.192</b></p>
+    <ul>
+        <li><b>Git 2026, Docker 2026 and Kubernetes 2026: "Validate" sends what the reviewer needs.</b> Kubernetes 2026 tasks are now recognised as a 2026 course, like Git 2026 and Docker 2026. On tasks of these courses "Validate" sends .env and package-lock.json files, with solution.sh and answer.txt first; bare Git repositories (remote.git and the like), node_modules, virtual environments and Claude Code local settings (.claude/settings.local.json) are not sent, nor are large files your commands wrote (over 100 KB, except scripts, YAML, Markdown, JSON and answer.txt). Text that PowerShell saved as UTF-16 is sent as UTF-8, and files changed from the terminal are sent as they are on disk</li>
+        <li>Git 2026, Docker 2026 and Kubernetes 2026: on their tasks the "Run", "Debug" and "Code style" buttons are hidden, and so are "Check Code Style" on the toolbar and its shortcut — these tasks are solved with commands, there is no program to run or style-check</li>
+        <li><b>Windows, Git 2026, Docker 2026 and Kubernetes 2026: the terminal of the course project is Git Bash.</b> For students of these courses a new terminal tab opens Git Bash with the IDE's shell integration, in the folder of the current task; PowerShell is still in the menu next to "+". If Git for Windows is not installed, a notification says so and the tabs stay PowerShell. The green ▶ of shell scripts is not shown in the course project there</li>
+        <li>Windows, Git 2026, Docker 2026 and Kubernetes 2026: the "Git for Windows is needed" notification has a "Download Git for Windows" button (it opens the official download page in the browser — the plugin installs nothing itself), "Check again" (Git installed while the IDE is open is found without a restart) and "Don't remind me". The notification goes away by itself once a new terminal tab finds Git Bash</li>
+        <li>Git 2026, Docker 2026 and Kubernetes 2026: "Open Terminal in Task Folder" in the right-click menu of the task folder in the Task Files panel opens a terminal tab right there</li>
+        <li><b>Log in from the IDE welcome screen.</b> With no project open, the welcome screen has "Log In to JavaRush" ("Open JavaRush Project" once you are logged in): it signs you in — with the key left by the JavaRush installer or in the login window — and opens the course project</li>
+        <li>On Windows, "Reset the task progress" no longer stops halfway when a terminal tab is open in the task folder, on every course: the terminal kept the emptied folder from being deleted, and the template now goes back into it</li>
+        <li><b>The course project no longer turns the Git repositories that task scripts (init.sh) create in task folders into project VCS roots</b>, on every course. The IDE used to add each such folder as a root: minutes of background Git after every opening of the project and a red "Invalid VCS root mappings" after a task reset. The plugin now turns off automatic detection of VCS roots in the course project and removes the roots the IDE added in task folders. This happens on the first two openings of the project after the update; roots you add yourself in Settings | Version Control | Directory Mappings after that stay</li>
+        <li>A course this build does not know yet is still saved for the other JavaRush tools, a paid subscription it does not know yet is shown as Premium in the settings, and the result of "Validate" is still shown when the server adds new fields to its answer</li>
+    </ul>
+    <p><b>Arrived in 251.1.190</b></p>
+    <ul>
+        <li><b>Java 2026: Gradle tasks of modules 5 and 6 open ready to work.</b> The plugin adds the Gradle Wrapper 9.8.1 to the task folder (only the files that are missing, so ./gradlew works) and links the folder as a Gradle project by itself; the first sync takes a few minutes, and a notification says so. The three Gradle tasks you opened last stay linked, older ones are unlinked to save memory. A Gradle task that is not linked yet no longer breaks "Build Project". If the course project is not trusted, the plugin asks once to trust it instead of linking</li>
+        <li><b>Java 2026: "Run" and "Debug" go through Gradle.</b> Spring Boot tasks start with <code>bootRun</code> and tasks with the application plugin with <code>run</code>, in a run configuration that keeps the environment variables you add to it; for a Paper plugin "Run" builds it and shows where the jar is, with a "Show in folder" button. Every Java 2026 program starts from its own task folder, so data files next to it are found, and non-English text it prints through Gradle is readable on Windows</li>
+        <li>Java 2026: a compile error on "Run" is now reported with the first error and a button that opens the Build window, instead of silence</li>
+        <li>Java 2026: the Jackson 3 library is added to the course project, so tasks that import <code>tools.jackson</code> compile</li>
+        <li>In IntelliJ IDEA older than 2026.1, a Java 2026 task shows a notice once per IDE session: the course uses Java 25–27, which needs IntelliJ IDEA 2026.1 or newer</li>
+        <li>"Link Gradle Project" in the task files menu works for build.gradle, settings.gradle and their Kotlin versions, speaks your language and is hidden in IDEs without Gradle support</li>
+        <li>"Validate" for Java 2026 sends the Gradle Wrapper scripts that Claude Code tasks require (gradlew, gradlew.bat, gradle-wrapper.properties) and no longer sends .env files, compiled .class files, Claude Code local settings (.claude/settings.local.json), build folders or large files your program wrote (over 100 KB, except source files and the Claude Code session log)</li>
+        <li>"Validate" for Python 2026 no longer sends .env files and Claude Code local settings (.claude/settings.local.json)</li>
+        <li><b>"Reset task progress" works again in IntelliJ IDEA 2026.3, on every course.</b> The reset stopped halfway with "IDE error occurred": the server had already reset the task and its files were deleted, but the template was not downloaded again, so the editor stayed empty until you opened the task once more. In 2025.1 the reset worked but could leave an error in the IDE log</li>
+        <li><b>Python 2026 and the other 2026 courses: "Continue" opens the task you are working on.</b> With no task open, the button used to walk the course from module 1 and stop at its first locked task with "Task unavailable", even when you were working in module 5. It now opens your task in progress, otherwise the first task assigned to you in course order, and skips locked ones; if nothing is open to you, it explains why as before. If you open another task yourself while it is loading, it leaves your choice alone</li>
+        <li>The "Continue" tooltip now says what the button does on every course: it opens the task to continue the course with</li>
+    </ul>
+    <p><b>Arrived in 251.1.188</b></p>
+    <ul>
+        <li><b>The Python 2026 course is supported.</b> The plugin recognises the new 2026 courses — Python 2026 now, Java 2026, Docker 2026 and Git 2026 ahead of their launch — instead of treating them as an unknown course: your course is saved for the other JavaRush tools, and moving between two of these courses is noticed</li>
+        <li><b>Python 2026, modules 2–8: "Continue" and your last task after an IDE restart open again.</b> In this course every module numbers its levels from 1, while the level number in a task key runs through the whole course, so the plugin asked the server for the wrong level and said "Task unavailable". It now asks for the task itself</li>
+        <li><b>Python 2026: "(solved/total)" and lock icons on the levels of every module you have opened a level in.</b> The plugin now takes each task's module and level from the server instead of guessing them from the task key</li>
+        <li><b>"Run" and "Debug" for Python 2026 in PyCharm use the project's Python interpreter and start the program from its own task folder</b>, as the lectures promise — files lying next to the program are found. Before, the run picked the Java part of the course project and stopped with "Cannot find Python interpreter" even when an interpreter was set up. The file to run is main.py or taskNN.py, never a file from a virtual environment or from the tests. If no interpreter is set up yet, the plugin says where to set it up; in IntelliJ IDEA these tasks say they run in PyCharm instead of "Main Method not Found"</li>
+        <li><b>"Validate" for Python 2026 no longer sends a virtual environment (.venv, venv, env), Python caches or large files your program wrote (over 100 KB, except .py files and the Claude Code session log)</b> — with them a solution could not be submitted at all</li>
+        <li>A project part that waits for the previous part now says exactly that, on every course, instead of "check that the lecture is open and synchronize the tasks"</li>
+        <li>After the IDE restarts, the task you were on opens completely: before, it could come back half-open — the task highlighted in the tree, but "No task selected" on top and an empty condition</li>
+        <li>Right after updating from a build older than 251.1.188, Python 2026 students see the task tree reload once, about 15 seconds after the IDE starts: the plugin learns your course for the first time</li>
+    </ul>
+    <p><b>Arrived in 251.1.187</b></p>
+    <ul>
+        <li><b>The plugin works again in IntelliJ IDEA, PyCharm and the other JetBrains IDEs 2026.3.</b> After the IDE update to 2026.3 the plugin did not start at all: no JavaRush panel, and the IDE log showed an error about <code>com.fasterxml.jackson.databind.ObjectMapper</code>. The 2026.3 IDEs no longer share the JSON library the plugin relied on, so the plugin now carries its own copy. On IDE versions up to 2026.2 the plugin works as before</li>
+        <li><b>The right-click menu in the task files panel works in 2026.3.</b> Creating and deleting files and folders from that menu relied on another library removed from the 2026.3 IDEs; the menu now uses the standard one</li>
+    </ul>
+    <p><b>Arrived in 251.1.186</b></p>
+    <ul>
+        <li><b>The plugin no longer heats up the computer to 100% CPU.</b> On some machines — typically behind an antivirus or a corporate proxy that inspects encrypted traffic — the Java network client inside the IDE could get stuck in an endless loop after a connection closed, one CPU core per stuck connection, and the plugin opened such connections for every log line. Log records are now sent one at a time and only for warnings and errors, through the IDE's own network layer; downloads of the JDK and the game engine got a read timeout and a Cancel button (cancelling leaves a notification with an "Install JDK" button, so the course can still be set up), and the profile avatar can no longer hang the start of the IDE. If your IDE is older than 2026.2, updating it also removes the underlying Java bug</li>
+        <li><b>Rider, C# course: you can switch tasks again.</b> Picking another task — "Open" in the preview, "Continue", "Next task" or the "Select Task" button — did nothing and the previous task stayed open, often with "Could not open the next task". The step that hides the previous task's folder from the Rider project failed when Rider did not know that folder, and the failure cancelled the switch itself. The switch no longer depends on that step</li>
+        <li><b>Filters no longer make levels and modules appear and then vanish.</b> A level whose tasks did not pass the selected filter or the search stayed on screen with "No tasks match the selected filters" until the tree was rebuilt a moment later, and then disappeared — together with the whole module if all its levels were like that. Such a level is now hidden right away</li>
+        <li><b>Web and Python module courses: no more lock icons and "(solved/total)" counts borrowed from another level.</b> On these courses the task keys number levels differently from the course outline — two levels share one number, or one key prefix is used by several modules — so a level could show another level's count or keep a lock after it opened. Where the plugin cannot tell which tasks belong to a level, it now shows no count and no lock until the module is loaded, instead of a wrong one</li>
+        <li><b>"Open Course Project" no longer ends with "IDE error occurred".</b> Clicking the button in the notification, or "Open Course Project" and "Restore Project Structure" in the plugin menu, closes the project you clicked it from — and closing that project cancelled the click itself while it was still running, so the IDE reported an error from one of its own components. The course project opened anyway; now it opens without the error</li>
+    </ul>
+    <p><b>Arrived in 251.1.172</b></p>
+    <ul>
+        <li><b>The "Continue" button is back on the Java 25 course.</b> The button never appeared there at all: the plugin counted the Games section as a second quest and gave up on guessing which one the course statuses describe. Games are not part of the course statuses in the first place, so they no longer get in the way. On the classic Java course the button is still not shown — the task keys there carry no level number, and the plugin cannot tell which task comes next; picking it in the tree is the way for now</li>
+        <li><b>Signing in with another key no longer leaves you looking at the previous student's course.</b> The task tree with their solved cards, their level progress, the expanded nodes, the current task and the name and dark matter in the profile all stayed on screen until the IDE was restarted — signing out cleared them, signing in did not. Parts of a multi-file task downloaded by the previous student are kept apart from yours as well</li>
+        <li><b>A reply that arrives after you signed in as somebody else is now discarded instead of landing on your screen.</b> Course statuses and the "Continue" chain travel for seconds and could still be in flight when the key changed: the plugin would then show the previous student's progress, and "Continue" could open a task picked from their solved list</li>
+        <li><b>"Nothing to continue: every task of the course is solved" is no longer said when it is not true.</b> On courses where task keys number levels differently from the course outline, the plugin skips levels it cannot judge — and then reported the course as finished, even with seven unsolved levels out of eight. Such a case now says plainly that the next task could not be determined and asks you to pick it in the tree</li>
+        <li>The "Continue" button no longer stays greyed out for the rest of the IDE session when loading a level is cancelled or fails unexpectedly</li>
+        <li>The dashed frame around the keyboard-selected task card is drawn around the card itself — it used to start 28 pixels to the right, over the character's face, and stick out past the card's right edge</li>
+        <li>The task tree now shows where you are: the level of your current task is expanded and its card selected when the panel opens, locked levels carry a lock icon, and clicking a locked task shows a notification instead of a modal error. Network failures while loading a condition, sending a solution or fetching the correct solution are reported by notifications too. The search hint wraps instead of being cut off; profile numbers ("x11", "x7") got tooltips; "Restore Project Structure" is separated from its neighbours in the menu</li>
+        <li><b>The task filters ("All / New / In progress / Solved / Unavailable") moved from the top panel to the Tasks window, right under the search box.</b> They used to disappear while a task was open and did not fit a narrow window; now they are always visible and wrap onto a second line. Deselecting a status chip while another is selected now really removes it from the filter</li>
+        <li><b>"Solution" now asks before showing the correct solution</b> (with a "don't ask again" box): one accidental click used to give the answer away for free. "Publish" is shown only for games — on any other task it could only say "this is not a game". Panel buttons got tooltips with their full names and hotkeys; the "Switch to PRO mode" dialog is short, names your IDE instead of "IntelliJ IDEA" and has proper Yes/No buttons; Russian, Ukrainian, German, French and Portuguese texts address you consistently, and the update notice explains where to click</li>
+        <li>New setting "Show a preview before opening a task" (on by default). Switch it off and a click on a task card opens the task at once, without the preview popup</li>
+        <li><b>The plugin no longer changes the IDE theme when a course project opens and no longer hides the IDE main menu, toolbar and navigation bar in novice mode</b> — the two most-complained-about behaviours on the marketplace. The day/night switch in the plugin panel still works; a menu hidden by an earlier build is shown again on the next start</li>
+        <li><b>After a solved task you are not thrown back to "select a task" any more.</b> The condition and the task files stay where they were, and the greeting popup has a "Next task" button: the next unsolved task of the course opens with one click — a level that was not loaded yet is fetched on the way (levels you already finished are skipped without a request), the opened task is revealed in the tree, and a task you cannot open yet is explained instead of skipped</li>
+        <li>Clicking the "day/night" switch before your profile arrived no longer locks the interface language to English for good; applying the settings popup after the language was taken from the profile no longer reverts it — only the settings you actually moved are applied</li>
+        <li>On courses cut at a thousand tasks, level progress no longer flickers between a timer refresh and a submitted task; a settings change made while the profile arrives can no longer be overwritten on disk by stale values</li>
+        <li><b>Level progress "(solved/total)" and the exact filter on collapsed levels now appear as soon as the course statuses arrive</b>, not after the first click on a filter: the tree rebuilds itself when the statuses change what it can tell about a module</li>
+        <li>The task tree redraws itself as soon as a level arrives showing that the course is numbered differently than the plugin assumed — before, the wrong levels could stay hidden under a filter until the next restart</li>
+        <li>The interface language chosen by hand is no longer overwritten by your profile — not while the settings dialog is open, not after a manual refresh, and not when the profile arrives a little later than the sign-in</li>
+        <li><b>The plugin no longer speaks two languages at once after the first sign-in.</b> The top panel was built before the plugin learned your language from the profile and kept its English labels until an IDE restart, while the popups were already in your language. The panel now rebuilds itself as soon as the language is known</li>
+        <li>The note shown when you change the interface language said the opposite of what it meant in Russian ("will be unavailable after restart"); fixed. Two typos in the Russian texts fixed too</li>
+        <li><b>The Tasks and Condition panels no longer disappear while the IDE is indexing.</b> Right after a project opened, both panels showed "This view is not available until indexes are built" for half a minute or longer and ignored clicks; the plugin never needed the indexes for them</li>
+        <li>The "Refresh" button above the task tree now says when the update failed — before, a lost connection left the screen unchanged and the reason only in the log. The message is shown once instead of piling up, is not shown before you sign in, and disappears as soon as a refresh succeeds</li>
+        <li><b>The "New", "In progress" and "Solved" filters no longer hide the wrong levels on SQL, Python, Frontend and Docker courses.</b> On courses where a task key numbers levels differently from the course outline, the collapsed levels were judged by the wrong numbers: a student on level 13 could lose that level under "New" and see levels far ahead instead. Until the server tells the plugin the level of each task, collapsed levels on such courses are simply shown, as they always were on the classic Java course</li>
+        <li><b>Nothing says "0 lesson" any more.</b> On courses where a task belongs to no lecture the server sends a zero, and both the task card and the preview popup printed it — every seventh task on Java 25 read like something is broken. The level is named alone now, the way the tooltip always did, and a task outside the levels says nothing instead of "0 level"</li>
+        <li>The "Code style" button is called that in German, Spanish, French, Italian, Polish and Portuguese too — it kept the old name "Analyze" there, which said nothing about what it checks. The verdict messages in the condition panel now follow the font size you set, instead of keeping the old one until you switch tasks</li>
+        <li>New icons for the Tasks and Condition windows and for the plugin buttons on the IDE toolbar, drawn in the style of the current IDE icons: they no longer look blurry on the side bars, and they follow the light and dark themes</li>
+        <li><b>Code in task conditions is highlighted the way it looks on the site</b> — three tasks out of four mark up code in colour, and the condition panel used to show it as plain text. The panel has one background in every IDE theme instead of two, and the window no longer shows "Condition" and "Условие" as two headers one above the other; the window titles follow your interface language. In German, Polish and Portuguese the window was called "state" and even "disease" (Zustand, Stan, Doença); it is now the task statement there too</li>
+        <li>Code in task requirements is highlighted too: words marked as code in the condition get the same colour in the requirements, and code the author put in `backticks` is shown in the code font without the backticks (a backticked value with a significant space at its edge keeps its backticks, so you can see the space). Recommendations after a failed check are highlighted the same way</li>
+        <li><b>The task tree no longer opens as a wall of collapsed levels.</b> If there is no current task and you left no level open yourself, a level is expanded for you — the first one with unsolved tasks where the plugin can tell, otherwise the first level of the course (a level the panel opened by itself is not remembered, so the choice is made afresh next time); and a level you had open no longer collapses by itself a second after the course statuses arrive</li>
+        <li>Task cards stretch with the Tasks panel: widen the panel and long task titles are no longer cut off. The status badge (solved, in progress, locked) moved from the character's face to the bottom right corner of the card</li>
+        <li>Characters on task cards are always in colour: tasks you cannot open yet used to show a grey face, and on a fresh course that turned almost the whole tree grey. The status badge still shows the lock</li>
+        <li>The text on the task filter buttons ("All / New / In progress / Solved / Unavailable") is sharp again: it used to look smeared on regular, non-Retina monitors</li>
+        <li>A level left empty by a filter now says so instead of opening onto nothing: the label tells you the level has tasks, but none of them match what you are filtering by</li>
+        <li>The mouse pointer turns into a hand over a task card you can open, and stays an arrow over one you cannot — the tree used to give no hint at all. The "x1" badge on your profile now has a tooltip explaining what it counts, and a locked task names your subscription in plain words instead of an internal code</li>
+        <li>The dashed frame around the selected card no longer overlaps the rows above and below it when the IDE interface is scaled up, and the progress "(solved/total)" with the lock icon no longer gets stuck on a level once shown</li>
+    </ul>]]></change-notes>
+  <id>com.hitechrush.javarush</id>
+  <name>JavaRush</name>
+  <version>251.1.281</version>
+  <vendor email="support@codegym.cc" url="https://codegym.cc">HiTechRush</vendor>
+  <idea-version since-build="251.1.1" until-build="271.*" />
+  <description>Solve tasks from the &lt;a href="https://javarush.com"&gt;JavaRush&lt;/a&gt; course without leaving your IDE:
+        the plugin brings the task list, the task text and the check results into the development environment
+        you already work in.
+        &lt;div&gt;
+        &lt;b&gt;What you can do&lt;/b&gt;
+        &lt;ul&gt;
+        &lt;li&gt;Browse the tasks of your course and open any of them — files are downloaded into a ready-to-use project;&lt;/li&gt;
+        &lt;li&gt;Read the task conditions and requirements next to the editor;&lt;/li&gt;
+        &lt;li&gt;Run and debug your solution locally;&lt;/li&gt;
+        &lt;li&gt;Send the solution for validation and see the verdict without switching to the browser;&lt;/li&gt;
+        &lt;li&gt;Run the code style check;&lt;/li&gt;
+        &lt;li&gt;Publish a finished game to your profile;&lt;/li&gt;
+        &lt;li&gt;Reset the progress of a task and start it over.&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+        Works in IntelliJ IDEA, PyCharm, WebStorm, Rider, CLion and GoLand. Available features depend on your
+        course — Java, Python, Frontend, C#, C++, Go, SQL, Spring and others.
+        &lt;/div&gt;
+        &lt;div&gt;
+        You need an account on &lt;a href="https://javarush.com"&gt;javarush.com&lt;/a&gt; with an active course; some tasks require
+        a subscription.
+        &lt;/div&gt;
+        &lt;div&gt;
+        &lt;a href="https://javarush.com/about/tutorial"&gt;How to use&lt;/a&gt; ·
+        &lt;a href="https://javarush.com/about/faq"&gt;FAQ&lt;/a&gt; ·
+        &lt;a href="https://javarush.com/dialogues/administration"&gt;Support&lt;/a&gt; ·
+        &lt;a href="https://javarush.com/about/offer"&gt;Terms&lt;/a&gt;
+        &lt;/div&gt;</description>
+  <!-- please see https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html
+         on how to target different products -->
+  <depends>com.intellij.modules.platform</depends>
+  <!--    <depends>org.jetbrains.kotlin</depends>-->
+  <!--    <depends>JavaScript</depends>-->
+  <!--    <depends optional="true" config-file="com.hitechrush.javarush-java.xml">com.intellij.modules.java</depends>-->
+  <!--    <depends optional="true" config-file="com.hitechrush.javarush-python.xml">com.intellij.modules.python</depends>-->
+  <depends optional="true" config-file="com.hitechrush.javarush-java.xml">com.intellij.modules.java</depends>
+  <depends optional="true" config-file="com.hitechrush.javarush-web.xml">com.intellij.modules.webstorm</depends>
+  <depends optional="true" config-file="com.hitechrush.javarush-python.xml">com.intellij.modules.python</depends>
+  <depends optional="true" config-file="com.hitechrush.javarush-c-sharp.xml">com.intellij.modules.rider</depends>
+  <depends optional="true" config-file="com.hitechrush.javarush-cpp.xml">com.intellij.modules.clion</depends>
+  <depends optional="true" config-file="com.hitechrush.javarush-go.xml">com.intellij.modules.goland</depends>
+  <depends optional="true" config-file="com.hitechrush.kotlin.xml">com.intellij.modules.kotlin.k2</depends>
+  <!-- Терминал по стандарту курсов-оболочек (шаг 6, 251.1.191): плагин Terminal есть во всех шести IDE, но студент может
+         его выключить — классы Terminal только в классах этого под-дескриптора (TerminalLayerIsolationTest). -->
+  <depends optional="true" config-file="com.hitechrush.javarush-terminal.xml">org.jetbrains.plugins.terminal</depends>
+  <!-- Без ▶ Shell Script в учебном проекте при стандарте терминала (шаг 6, 251.1.191): плагин Shell Script есть во всех
+         шести IDE, но его можно выключить — классы com.intellij.sh только в классах этого под-дескриптора (ShDescriptorTest). -->
+  <depends optional="true" config-file="com.hitechrush.javarush-sh.xml">com.jetbrains.sh</depends>
+  <!--    <depends optional="true" config-file="com.hitechrush.kotlin.xml">com.jetbrains.kotlin</depends>-->
+  <!--    <depends>com.intellij.modules.java</depends>-->
+  <extensionPoints>
+    <extensionPoint name="taskRunDebug" interface="com.homework.plugin.service.lang.TaskRunDebugService" />
+    <extensionPoint name="pluginPlatform" interface="com.homework.plugin.service.lang.PluginPlatformService" />
+    <extensionPoint name="sdk" interface="com.homework.plugin.service.lang.SdkService" />
+    <extensionPoint name="sourceCodeFile" interface="com.homework.plugin.service.lang.SourceCodeFileService" />
+    <extensionPoint name="styleCheck" interface="com.homework.plugin.service.lang.StyleCheckService" />
+    <extensionPoint name="taskFiles" interface="com.homework.plugin.service.lang.TaskFilesService" />
+  </extensionPoints>
+  <extensions defaultExtensionNs="com.hitechrush.javarush">
+    <taskRunDebug implementation="com.homework.plugin.service.JavaTaskRunDebugService" />
+    <pluginPlatform implementation="com.homework.plugin.service.JavaPluginPlatformService" />
+    <sdk implementation="com.homework.plugin.service.JavaSdkService" />
+    <sourceCodeFile implementation="com.homework.plugin.service.JavaSourceCodeFileService" />
+    <styleCheck implementation="com.homework.plugin.service.JavaStyleCheckService" />
+    <taskFiles implementation="com.homework.plugin.service.JavaTaskFilesService" />
+    <!--            <taskRunDebug implementation="service.com.homework.plugin.CSharpTaskRunDebugService"/>-->
+    <!--            <pluginPlatform implementation="com.homework.service.com.homework.plugin.CSharpPluginPlatformService"/>-->
+    <!--            <sdk implementation="com.homework.service.com.homework.plugin.CSharpSdkService"/>-->
+    <!--            <sourceCodeFile implementation="com.homework.service.com.homework.plugin.CSharpSourceCodeFileService"/>-->
+    <!--            <styleCheck implementation="com.homework.service.com.homework.plugin.CSharpStyleCheckService"/>-->
+    <!--            <taskFiles implementation="com.homework.service.com.homework.plugin.CSharpTaskFilesService"/>-->
+    <!--            <taskRunDebug implementation="com.homework.plugin.service.PythonTaskRunDebugService"/>-->
+    <!--            <pluginPlatform implementation="com.homework.plugin.service.PythonPluginPlatformService"/>-->
+    <!--            <sdk implementation="com.homework.plugin.service.PythonSdkService"/>-->
+    <!--            <sourceCodeFile implementation="com.homework.plugin.service.PythonSourceCodeFileService"/>-->
+    <!--            <styleCheck implementation="com.homework.plugin.service.PythonStyleCheckService"/>-->
+    <!--            <taskFiles implementation="com.homework.plugin.service.PythonTaskFilesService"/>-->
+    <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskRunDebugService"-->
+    <!--                            serviceImplementation="com.homework.plugin.service.JavaTaskRunDebugService"-->
+    <!--                            id="com.homework.plugin.service.lang.TaskRunDebugService"/>-->
+    <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SdkService"-->
+    <!--                            serviceImplementation="com.homework.plugin.service.JavaSdkService"-->
+    <!--                            id="com.homework.plugin.service.lang.SdkService"/>-->
+    <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.SourceCodeFileService"-->
+    <!--                            serviceImplementation="com.homework.plugin.service.JavaSourceCodeFileService"-->
+    <!--                            id="com.homework.plugin.service.lang.SourceCodeFileService"/>-->
+    <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.StyleCheckService"-->
+    <!--                            serviceImplementation="com.homework.plugin.service.JavaStyleCheckService"-->
+    <!--                            id="com.homework.plugin.service.lang.StyleCheckService"/>-->
+    <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.TaskFilesService"-->
+    <!--                            serviceImplementation="com.homework.plugin.service.JavaTaskFilesService"-->
+    <!--                            id="com.homework.plugin.service.lang.TaskFilesService"/>-->
+    <!--        <applicationService serviceInterface="com.homework.plugin.service.lang.PluginPlatformService"-->
+    <!--                            serviceImplementation="com.homework.plugin.service.JavaPluginPlatformService"-->
+    <!--                            id="com.homework.plugin.service.lang.PluginPlatformService"/>-->
+  </extensions>
+  <!--        <extensions defaultExtensionNs="com.hitechrush.javarush">-->
+  <!--            <taskRunDebug implementation="com.homework.plugin.service.JavaTaskRunDebugService"/>-->
+  <!--            <pluginPlatform implementation="com.homework.plugin.service.JavaPluginPlatformService"/>-->
+  <!--            <sdk implementation="com.homework.plugin.service.JavaSdkService"/>-->
+  <!--            <sourceCodeFile implementation="com.homework.plugin.service.JavaSourceCodeFileService"/>-->
+  <!--            <styleCheck implementation="com.homework.plugin.service.JavaStyleCheckService"/>-->
+  <!--            <taskFiles implementation="com.homework.plugin.service.JavaTaskFilesService"/>-->
+  <!--            <taskRunDebug implementation="com.homework.plugin.service.PythonTaskRunDebugService"/>-->
+  <!--            <pluginPlatform implementation="com.homework.plugin.service.PythonPluginPlatformService"/>-->
+  <!--            <sdk implementation="com.homework.plugin.service.PythonSdkService"/>-->
+  <!--            <sourceCodeFile implementation="com.homework.plugin.service.PythonSourceCodeFileService"/>-->
+  <!--            <styleCheck implementation="com.homework.plugin.service.PythonStyleCheckService"/>-->
+  <!--            <taskFiles implementation="com.homework.plugin.service.PythonTaskFilesService"/>-->
+  <!--        </extensions>-->
+  <extensions defaultExtensionNs="com.intellij">
+    <!-- Локальный API для помощника ИИ-ментора: /api/javarush-ai/v1/<команда> на встроенном сервере IDE, токен — из файла-объявления
+             (mentor/MentorApiService, docs/plan/ai-mentor-ide.md, шаг 2а). -->
+    <httpRequestHandler implementation="com.homework.plugin.mentor.MentorApiService" />
+    <!-- Единственный немодальный канал разговора со студентом: всё остальное общение
+             плагина — модальные окна, а их при автоматическом входе показывать нельзя. -->
+    <notificationGroup id="com.homework.plugin.notifications" displayType="STICKY_BALLOON" />
+    <!-- «Нужна программа» (251.1.196): гаснет сама и остаётся в окне уведомлений — подсказка при открытии проекта не висит. -->
+    <notificationGroup id="com.homework.plugin.notifications.programs" displayType="BALLOON" />
+    <!-- Приём отчётов об исключениях маркетплейсом. До 2026-08-14 в дескрипторе не было
+             ни одного errorHandler, а значит исключения, падающие у студентов, не видел никто:
+             они оставались в локальном файле логов на чужой машине. Отправку студент
+             подтверждает сам; отчёт приходит на вкладку Exceptions в кабинете разработчика
+             вместе с версией IDE и ОС.
+
+             Это тем важнее, что отката у нас нет и канала раскатки не будет: релиз доезжает
+             до всех сразу, и единственный способ узнать о поломке — отчёт от студента. -->
+    <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter" />
+    <!-- Книги Excel и файлы Power BI — программой системы во всей IDE (решение владельца 18.11; 251.1.196, SystemAppFiles):
+             запись без класса дописывает расширения к готовому типу платформы Native, а не заводит свой. Расширения — те же,
+             что SystemAppFiles.EXTENSIONS (NativeFileTypeDescriptorTest). -->
+    <fileType name="Native" extensions="xls;xlsx;xlsm;pbix;abf" />
+    <!-- Add your extensions here -->
+    <ideRootPaneNorth implementation="com.homework.plugin.northpanel.MainNorthPanelExtension" id="com.homework.plugin.northpanel.MainNorthPanelExtension" order="first" />
+    <postStartupActivity implementation="com.homework.plugin.MyStartUpActivity" id="com.homework.plugin.MyStartUpActivity" order="first" />
+    <applicationService serviceImplementation="com.homework.plugin.service.PropertiesPersistenceService" serviceInterface="com.intellij.openapi.components.PersistentStateComponent" id="com.homework.plugin.service.PropertiesPersistenceService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.FilterService" id="com.homework.plugin.service.FilterService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.TaskValidationService" id="com.homework.plugin.service.TaskValidationService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.PublishService" id="com.homework.plugin.service.PublishService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.CorrectSolutionService" id="com.homework.plugin.service.CorrectSolutionService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.PluginProjectService" id="com.homework.plugin.service.PluginProjectService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.TaskDispatcher" id="com.homework.plugin.service.TaskDispatcher" />
+    <applicationService serviceImplementation="com.homework.plugin.service.UIRepaintService" id="com.homework.plugin.service.UIRepaintService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.PluginRegistry" id="com.homework.plugin.service.PluginRegistry" />
+    <applicationService serviceImplementation="com.homework.plugin.service.AuthenticationService" id="com.homework.plugin.service.AuthenticationService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.AutoLoginService" id="com.homework.plugin.service.AutoLoginService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.IdeaInterfaceService" id="com.homework.plugin.service.IdeaInterfaceService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.SocialService" id="com.homework.plugin.service.SocialService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.UserSettingsService" id="com.homework.plugin.service.UserSettingsService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.NoviceService" id="com.homework.plugin.service.NoviceService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.PluginFontService" id="com.homework.plugin.service.PluginFontService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.LocalizationService" id="com.homework.plugin.service.LocalizationService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.NorthPanelHolder" id="com.homework.plugin.log.NorthPanelHolder" />
+    <applicationService serviceImplementation="com.homework.plugin.service.PluginPropertiesService" id="com.homework.plugin.service.PluginPropertiesService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.shared.PlatformAddressService" id="com.homework.plugin.service.shared.PlatformAddressService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.shared.SharedSettingsPublisher" id="com.homework.plugin.service.shared.SharedSettingsPublisher" />
+    <applicationService serviceImplementation="com.homework.plugin.service.TaskResetService" id="com.homework.plugin.service.TaskResetService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.BigTasksService" id="com.homework.plugin.service.BigTasksService" />
+    <applicationService serviceImplementation="com.homework.plugin.service.PluginServiceProvider" id="com.homework.plugin.service.PluginServiceProvider" />
+    <applicationService serviceImplementation="com.homework.plugin.log.LoggerService" id="com.homework.plugin.log.LoggerService" />
+    <annotator language="JAVA" implementationClass="com.homework.plugin.annotator.EngineSyntaxAnnotator" />
+    <toolWindow factoryClass="com.homework.plugin.toolwindow.TaskViewToolWindowFactory" id="Tasks" anchor="left" secondary="false" order="first" doNotActivateOnStart="true" icon="/icons/toolbar/tasks.svg" />
+    <toolWindow factoryClass="com.homework.plugin.toolwindow.ConditionToolWindowFactory" id="Condition" anchor="right" secondary="false" order="first" doNotActivateOnStart="true" icon="/icons/toolbar/condition.svg" />
+    <!-- Настройки PostgreSQL студента (251.1.281, SQL 2026): Settings | Tools. Показывается только курсам, чьё «Запустить» — psql
+             (SqlConfigurableProvider); кнопка уведомления открывает ту же страницу своим окном (SqlSettings.open). -->
+    <applicationConfigurable parentId="tools" id="com.homework.plugin.settings.postgresql" displayName="JavaRush: PostgreSQL" provider="com.homework.plugin.popup.settings.SqlConfigurableProvider" />
+    <projectCloseHandler implementation="com.homework.plugin.MyPluginProjectCloser" id="Closer" order="first" />
+    <projectViewNodeDecorator implementation="com.homework.plugin.projectview.Course2026FolderDecorator" />
+  </extensions>
+  <applicationListeners>
+    <!-- Выгрузка плагина на ходу (2026.3): снять общий CookieHandler, остановить свои потоки — иначе IDE пишет «Restart advised»
+             (живой прогон 167, util/PluginUnload). -->
+    <listener class="com.homework.plugin.util.PluginUnloadListener" topic="com.intellij.ide.plugins.DynamicPluginListener" />
+    <!-- Файл-объявление ИИ-ментора ~/.<бренд>/ide/<pid>.json (docs/plan/ai-mentor-ide.md, шаг 2а): фокус окна, закрытие проекта и IDE. -->
+    <listener class="com.homework.plugin.mentor.MentorAnnounceListener" topic="com.intellij.openapi.application.ApplicationActivationListener" />
+    <listener class="com.homework.plugin.mentor.MentorAnnounceListener" topic="com.intellij.openapi.project.ProjectCloseListener" />
+    <listener class="com.homework.plugin.mentor.MentorAnnounceListener" topic="com.intellij.ide.AppLifecycleListener" />
+  </applicationListeners>
+  <projectListeners>
+    <!-- Git-корни папок задач QA 2026 (251.1.199, решение владельца 2026-11-26): .git появился или пропал в корне папки задачи,
+             папки удалены или перенесены — сверка TaskGitRootsSync. Только сравнение строк под записью VFS, диск — на своей очереди. -->
+    <listener class="com.homework.plugin.service.TaskGitRootsListener" topic="com.intellij.openapi.vfs.newvfs.BulkFileListener" />
+    <!-- Вывод запуска кнопкой плагина — в файл ИИ-ментора ~/.<бренд>/ide/run/ (docs/plan/ai-mentor-ide.md, шаг 1б): чей процесс,
+             решает ожидание нажатия (mentor/MentorRunWatch), чужие запуски проходят мимо. -->
+    <listener class="com.homework.plugin.mentor.MentorRunListener" topic="com.intellij.execution.ExecutionListener" />
+    <!-- «Условие» показано — точка итога проверки на его иконке гаснет (РМ29 claude-mods, владелец 2026-12-13: при проверке окно
+             не прячет терминал с Claude Code, а ставит точку — PluginToolWindowManager.markConditionForCheck). -->
+    <listener class="com.homework.plugin.toolwindow.ConditionShownListener" topic="com.intellij.openapi.wm.ex.ToolWindowManagerListener" />
+  </projectListeners>
+  <!--    <extensions defaultExtensionNs="org.jetbrains.kotlin">-->
+  <!--        <supportsKotlinPluginMode supportsK2="true"/>-->
+  <!--    </extensions>-->
+  <actions>
+    <group id="com.homework.plugin" text="JavaRush" class="com.homework.plugin.pro.PluginActionGroup">
+      <add-to-group group-id="MainToolbarRight" anchor="first" />
+      <add-to-group group-id="ToolbarRunGroup" anchor="last" />
+    </group>
+    <action id="com.homework.plugin.validate" class="com.homework.plugin.pro.ValidateAction" text="Send Task for Validation" icon="/icons/action/validate.svg">
+      <add-to-group group-id="com.homework.plugin" anchor="last" />
+      <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt A" />
+    </action>
+    <action id="com.homework.plugin.correct" class="com.homework.plugin.pro.CorrectAction" text="Get the Correct Solution" icon="/icons/action/correct.svg">
+      <add-to-group group-id="com.homework.plugin" anchor="last" />
+    </action>
+    <group id="com.homework.plugin.help" text="Help" popup="true" icon="/icons/action/help.svg" class="com.homework.plugin.pro.HelpGroup">
+      <add-to-group group-id="com.homework.plugin" anchor="last" />
+    </group>
+    <action id="com.homework.plugin.help.forum" class="com.homework.plugin.pro.ForumAction" text="Discuss the Task on the Forum">
+      <add-to-group group-id="com.homework.plugin.help" anchor="last" />
+    </action>
+    <action id="com.homework.plugin.help.ask" class="com.homework.plugin.pro.HelpAction" text="Ask for Help">
+      <add-to-group group-id="com.homework.plugin.help" anchor="last" />
+    </action>
+    <action id="com.homework.plugin.analyze" class="com.homework.plugin.pro.AnalyzeAction" text="Check Code Style" icon="/icons/action/analyze.svg">
+      <add-to-group group-id="com.homework.plugin" anchor="last" />
+      <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt D" />
+    </action>
+    <action id="com.homework.plugin.publish" class="com.homework.plugin.pro.PublishAction" text="Publish the Game" icon="/icons/action/publish.svg">
+      <add-to-group group-id="com.homework.plugin" anchor="last" />
+    </action>
+    <action id="com.homework.plugin.change_task" class="com.homework.plugin.pro.ChangeTaskAction" text="Change Task" icon="/icons/action/change_task.svg">
+      <add-to-group group-id="com.homework.plugin" anchor="last" />
+    </action>
+    <group id="com.homework.plugin.sub" text="Settings" popup="true" icon="AllIcons.General.Settings" class="com.homework.plugin.pro.SettingsGroup">
+      <add-to-group group-id="com.homework.plugin" anchor="last" />
+    </group>
+    <action id="com.homework.plugin.sub.settings" class="com.homework.plugin.pro.AdvancedSettings" text="Settings">
+      <add-to-group group-id="com.homework.plugin.sub" anchor="last" />
+    </action>
+    <action id="com.homework.plugin.sub.hide" class="com.homework.plugin.pro.ShowNorthPanel" text="Show Plugin Navigation Bar">
+      <add-to-group group-id="com.homework.plugin.sub" anchor="last" />
+    </action>
+    <action id="com.homework.plugin.sub.open" class="com.homework.plugin.pro.OpenProjectAction" text="Open Java Course Project">
+      <add-to-group group-id="com.homework.plugin.sub" anchor="last" />
+    </action>
+    <action id="com.homework.plugin.sub.restore" class="com.homework.plugin.pro.RestoreProjectAction" text="Restore Project Structure">
+      <add-to-group group-id="com.homework.plugin.sub" anchor="last" />
+    </action>
+    <!-- Вход с экрана приветствия (решение 75, шаг 9а плана курсов-оболочек, 2026-11-14): у IDE без проекта нет окна
+             для полосы входа. Первым в обеих группах экрана приветствия — первые три пункта там кнопки, прочие уходят
+             в «More Actions» / «⋮». В окне проекта пункт скрыт (WelcomeEntry.shown): вход там — полосой, как раньше. -->
+    <action id="com.homework.plugin.welcome.login" class="com.homework.plugin.pro.WelcomeLoginAction" text="Log In to JavaRush" icon="/icons/toolbar/tasks.svg">
+      <add-to-group group-id="WelcomeScreen.QuickStart.EmptyState" anchor="first" />
+      <add-to-group group-id="WelcomeScreen.QuickStart.ProjectsState" anchor="first" />
+    </action>
+  </actions>
+</idea-plugin>

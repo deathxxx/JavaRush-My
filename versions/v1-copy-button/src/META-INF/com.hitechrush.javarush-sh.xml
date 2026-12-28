@@ -1,0 +1,14 @@
+<idea-plugin>
+    <!-- Под-дескриптор плагина Shell Script (курсы-оболочки, шаг 6 плана docs/plan/shell-courses-2026.md, с 251.1.191).
+         Подключает его plugin.xml необязательной зависимостью от com.jetbrains.sh: Shell Script есть во всех шести IDE,
+         но студент может его выключить. Только классы, названные здесь, имеют право ссылаться на классы плагина Shell
+         Script (com.intellij.sh). Сторожа — ShDescriptorTest (plugin-main).
+
+         Файл стоит в списке expand в plugin-main/build.gradle.kts, как все дескрипторы (так требует
+         tools/check-twins.py), но подставлять в нём нечего: знака доллара здесь нет. -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Без ▶ у первой строки и без «Run» файла Shell Script в учебном проекте при стандарте терминала: команда
+             плагина Shell Script не выполнится во вкладке Git Bash (очередь починок шага 6, пункт 4). -->
+        <runMarkerContributionAdditionalCondition implementation="com.homework.plugin.sh.CourseShRunCondition"/>
+    </extensions>
+</idea-plugin>

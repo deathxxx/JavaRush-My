@@ -1,0 +1,32 @@
+package com.homework.plugin.task;
+
+public enum Teacher {
+   UNKNOWN,
+   PROFESSOR,
+   LEELA,
+   BENDER,
+   HERMES,
+   ZOIDBERG,
+   FRY,
+   ZAPP,
+   EMY,
+   AMIGO,
+   DARK_MASTER,
+   DARK_GRANDMASTER,
+   DAVID_MALAN,
+   MARIA_ZLATKOVA,
+   ROBERT_BOWDEN,
+   SCASS,
+   KATHERINE_KUAN,
+   KUNAL_CHAWLA,
+   LYLA_FUJIWARA,
+   TEMA,
+   LEHA,
+   SANYA,
+   OLEG,
+   ANTON,
+   ARTEM_FOUNDER,
+   ARTEM_OFFICE,
+   ARTEM_BURNOUT,
+   COURIER_ROBOT;
+}

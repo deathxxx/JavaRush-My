@@ -1,0 +1,315 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Puppy Crawl//DTD Check Configuration 1.3//EN"
+        "http://www.puppycrawl.com/dtds/configuration_1_3.dtd">
+
+
+<module name="Checker">
+    <!--    LIST OF STANDARD CHECKS http://checkstyle.sourceforge.net/checks.html  -->
+
+    <!--    google checkstyle configuration:
+     https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/google_checks.xml  -->
+
+    <!--    sun checkstyle configuration:
+     https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/sun_checks.xml  -->
+
+    <property name="charset" value="UTF-8"/>
+
+    <property name="severity" value="error"/>
+
+    <property name="haltOnException" value="false"/>
+
+    <property name="fileExtensions" value="java"/>
+
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!--http://checkstyle.sourceforge.net/config_sizes.html#LineLength -->
+    <module name="LineLength">
+        <property name="max" value="150"/>
+        <message key="maxLineLen"
+                 value="Line is longer than {0,number,integer} characters (found {1,number,integer})."/>
+    </module>
+
+    <module name="TreeWalker">
+        <!--http://checkstyle.sourceforge.net/config_naming.html#AbbreviationAsWordInName -->
+        <module name="AbbreviationAsWordInName">
+            <property name="ignoreFinal" value="true"/>
+            <property name="allowedAbbreviationLength" value="3"/>
+            <message key="abbreviation.as.word"
+                     value="Abbreviation in name ''{0}'' must contain no more than ''{1}'' consecutive capital letters."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#AnonInnerLength -->
+        <module name="AnonInnerLength">
+            <property name="max" value="20"/>
+            <message key="maxLen.anonInner"
+                     value="Anonymous inner class length is {0,number,integer} lines (max allowed is {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#ArrayTypeStyle -->
+        <module name="ArrayTypeStyle">
+            <property name="javaStyle" value="true"/>
+            <message key="array.type.style" value="Array brackets at illegal position."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#BooleanExpressionComplexity -->
+        <module name="BooleanExpressionComplexity">
+            <property name="max" value="3"/>
+            <message key="booleanExpressionComplexity"
+                     value="Boolean expression complexity is {0,number,integer} (max allowed is {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#CatchParameterName -->
+        <module name="CatchParameterName">
+            <property name="format" value="^(e|t|ex|[a-z][a-z][a-zA-Z]+)$"/>
+            <message key="name.invalidPattern" value="Name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#ClassTypeParameterName -->
+        <module name="ClassTypeParameterName">
+            <property name="format" value="^[A-Z]$"/>
+            <message key="name.invalidPattern" value="Name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#ConstantName -->
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+            <property name="applyToPublic" value="true"/>
+            <property name="applyToProtected" value="true"/>
+            <property name="applyToPackage" value="true"/>
+            <property name="applyToPrivate" value="true"/>
+            <message key="name.invalidPattern" value="Name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#DefaultComesLast -->
+        <module name="DefaultComesLast">
+            <property name="skipIfLastAndSharedWithCase" value="false"/>
+            <message key="default.comes.last" value="Default should be last label in the switch."/>
+            <message key="default.comes.last.in.casegroup" value="Default should be last label in the case group."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#EmptyCatchBlock -->
+        <module name="EmptyCatchBlock">
+            <property name="exceptionVariableName" value="ignore"/>
+            <message key="catch.block.empty" value="Empty catch block."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#EmptyStatement -->
+        <module name="EmptyStatement">
+            <message key="empty.statement" value="Empty statement."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#EqualsAvoidNull -->
+        <module name="EqualsAvoidNull">
+            <message key="equals.avoid.null"
+                     value="String literal expressions should be on the left side of an equals comparison."/>
+            <message key="equalsIgnoreCase.avoid.null"
+                     value="String literal expressions should be on the left side of an equals comparison."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#EqualsHashCode -->
+        <module name="EqualsHashCode">
+            <message key="equals.noEquals"
+                     value="Definition of ''hashCode()'' without corresponding definition of ''equals()''."/>
+            <message key="equals.noHashCode"
+                     value="Definition of ''equals()'' without corresponding definition of ''hashCode()''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#ExecutableStatementCount -->
+        <module name="ExecutableStatementCount">
+            <property name="max" value="30"/>
+            <property name="tokens" value="CTOR_DEF,METHOD_DEF,INSTANCE_INIT,STATIC_INIT"/>
+            <message key="executableStatementCount"
+                     value="Executable statement count is {0,number,integer} (max allowed is {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#FallThrough -->
+        <module name="FallThrough">
+            <message key="fall.through" value="Fall through from previous branch of the switch statement."/>
+            <message key="fall.through.last" value="Fall through from the last branch of the switch statement."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_design.html#InnerTypeLast -->
+        <module name="InnerTypeLast">
+            <message key="arrangement.members.before.inner" value="Fields and methods should be before inner classes."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#JavaNCSS -->
+        <module name="JavaNCSS">
+            <property name="methodMaximum" value="50"/>
+            <property name="classMaximum" value="1500"/>
+            <property name="fileMaximum" value="2000"/>
+            <message key="ncss.class"
+                     value="NCSS for this class is {0,number,integer} (max allowed is {1,number,integer})."/>
+            <message key="ncss.file"
+                     value="NCSS for this file is {0,number,integer} (max allowed is {1,number,integer})."/>
+            <message key="ncss.method"
+                     value="NCSS for this method is {0,number,integer} (max allowed is {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#LambdaParameterName -->
+        <module name="LambdaParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern" value="Name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#LocalVariableName -->
+        <module name="LocalVariableName">
+            <property name="tokens" value="VARIABLE_DEF"/>
+            <property name="format" value="^[a-züßöñó][a-züßöñóA-ZÜẞÖÑÓ0-9]*$"/>
+            <property name="allowOneCharVarInForLoop" value="true"/>
+            <message key="name.invalidPattern" value="Name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MagicNumber -->
+        <module name="MagicNumber">
+            <property name="tokens" value="NUM_DOUBLE, NUM_FLOAT, NUM_INT, NUM_LONG"/>
+            <property name="ignoreNumbers" value="-1, 0, 1, 2"/>
+            <property name="ignoreFieldDeclaration" value="true"/>
+            <property name="ignoreAnnotation" value="true"/>
+            <property name="ignoreHashCodeMethod" value="true"/>
+            <message key="magic.number" value="''{0}'' is a magic number."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#MethodLength -->
+        <module name="MethodLength">
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF"/>
+            <property name="max" value="150"/>
+            <property name="countEmpty" value="true"/>
+            <message key="maxLen.method"
+                     value="Method length is {0,number,integer} lines (max allowed is {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#MethodName -->
+        <module name="MethodName">
+            <property name="format" value="^[a-züßöñó][a-züßöñóA-ZÜẞÖÑÓ0-9]*$"/>
+            <property name="allowClassName" value="false"/>
+            <property name="applyToPublic" value="true"/>
+            <property name="applyToProtected" value="true"/>
+            <property name="applyToPackage" value="true"/>
+            <property name="applyToPrivate" value="true"/>
+            <message key="method.name.equals.class.name"
+                     value="Method Name ''{0}'' must not equal the enclosing class name."/>
+            <message key="name.invalidPattern" value="Name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#MethodTypeParameterName -->
+        <module name="MethodTypeParameterName">
+            <property name="format" value="^[A-Z]$"/>
+            <message key="name.invalidPattern" value="Name ''{0}'' must match pattern ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MissingSwitchDefault -->
+        <module name="MissingSwitchDefault">
+            <message key="missing.switch.default" value="switch without &quot;default&quot; clause."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#ModifiedControlVariable -->
+        <module name="ModifiedControlVariable">
+            <property name="skipEnhancedForLoopVariable" value="false"/>
+            <message key="modified.control.variable" value="Control variable ''{0}'' is modified."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MultipleStringLiterals -->
+        <module name="MultipleStringLiterals">
+            <property name="allowedDuplicates" value="2"/>
+            <message key="multiple.string.literal" value="The String {0} appears {1} times in the file."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MultipleVariableDeclarations -->
+        <module name="MultipleVariableDeclarations">
+            <message key="multiple.variable.declarations" value="Only one variable definition per line allowed."/>
+            <message key="multiple.variable.declarations.comma"
+                     value="Each variable declaration must be in its own statement."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#NeedBraces -->
+        <module name="NeedBraces">
+            <property name="allowSingleLineStatement" value="false"/>
+            <property name="allowEmptyLoopBody" value="false"/>
+            <message key="needBraces" value="''{0}'' construct must use '''{}'''s."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#NPathComplexity -->
+        <module name="NPathComplexity">
+            <property name="max" value="200"/>
+            <message key="npathComplexity"
+                     value="NPath Complexity is {0,number,integer} (max allowed is {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#OneStatementPerLine -->
+        <module name="OneStatementPerLine">
+            <message key="multiple.statements.line" value="Only one statement per line allowed."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#ParameterNumber -->
+        <module name="ParameterNumber">
+            <property name="max" value="7"/>
+            <property name="ignoreOverriddenMethods" value="false"/>
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF"/>
+            <message key="maxParam" value="More than {0,number,integer} parameters (found {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_imports.html#RedundantImport -->
+        <module name="RedundantImport">
+            <message key="import.duplicate" value="Duplicate import to line {0,number,integer} - {1}."/>
+            <message key="import.lang" value="Redundant import from the java.lang package - {0}."/>
+            <message key="import.same" value="Redundant import from the same package - {0}."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#RightCurly -->
+        <module name="RightCurly">
+            <property name="option" value="alone"/>
+            <property name="tokens"
+                      value="LITERAL_FINALLY, LITERAL_ELSE, CLASS_DEF, METHOD_DEF,
+                       CTOR_DEF, LITERAL_FOR, LITERAL_WHILE, STATIC_INIT, INSTANCE_INIT"/>
+            <message key="line.alone" value="''{0}'' at column {1} should be alone on a line."/>
+            <message key="line.break.before" value="''{0}'' at column {1} should have line break before."/>
+            <message key="line.same" value="''{0}'' at column {1} should be on the same line as the next part of \"/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#StringLiteralEquality -->
+        <module name="StringLiteralEquality">
+            <message key="string.literal.equality"
+                     value="Literal Strings should be compared using equals(), not ''{0}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#SuperClone -->
+        <module name="SuperClone">
+            <message key="missing.super.call" value="Method ''{0}'' should call ''super.{0}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#TodoComment -->
+        <module name="TodoComment">
+            <property name="format" value="TODO"/>
+            <message key="todo.match" value="Comment matches to-do format ''{0}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_imports.html#UnusedImports -->
+        <module name="UnusedImports">
+            <message key="import.unused" value="Unused import - {0}."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#UpperEll -->
+        <module name="UpperEll">
+            <message key="upperEll" value="Should use uppercase ''L''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#VariableDeclarationUsageDistance -->
+        <module name="VariableDeclarationUsageDistance">
+            <property name="allowedDistance" value="4"/>
+            <property name="ignoreVariablePattern" value=""/>
+            <property name="validateBetweenScopes" value="false"/>
+            <property name="ignoreFinal" value="true"/>
+            <message key="variable.declaration.usage.distance"
+                     value="Distance between variable ''{0}'' declaration and its first usage is {1}, but allowed {2}."/>
+            <message key="variable.declaration.usage.distance.extend"
+                     value="Distance between variable ''{0}'' declaration and its first usage is {1}, but allowed {2}.
+                     Consider making that variable final if you still need to store its value in advance
+                     (before method calls that might have side effects on the original value)."/>
+        </module>
+
+    </module>
+</module>

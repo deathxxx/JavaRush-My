@@ -1,0 +1,10 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.hitechrush.javarush">
+        <taskRunDebug implementation="com.homework.plugin.service.JavaTaskRunDebugService"/>
+        <pluginPlatform implementation="com.homework.plugin.service.JavaPluginPlatformService"/>
+        <sdk implementation="com.homework.plugin.service.JavaSdkService"/>
+        <sourceCodeFile implementation="com.homework.plugin.service.JavaSourceCodeFileService"/>
+        <styleCheck implementation="com.homework.plugin.service.JavaStyleCheckService"/>
+        <taskFiles implementation="com.homework.plugin.service.JavaTaskFilesService"/>
+    </extensions>
+</idea-plugin>
