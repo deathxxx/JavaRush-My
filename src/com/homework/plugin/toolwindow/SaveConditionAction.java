@@ -28,7 +28,7 @@ import java.util.function.Supplier;
 import java.util.logging.Logger;
 import org.jetbrains.annotations.NotNull;
 
-/** Copies the condition and writes it next to the task's .py file as .md and .html. The .py file itself is never written. */
+/** Copies the condition and writes it to the task folder as .md and .html named after the folder, e.g. task05.md. */
 public class SaveConditionAction extends DumbAwareAction {
    private static final Logger LOG = ((LoggerService)ApplicationManager.getApplication().getService(LoggerService.class)).getLogger();
    private final Supplier<Task> shownTask;
@@ -49,16 +49,15 @@ public class SaveConditionAction extends DumbAwareAction {
       CopyPasteManager.getInstance().setContents(new StringSelection(ConditionText.of(task, requirementsTitle)));
 
       try {
-         VirtualFile taskFile = ((PluginServiceProvider)ApplicationManager.getApplication().getService(PluginServiceProvider.class))
+         VirtualFile folder = ((PluginServiceProvider)ApplicationManager.getApplication().getService(PluginServiceProvider.class))
             .getService(TaskFilesService.class)
-            .getEntryPointFile(task);
-         if (taskFile == null || !taskFile.isValid() || taskFile.getParent() == null || !"py".equalsIgnoreCase(taskFile.getExtension())) {
+            .getTaskFilesRootVirtualFile(task);
+         if (folder == null || !folder.isValid()) {
             PluginNotifications.warn(localized("condition"), localized("condition.save.no.file"));
             return;
          }
 
-         VirtualFile folder = taskFile.getParent();
-         String baseName = taskFile.getNameWithoutExtension();
+         String baseName = folder.getName();
          Map<String, byte[]> files = new LinkedHashMap<>();
          files.put(baseName + ".md", ConditionText.markdown(task, requirementsTitle).getBytes(StandardCharsets.UTF_8));
          files.put(baseName + ".html", ConditionText.html(task, requirementsTitle).getBytes(StandardCharsets.UTF_8));
