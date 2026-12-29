@@ -1,0 +1,319 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Puppy Crawl//DTD Check Configuration 1.3//EN"
+        "http://www.puppycrawl.com/dtds/configuration_1_3.dtd">
+
+
+<module name="Checker">
+    <!--    LIST OF STANDARD CHECKS http://checkstyle.sourceforge.net/checks.html  -->
+
+    <!--    google checkstyle configuration:
+     https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/google_checks.xml  -->
+
+    <!--    sun checkstyle configuration:
+     https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/sun_checks.xml  -->
+
+    <property name="charset" value="UTF-8"/>
+
+    <property name="severity" value="error"/>
+    
+    <property name="haltOnException" value="false"/>
+
+    <property name="fileExtensions" value="java"/>
+
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!--http://checkstyle.sourceforge.net/config_sizes.html#LineLength -->
+    <module name="LineLength">
+        <property name="max" value="150"/>
+        <message key="maxLineLen"
+                 value="Строки не должны быть длиннее {0,number,integer} символов (найдена строка длинной {1,number,integer})."/>
+    </module>
+
+    <module name="TreeWalker">
+        <!--http://checkstyle.sourceforge.net/config_naming.html#AbbreviationAsWordInName -->
+        <module name="AbbreviationAsWordInName">
+            <property name="ignoreFinal" value="true"/>
+            <property name="allowedAbbreviationLength" value="3"/>
+            <message key="abbreviation.as.word"
+                     value="Слишком длинная аббревиатура ''{0}''. Количество заглавных буков подряд не должно быть больше чем ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#AnonInnerLength -->
+        <module name="AnonInnerLength">
+            <property name="max" value="20"/>
+            <message key="maxLen.anonInner"
+                     value="Длинна анонимного класса составляет {0,number,integer} строк (максимальная длинна должна быть {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#ArrayTypeStyle -->
+        <module name="ArrayTypeStyle">
+            <property name="javaStyle" value="true"/>
+            <message key="array.type.style" value="Рекомендуется использовать Java стиль объявления массивов."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#BooleanExpressionComplexity -->
+        <module name="BooleanExpressionComplexity">
+            <property name="max" value="3"/>
+            <message key="booleanExpressionComplexity"
+                     value="Сложность логического выражения составляет {0,number,integer} операций, (максимальная сложность должна быть {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#CatchParameterName -->
+        <module name="CatchParameterName">
+            <property name="format" value="^(e|t|ex|[a-z][a-z][a-zA-Z]+)$"/>
+            <message key="name.invalidPattern" value="Название переменной исключения ''{0}'' не соответствует паттерну ''{1}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#ClassTypeParameterName -->
+        <module name="ClassTypeParameterName">
+            <property name="format" value="^[A-Z]$"/>
+            <message key="name.invalidPattern" value="Имя параметризованого типа ''{0}'' должно состоять из одной заглавной буквы латинского алфавита."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#ConstantName -->
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+            <property name="applyToPublic" value="true"/>
+            <property name="applyToProtected" value="true"/>
+            <property name="applyToPackage" value="true"/>
+            <property name="applyToPrivate" value="true"/>
+            <message key="name.invalidPattern"
+                     value="Имя константы ''{0}'' должно состоять из заглавных латинских букв и цифр. Допускается использование нижнего подчеркивания. Цифра не должна быть первым символом."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#DefaultComesLast -->
+        <module name="DefaultComesLast">
+            <property name="skipIfLastAndSharedWithCase" value="false"/>
+            <message key="default.comes.last" value="Блок default должен быть последним в операторе switch."/>
+            <message key="default.comes.last.in.casegroup" value="Блок default должен быть последним в операторе switch."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#EmptyCatchBlock -->
+        <module name="EmptyCatchBlock">
+            <property name="exceptionVariableName" value="ignore"/>
+            <message key="catch.block.empty" value="Блок catch не должен быть пустым, кроме исключений с именем ignore."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#EmptyStatement -->
+        <module name="EmptyStatement">
+            <message key="empty.statement" value="Пустое выражение."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#EqualsAvoidNull -->
+        <module name="EqualsAvoidNull">
+            <message key="equals.avoid.null"
+                     value="Строковый литерал должен находиться в левой стороне при сравнении с помощью метода equals()."/>
+            <message key="equalsIgnoreCase.avoid.null"
+                     value="Строковый литерал должен находиться в левой стороне при сравнении с помощью метода equals()."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#EqualsHashCode -->
+        <module name="EqualsHashCode">
+            <message key="equals.noEquals"
+                     value="Не найден ''equals()'' соответствующий переопределенному ''hashCode()''."/>
+            <message key="equals.noHashCode"
+                     value="При переопределении ''equals()'' необходимо переопределить ''hashCode()''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#ExecutableStatementCount -->
+        <module name="ExecutableStatementCount">
+            <property name="max" value="30"/>
+            <property name="tokens" value="CTOR_DEF,METHOD_DEF,INSTANCE_INIT,STATIC_INIT"/>
+            <message key="executableStatementCount"
+                     value="Количество команд в одном блоке {0,number,integer} (максимально допустимое количество {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#FallThrough -->
+        <module name="FallThrough">
+            <message key="fall.through" value="Не пустой блок ''case'' должен содержать оператор ''break''"/>
+            <message key="fall.through.last" value="Последний блок ''case'' должен содержать оператор ''break''"/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_design.html#InnerTypeLast -->
+        <module name="InnerTypeLast">
+            <message key="arrangement.members.before.inner" value="Внутренние классы должны размещаться в конце класса."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#JavaNCSS -->
+        <module name="JavaNCSS">
+            <property name="methodMaximum" value="50"/>
+            <property name="classMaximum" value="1500"/>
+            <property name="fileMaximum" value="2000"/>
+            <message key="ncss.class"
+                     value="Количество строк без комментариев в классе {0,number,integer} (максимальное количество должно быть {1,number,integer})."/>
+            <message key="ncss.file"
+                     value="Количество строк без комментариев в файле {0,number,integer} (максимальное количество должно быть {1,number,integer})."/>
+            <message key="ncss.method"
+                     value="Количество строк без комментариев в методе {0,number,integer} (максимальное количество должно быть {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#LambdaParameterName -->
+        <module name="LambdaParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern" value="Имя параметра лямбда-выражения ''{0}'' должно соответствовать стилю lowerCamelCase."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#LocalVariableName -->
+        <module name="LocalVariableName">
+            <property name="tokens" value="VARIABLE_DEF"/>
+            <property name="format" value="^[a-züßöñó][a-züßöñóA-ZÜẞÖÑÓ0-9]*$"/>
+            <property name="allowOneCharVarInForLoop" value="true"/>
+            <message key="name.invalidPattern" value="Имя переменной ''{0}'' должно соответствовать стилю lowerCamelCase."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MagicNumber -->
+        <module name="MagicNumber">
+            <property name="tokens" value="NUM_DOUBLE, NUM_FLOAT, NUM_INT, NUM_LONG"/>
+            <property name="ignoreNumbers" value="-1, 0, 1, 2"/>
+            <!-- Значения сведены с английским конфигом 2026-08-17: до этого у русского
+                 и украинского проверка была строже, и один и тот же код студента получал
+                 разный вердикт в зависимости от языка интерфейса. -->
+            <property name="ignoreFieldDeclaration" value="true"/>
+            <property name="ignoreAnnotation" value="true"/>
+            <property name="ignoreHashCodeMethod" value="true"/>
+            <message key="magic.number" value="''{0}'' — магическое число."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#MethodLength -->
+        <module name="MethodLength">
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF"/>
+            <property name="max" value="150"/>
+            <property name="countEmpty" value="true"/>
+            <message key="maxLen.method"
+                     value="Длинна метода/конструктора {0,number,integer} строк (максимальная длинна должна составлять {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#MethodName -->
+        <module name="MethodName">
+            <property name="format" value="^[a-züßöñó][a-züßöñóA-ZÜẞÖÑÓ0-9]*$"/>
+            <property name="allowClassName" value="false"/>
+            <property name="applyToPublic" value="true"/>
+            <property name="applyToProtected" value="true"/>
+            <property name="applyToPackage" value="true"/>
+            <property name="applyToPrivate" value="true"/>
+            <message key="method.name.equals.class.name"
+                     value="Имя метода ''{0}'' не должно совпадать с именем класса."/>
+            <message key="name.invalidPattern" value="Имя метода ''{0}'' должно соответствовать стилю lowerCamelCase."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_naming.html#MethodTypeParameterName -->
+        <module name="MethodTypeParameterName">
+            <property name="format" value="^[A-Z]$"/>
+            <message key="name.invalidPattern" value="Имя параметризованого типа ''{0}'' должно состоять из одной заглавной буквы латинского алфавита."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MissingSwitchDefault -->
+        <module name="MissingSwitchDefault">
+            <message key="missing.switch.default" value="Найден оператор switch без блока &quot;default&quot;."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#ModifiedControlVariable -->
+        <module name="ModifiedControlVariable">
+            <property name="skipEnhancedForLoopVariable" value="false"/>
+            <message key="modified.control.variable" value="Переменная-счетчик ''{0}'' не должна изменяться в блоке цикла."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MultipleStringLiterals -->
+        <module name="MultipleStringLiterals">
+            <property name="allowedDuplicates" value="2"/>
+            <message key="multiple.string.literal" value="Строка {0} появляется в файле {1} раз(а)."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#MultipleVariableDeclarations -->
+        <module name="MultipleVariableDeclarations">
+            <message key="multiple.variable.declarations" value="Стоит объявлять только одну переменную на строку."/>
+            <message key="multiple.variable.declarations.comma"
+                     value="Объявление каждой переменной должно происходить в отдельном выражении."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#NeedBraces -->
+        <module name="NeedBraces">
+            <property name="allowSingleLineStatement" value="false"/>
+            <property name="allowEmptyLoopBody" value="false"/>
+            <message key="needBraces" value="''{0}'' конструкция должна находиться в фигурных скобках '''{}'''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_metrics.html#NPathComplexity -->
+        <module name="NPathComplexity">
+            <property name="max" value="200"/>
+            <message key="npathComplexity"
+                     value="NPath сложность составляет {0,number,integer} (максимально допустимая {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#OneStatementPerLine -->
+        <module name="OneStatementPerLine">
+            <message key="multiple.statements.line" value="Должно быть только одно выражение на строку."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_sizes.html#ParameterNumber -->
+        <module name="ParameterNumber">
+            <property name="max" value="7"/>
+            <property name="ignoreOverriddenMethods" value="false"/>
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF"/>
+            <message key="maxParam"
+                     value="Максимальное количество параметров метода/конструктора должно быть {0,number,integer}  (найдено {1,number,integer})."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_imports.html#RedundantImport -->
+        <module name="RedundantImport">
+            <message key="import.duplicate" value="Дублирование импортов на строке {0,number,integer} - {1}."/>
+            <message key="import.lang" value="Лишний импорт с пакета java.lang - {0}."/>
+            <message key="import.same" value="Лишний импорт с того же пакета - {0}."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_blocks.html#RightCurly -->
+        <module name="RightCurly">
+            <property name="option" value="alone"/>
+            <property name="tokens"
+                      value="LITERAL_FINALLY, LITERAL_ELSE, CLASS_DEF, METHOD_DEF,
+                       CTOR_DEF, LITERAL_FOR, LITERAL_WHILE, STATIC_INIT, INSTANCE_INIT"/>
+            <message key="line.alone" value="''{0}'' на позиции {1} должна быть на отдельной строке."/>
+            <message key="line.break.before" value="''{0}'' на позиции {1} должна стоять после перевода строки."/>
+            <message key="line.same" value="''{0}'' на позиции {1} должна быть на той же строке что и следующая часть \"/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#StringLiteralEquality -->
+        <module name="StringLiteralEquality">
+            <message key="string.literal.equality"
+                     value="Строки должны сравниваться используя equals(), а не ''==''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#SuperClone -->
+        <module name="SuperClone">
+            <message key="missing.super.call" value="Метод ''clone()'' должен вызывать ''super.clone()''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#TodoComment -->
+        <module name="TodoComment">
+            <property name="format" value="TODO"/>
+            <message key="todo.match" value="Комментарии содержат to-do примечания формата ''{0}''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_imports.html#UnusedImports -->
+        <module name="UnusedImports">
+            <message key="import.unused" value="Неиспользуемый импорт - {0}."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_misc.html#UpperEll -->
+        <module name="UpperEll">
+            <message key="upperEll" value="Для литералов типа long рекомендовано использовать заглавную ''L''."/>
+        </module>
+
+        <!--http://checkstyle.sourceforge.net/config_coding.html#VariableDeclarationUsageDistance -->
+        <module name="VariableDeclarationUsageDistance">
+            <property name="allowedDistance" value="4"/>
+            <property name="ignoreVariablePattern" value=""/>
+            <property name="validateBetweenScopes" value="false"/>
+            <property name="ignoreFinal" value="true"/>
+            <message key="variable.declaration.usage.distance"
+                     value="Расстояние между объявлением переменной ''{0}'' и её первым использованием {1} строк. Рекомендованное расстояние {2}."/>
+            <message key="variable.declaration.usage.distance.extend"
+                     value="Расстояние между объявлением переменной ''{0}'' и её первым использованием {1}. Рекомендованное расстояние {2}.
+                     Подумай над тем, возможно ли сделать переменную константой (final)."/>
+        </module>
+
+    </module>
+</module>

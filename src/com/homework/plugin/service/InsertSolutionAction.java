@@ -31,7 +31,7 @@ import java.util.Set;
 import java.util.logging.Logger;
 import org.jetbrains.annotations.NotNull;
 
-/** Diff toolbar button: appends every text file of the shown solution to the matching task file. */
+/** Diff toolbar button: appends every text file of the shown solution to the matching task file and comments out the old text. */
 public class InsertSolutionAction extends DumbAwareAction {
    static final String SEPARATOR = "#_____________________________";
    private static final Logger LOG = ((LoggerService)ApplicationManager.getApplication().getService(LoggerService.class)).getLogger();
@@ -66,7 +66,7 @@ public class InsertSolutionAction extends DumbAwareAction {
          collectExisting(taskRoot, "", existing);
          VirtualFile entry = files.getEntryPointFile(this.task);
          String entryPath = entry == null || !"py".equalsIgnoreCase(entry.getExtension()) ? null : VfsUtilCore.getRelativePath(entry, taskRoot);
-         Map<Document, String> additions = new LinkedHashMap<>();
+         Map<Document, String> changes = new LinkedHashMap<>();
          Map<String, String> created = new LinkedHashMap<>();
          List<String> done = new ArrayList<>();
          boolean already = false;
@@ -92,11 +92,11 @@ public class InsertSolutionAction extends DumbAwareAction {
                continue;
             }
 
-            String addition = SolutionAppend.addition(SEPARATOR, document.getText(), code);
-            if (addition == null) {
+            String merged = SolutionAppend.merge(target, SEPARATOR, document.getText(), code);
+            if (merged == null) {
                already = true;
             } else {
-               additions.put(document, addition);
+               changes.put(document, merged);
                done.add(target);
             }
          }
@@ -111,9 +111,9 @@ public class InsertSolutionAction extends DumbAwareAction {
                   child.setBinaryContent(file.getValue().getBytes(StandardCharsets.UTF_8));
                }
 
-               additions.forEach((document, text) -> document.insertString(document.getTextLength(), text));
+               changes.forEach(Document::setText);
             });
-            additions.keySet().forEach(FileDocumentManager.getInstance()::saveDocument);
+            changes.keySet().forEach(FileDocumentManager.getInstance()::saveDocument);
             ((UIRepaintService)ApplicationManager.getApplication().getService(UIRepaintService.class)).repaintTaskFileTree();
          }
 

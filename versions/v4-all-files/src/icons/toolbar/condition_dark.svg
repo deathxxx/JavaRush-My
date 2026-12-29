@@ -1,0 +1,6 @@
+<!-- Нарисовано под иконки окон нового интерфейса IDE: контур, один цвет, #6C707E / #CED0D6. -->
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.5 3C3.5 2.17157 4.17157 1.5 5 1.5H9.5L12.5 4.5V13C12.5 13.8284 11.8284 14.5 11 14.5H5C4.17157 14.5 3.5 13.8284 3.5 13V3Z" stroke="#CED0D6" stroke-linejoin="round"/>
+<path d="M9.5 1.5V4.5H12.5" stroke="#CED0D6" stroke-linejoin="round"/>
+<path d="M6 7.5H10M6 9.75H10M6 12H8.5" stroke="#CED0D6" stroke-linecap="round"/>
+</svg>

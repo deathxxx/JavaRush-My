@@ -1,0 +1,31 @@
+package com.homework.plugin.client.dto.user;
+
+public enum ProfessionInfo {
+   UNKNOWN,
+   JAVA,
+   JAVA_FULLSTACK,
+   PYTHON,
+   PYTHON_FULLSTACK,
+   FRONTEND,
+   FRONTEND_FULLSTACK,
+   DOCKER,
+   SQL,
+   C_SHARP,
+   JAVA_25,
+   PYTHON_MARATHON,
+   JAVA_MARATHON,
+   CHATGPT_APPS,
+   GO,
+   KOTLIN,
+   CPP,
+   SWIFT,
+   SPRING_A,
+   SPRING_B,
+   SPRING_C,
+   CLAUDE_CODE_FULL,
+   CLAUDE_CODE,
+   PYTHON_2026,
+   JAVA_2026,
+   DOCKER_2026,
+   GIT_2026;
+}

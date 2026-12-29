@@ -44,16 +44,30 @@ final class SolutionAppend {
       return result;
    }
 
-   /** Text to append, or null when the file already ends with this solution. */
-   static String addition(String separator, String current, String code) {
+   /**
+    * New content of the file: the old text commented out, the separator and the solution.
+    * Null when nothing changes. Files without comment syntax keep the old text as it is.
+    */
+   static String merge(String path, String separator, String current, String code) {
       String text = normalize(code);
       if (current.isBlank()) {
          return text;
       }
 
-      String block = separator + "\n" + text;
+      CommentStyle style = CommentStyle.of(path);
+      String block = (style == null ? separator : style.separator(separator)) + "\n" + text;
       String tail = current.stripTrailing();
-      return tail.endsWith(block.stripTrailing()) || tail.equals(text.stripTrailing()) ? null : "\n\n\n" + block;
+      if (tail.equals(text.stripTrailing())) {
+         return null;
+      }
+
+      if (tail.endsWith(block.stripTrailing())) {
+         // Inserted earlier; the text above it may still be live code.
+         String before = tail.substring(0, tail.length() - block.stripTrailing().length());
+         return style == null || style.isCommented(before) ? null : style.comment(before.stripTrailing() + "\n") + "\n\n\n" + block;
+      }
+
+      return (style == null ? current : style.comment(current)) + "\n\n\n" + block;
    }
 
    static String normalize(String code) {
