@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Флаги уведомлений</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Флаги уведомлений</h1>
+<p>Вы настраиваете уведомления в приложении: кто-то хочет письма на <span class="code-text-orange">email</span>, кто-то — <span class="code-text-orange">SMS</span>, кто-то — <span class="code-text-orange">push</span>. Внутри системы это хранится одной битовой маской: каждый включённый канал — это отдельный бит.</p>
+<p>Программа читает маску как <span class="code-text-orange">uint</span>, проверяет, какие флаги включены, и печатает названия включённых каналов в стабильном порядке. Если маска нулевая, нужно вывести, что флагов нет.</p>
+<h2>Требования</h2>
+<ol>
+<li>Должен быть объявлен пользовательский тип NotifyFlag на базе uint.</li>
+<li>Флаги FlagEmail, FlagSMS, FlagPush должны быть объявлены в одном const-блоке с использованием шаблона 1 &lt;&lt; iota.</li>
+<li>Программа должна прочитать одно число типа uint через fmt.Scan и после чтения привести его к типу NotifyFlag.</li>
+<li>Включённость каждого флага должна проверяться выражением вида mask&amp;FlagX != 0 (для Email/SMS/Push).</li>
+<li>Если маска не равна 0, программа должна печатать названия включённых каналов строго в порядке email, затем sms, затем push, выводя каждое название на отдельной строке и пропуская отключённые флаги.</li>
+<li>Если маска равна 0, программа должна вывести ровно одну строку: no flags.</li>
+</ol>
+</body>
+</html>

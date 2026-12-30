@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Позитивный ввод</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Позитивный ввод</h1>
+<p>
+Вы пишете маленькую утилиту для терминала: оператор вводит число — количество коробок в заказе. Ноль или отрицательное значение — это ошибка, и программа должна сразу остановиться, не продолжая работу, чтобы не наделать глупостей дальше по цепочке.
+</p>
+<p>
+Программа читает один токен-строку <span class="code-text-orange">rawCount</span>. Реализуйте функцию <span class="code-text-user">parsePositiveInt</span><span class="code-text-red">(</span><span class="code-text-orange">s</span> <span class="code-text-orange">string</span><span class="code-text-red">)</span> <span class="code-text-red">(</span><span class="code-text-orange">int</span>, <span class="code-text-orange">error</span><span class="code-text-red">)</span>: она пытается распарсить <span class="code-text-orange">int</span> через <span class="code-text-user">strconv.Atoi</span>. Если парсинг не удался — верните <span class="code-text-neon">0</span> и исходную ошибку. Если число получилось, но оно <span class="code-text-red">&lt;=</span> <span class="code-text-neon">0</span>, верните <span class="code-text-neon">0</span> и новую ошибку <span class="code-text-green">"number must be positive"</span> (через <span class="code-text-user">errors.New</span>). В <span class="code-text-user">main</span> после вызова сразу проверяйте <span class="code-text-orange">err</span> <span class="code-text-red">!=</span> <span class="code-text-gray">nil</span>, печатайте <span class="code-text-green">"error: &lt;текст&gt;"</span> и делайте ранний <span class="code-text-user">return</span>. Если ошибки нет — печатайте <span class="code-text-green">"n = &lt;число&gt;"</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Код должен импортировать ровно необходимые пакеты: fmt для вывода, strconv для Atoi, errors для создания собственной ошибки.</li>
+<li>В программе должна быть реализована функция parsePositiveInt(s string) (int, error), возвращающая число и ошибку по стандартному контракту Go.</li>
+<li>В parsePositiveInt нужно вызывать strconv.Atoi(s); если парсинг не удался, функция должна вернуть (0, исходную ошибку) без модификаций и без специальных &amp;ldquo;сентинельных&amp;rdquo; чисел (например, -1).</li>
+<li>Если число распарсилось, но значение &lt;= 0, parsePositiveInt должна вернуть (0, errors.New("number must be positive")).</li>
+<li>В main после вызова parsePositiveInt должна сразу выполняться проверка if err != nil { ...; return }, без продолжения выполнения программы при ошибке.</li>
+</ol>
+</body>
+</html>

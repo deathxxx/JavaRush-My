@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Две сметы</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Две сметы</h1>
+<p>Вы считаете стоимость работ для небольшого проекта и видите, как легко ошибиться из‑за приоритета операций: без скобок калькулятор умножит раньше, а со скобками — сначала сложит. Чтобы никто в команде не спорил <strong>“как правильно”</strong>, вы печатаете оба варианта.</p>
+<p>
+Программа читает три целых числа <span class="code-text-orange">baseCost</span>, <span class="code-text-orange">extraUnits</span> и <span class="code-text-orange">multiplier</span>. Затем вычисляет <span class="code-text-orange">estimateA</span> = <span class="code-text-orange">baseCost</span> <span class="code-text-red">+</span> <span class="code-text-orange">extraUnits</span><span class="code-text-red">*</span><span class="code-text-orange">multiplier</span> и <span class="code-text-orange">estimateB</span> = (<span class="code-text-orange">baseCost</span> <span class="code-text-red">+</span> <span class="code-text-orange">extraUnits</span>) <span class="code-text-red">*</span> <span class="code-text-orange">multiplier</span>. Оба результата нужно вывести в одной строке через пробел — без подписей и лишнего текста.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать пакет fmt и использовать его для ввода/вывода.</li>
+<li>Программа должна считать три целых числа baseCost, extraUnits и multiplier через fmt.Scan(&amp;baseCost, &amp;extraUnits, &amp;multiplier).</li>
+<li>Переменные baseCost, extraUnits, multiplier, estimateA и estimateB должны иметь целочисленный тип (int или int64).</li>
+<li>Значение estimateA должно вычисляться выражением baseCost + extraUnits*multiplier (без добавления скобок, полагаясь на приоритет операций).</li>
+<li>Значение estimateB должно вычисляться выражением (baseCost + extraUnits) * multiplier (со скобками вокруг суммы).</li>
+</ol>
+</body>
+</html>

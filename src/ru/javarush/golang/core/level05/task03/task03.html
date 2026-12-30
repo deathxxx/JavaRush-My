@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Список поручений</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Список поручений</h1>
+<p>Вы делаете крошечный консольный <span class="code-text-green">"органайзер"</span> для коллеги: утром он вводит, сколько задач планирует, а потом по одной вводит короткие названия (без пробелов). Программа должна красиво распечатать список, чтобы можно было сразу отправить его в чат.</p>
+<p>Сначала вводится целое число <span class="code-text-neon">N</span>, затем вводятся <span class="code-text-neon">N</span> слов — названий задач. Нужно вывести <span class="code-text-neon">N</span> строк в формате <span class="code-text-green">&lt;номер&gt; - &lt;название&gt;</span>, где нумерация начинается с <span class="code-text-neon">1</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна сначала считать целое число N, затем считать ровно N слов (названий задач) с помощью fmt.Scan, по одному слову на итерацию.</li>
+<li>Программа должна использовать цикл вида for init; cond; post, где счётчик инициализируется значением 1 и увеличивается до N включительно (i := 1; i &lt;= N; i++).</li>
+<li>На каждой итерации цикла переменная для названия задачи должна называться title и должна объявляться внутри тела цикла (а не до цикла).</li>
+<li>Для каждой из N задач программа должна вывести ровно одну строку строго в формате: &lt;номер&gt;&lt;пробел&gt;-&lt;пробел&gt;&lt;название&gt;&lt;перевод строки&gt;, где номер &amp;mdash; текущий счётчик (начиная с 1).</li>
+</ol>
+</body>
+</html>

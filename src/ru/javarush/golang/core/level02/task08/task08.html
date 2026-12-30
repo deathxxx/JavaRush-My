@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Бейдж участника</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Бейдж участника</h1>
+<p>Вы готовите консольную печать бейджа для митапа. Данные пока <span class="code-text-green">"зашиты"</span> в код: имя, фамилия и роль. А ещё организатор просит вывести длину полного имени, чтобы проверить, влезет ли надпись на наклейку.</p>
+<p>Создайте переменные <span class="code-text-orange">firstName</span> = <span class="code-text-green">"Ivan"</span>, <span class="code-text-orange">lastName</span> = <span class="code-text-green">"Petrov"</span>, <span class="code-text-orange">role</span> = <span class="code-text-green">"Junior Gopher"</span>. Соберите <span class="code-text-orange">fullName</span> вида <span class="code-text-green">"Ivan Petrov"</span> (между именем и фамилией один пробел), а затем выведите 4 строки в точном формате, включая длину <span class="code-text-orange">len</span>(<span class="code-text-orange">fullName</span>) как число.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна находиться в пакете main и содержать функцию func main().</li>
+<li>Программа должна импортировать только пакет "fmt" и не использовать другие импорты.</li>
+<li>В коде должны быть созданы строковые переменные firstName = "Ivan", lastName = "Petrov", role = "Junior Gopher".</li>
+<li>Переменная fullName должна быть собрана оператором + из firstName, одного пробела " " и lastName, чтобы получилась строка ровно вида "Ivan Petrov".</li>
+<li>Длина должна вычисляться выражением len(fullName) и использоваться как число при выводе.</li>
+</ol>
+</body>
+</html>

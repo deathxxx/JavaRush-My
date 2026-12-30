@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Паспорт констант</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Паспорт констант</h1>
+<p>Вы настраиваете <span class="code-text-green">«панель диагностики»</span> для маленького <span class="code-text-orange">Go‑сервиса</span>. В конфиге сервиса лежат разные константы: числа, текст, логический флаг и даже символ. Вам нужно вывести их так, чтобы по распечатке было видно не только значение, но и то, какой тип <span class="code-text-orange">Go</span> на самом деле за ними стоит (особенно интересно посмотреть на символ).</p>
+<p>Программа не читает никакой ввод. Она просто объявляет набор констант и печатает по одной строке на каждую: имя константы, её значение и её тип — как в мини‑паспорте.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа не должна читать данные из stdin и не должна ожидать пользовательский ввод; вся работа выполняется за счёт объявленных в коде констант.</li>
+<li>Код должен находиться в пакете main и содержать функцию main, которая запускает вывод &amp;ldquo;паспортов&amp;rdquo; констант.</li>
+<li>Должны быть объявлены untyped-константы без явного указания типа со значениями: n = 5, f = 1.25, s = "go", b = true, r = &amp;#39;A&amp;#39;; при этом в решении должны использоваться и одиночный const, и const-блок вида const ( ... ).</li>
+<li>Должны быть объявлены typed-константы: typedN типа int со значением 5 и typedS типа string со значением "go".</li>
+<li>Вывод должен содержать ровно 7 строк, по одной строке на каждую из констант (n, f, s, b, r, typedN, typedS), и каждая строка должна иметь формат: имя=&lt;значение&gt; type=&lt;тип&gt;.</li>
+</ol>
+</body>
+</html>

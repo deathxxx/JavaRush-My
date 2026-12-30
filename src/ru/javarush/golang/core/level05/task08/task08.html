@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Командный терминал</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Командный терминал</h1>
+<p>Вы делаете консольный терминал, который принимает команды пачками: каждая команда — это три целых числа <span class="code-text-orange">cmd</span> <span class="code-text-orange">a</span> <span class="code-text-orange">b</span>. В зависимости от <span class="code-text-orange">cmd</span> терминал либо считает результат и печатает его, либо игнорирует неверную команду, либо завершает работу.</p>
+<p><strong>Правила такие:</strong></p>
+<ul>
+<li><span class="code-text-orange">cmd = <span class="code-text-neon">1</span></span> печатает <span class="code-text-orange">a</span> <span class="code-text-red">+</span> <span class="code-text-orange">b</span></li>
+<li><span class="code-text-orange">cmd = <span class="code-text-neon">2</span></span> печатает <span class="code-text-orange">a</span> <span class="code-text-red">-</span> <span class="code-text-orange">b</span></li>
+<li><span class="code-text-orange">cmd = <span class="code-text-neon">3</span></span> печатает <span class="code-text-orange">a</span> <span class="code-text-red">*</span> <span class="code-text-orange">b</span></li>
+<li><span class="code-text-orange">cmd = <span class="code-text-neon">4</span></span> печатает <span class="code-text-orange">a</span> <span class="code-text-red">/</span> <span class="code-text-orange">b</span> <span class="code-text-gray">// целочисленное деление</span></li>
+<li><span class="code-text-orange">cmd = <span class="code-text-neon">0</span></span> — команда завершения: программа прекращает работу и ничего больше не печатает.</li>
+</ul>
+<p>Если <span class="code-text-orange">cmd</span> не в диапазоне <span class="code-text-neon">0</span>..<span class="code-text-neon">4</span>, тройка игнорируется без вывода.</p>
+<p>Если <span class="code-text-orange">cmd = <span class="code-text-neon">4</span></span> и <span class="code-text-orange">b = <span class="code-text-neon">0</span></span>, деление пропускается без вывода.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна читать из stdin последовательность троек целых чисел (cmd, a, b) и обрабатывать их по мере чтения.</li>
+<li>Обработка должна выполняться внутри бесконечного цикла for { ... }, при cmd == 0 программа должна выйти из цикла через break и больше ничего не печатать.</li>
+<li>Если чтение очередной тройки завершается ошибкой, программа должна корректно прекратить цикл и завершить работу без паники и без дополнительных сообщений.</li>
+<li>Если cmd не входит в диапазон 0..4, соответствующая тройка должна быть пропущена без вывода результата (через continue).</li>
+<li>Для cmd = 1..4 программа должна вычислять результат над int с использованием операций +, -, *, / (для cmd=4 &amp;mdash; целочисленное деление) и печатать результат, каждый &amp;mdash; в отдельной строке.</li>
+<li>Если cmd == 4 и b == 0, операция деления должна быть пропущена без вывода результата (через continue).</li>
+</ol>
+</body>
+</html>

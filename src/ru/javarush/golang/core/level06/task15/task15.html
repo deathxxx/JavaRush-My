@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Бюджет поездки</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Бюджет поездки</h1>
+<p>Вы делаете простую печать сметы для командировки: сотрудник вводит город, сколько дней он будет в пути, и сколько денег в день ему выделили.</p>
+<p>
+Программа читает <span class="code-text-orange">city</span> (одно слово), <span class="code-text-orange">days</span> (<span class="code-text-orange">int</span>) и <span class="code-text-orange">perDay</span> (<span class="code-text-orange">int</span>), затем считает <span class="code-text-orange">total</span> = <span class="code-text-orange">days</span> <span class="code-text-red">*</span> <span class="code-text-orange">perDay</span> и печатает одну строку:<br/>
+Trip to <span class="code-text-orange">&lt;city&gt;</span>: <span class="code-text-orange">&lt;days&gt;</span> days, $<span class="code-text-orange">&lt;perDay&gt;</span>/day, total=$<span class="code-text-orange">&lt;total&gt;</span>
+</p>
+<p>В конце строки должен быть перевод строки.</p>
+<p>
+Для вывода используйте <span class="code-text-user">fmt.Printf</span>, <span class="code-text-green">"%s"</span> для города и <span class="code-text-green">"%d"</span> для всех целых чисел.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать три значения из stdin через fmt.Scan (или fmt.Fscan): city (одно слово), days (int) и perDay (int).</li>
+<li>В решении должны быть переменные city типа string, days типа int и perDay типа int для хранения введённых значений.</li>
+<li>Программа должна вычислить total как произведение days * perDay.</li>
+<li>Программа должна вывести ровно одну строку с помощью fmt.Printf в формате: Trip to &lt;city&gt;: &lt;days&gt; days, $&lt;perDay&gt;/day, total=$&lt;total&gt; При этом символы двоеточия, запятых, $, и /day должны быть частью форматной строки.</li>
+</ol>
+</body>
+</html>

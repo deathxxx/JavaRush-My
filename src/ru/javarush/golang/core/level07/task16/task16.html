@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Сумма байтов</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Сумма байтов</h1>
+<p>Вы тестируете сетевой протокол, где два значения считаются байтами (<span class="code-text-neon">0</span>..<span class="code-text-neon">255</span>). Если сложить их как <span class="code-text-orange">uint8</span>, получится “переполнение по кругу” — ровно так, как работает байт в реальном протоколе. Но иногда нужен и “точный” результат без переполнения, чтобы сравнить и поймать ошибки.</p>
+<p>Программа читает <span class="code-text-orange">firstByteValue</span> и <span class="code-text-orange">secondByteValue</span> как <span class="code-text-orange">int</span>. Если хотя бы одно число не в диапазоне <span class="code-text-neon">0</span>..<span class="code-text-neon">255</span>, печатает <span class="code-text-green">"OUT"</span>. Иначе переводит оба значения в <span class="code-text-orange">uint8</span>, считает <span class="code-text-orange">wrappedSum</span> как сумму в <span class="code-text-orange">uint8</span>, а <span class="code-text-orange">exactSum</span> как сумму в <span class="code-text-orange">int</span> (через явное расширение). Затем печатает в одной строке <span class="code-text-orange">wrappedSum</span> и <span class="code-text-orange">exactSum</span>, разделяя их пробелом.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать `firstByteValue` и `secondByteValue` через `fmt.Scan` в переменные типа `int` (с использованием пакета `fmt`).</li>
+<li>Программа должна проверить через `if`, что оба введённых числа находятся в диапазоне от 0 до 255 включительно, с явными границами (`&lt; 0` или `&gt; 255`).</li>
+<li>Если хотя бы одно из чисел выходит за диапазон 0..255, программа должна вывести ровно `OUT` и не выполнять дальнейшие вычисления.</li>
+<li>При корректном вводе программа должна явно преобразовать оба значения из `int` в `uint8` (через `uint8(...)`) перед вычислением суммы байтов.</li>
+<li>Программа должна вычислить `wrappedSum` как сумму двух значений типа `uint8` так, чтобы результат оставался `uint8` и переполнение происходило &amp;ldquo;по кругу&amp;rdquo; (без дополнительных расширений типов в процессе сложения).</li>
+<li>Программа должна вычислить `exactSum` как сумму в `int`, выполняя явное преобразование каждого слагаемого из `uint8` в `int` перед сложением.</li>
+</ol>
+</body>
+</html>

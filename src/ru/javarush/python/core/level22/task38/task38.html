@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Изучение сетевых запросов через вкладку Network</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Изучение сетевых запросов через вкладку Network</h1>
+Откройте в браузере страницу https://openweathermap.org/api. Откройте DevTools в браузере Google Chrome для этой страницы. Используя вкладку Network, найдите AJAX-запрос smart_banner_android.js и скопируйте его URL. Напишите программу на Python, которая использует модуль requests для выполнения HTTP-запроса по этому URL и выводит статус-код ответа.
+<h2>Требования</h2>
+<ol>
+<li>В задаче необходимо открыть DevTools в браузере Google Chrome, чтобы проанализировать сетевые запросы, что предполагает понимание работы с этим инструментом.</li>
+<li>Задача требует воспользоваться вкладкой Network в DevTools для нахождения AJAX-запроса, что подразумевает умение ориентироваться в сетевых запросах и извлекать нужный URL.</li>
+<li>Программа должна использовать модуль requests для осуществления HTTP-запроса, что предполагает знание данного модуля и его применения для отправки запросов.</li>
+<li>Из задачи следует, что студент должен извлечь URL первого AJAX-запроса и использовать его в программе, что требует понимания методов копирования и применения URL из DevTools.</li>
+<li>Программа должна обрабатывать ответ, полученный от HTTP-запроса, и выводить его статус-код, что подразумевает знание структуры ответа HTTP-запроса и методов получения информации о статусе ответа с помощью requests.</li>
+<li>Программа должна корректно выводить на экран статус-код HTTP-ответа, что требует знания вывода данных в Python.</li>
+</ol>
+</body>
+</html>

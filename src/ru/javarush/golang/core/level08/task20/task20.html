@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Инспектор задач</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Инспектор задач</h1>
+<p>
+Вы делаете маленький <span class="code-text-green">"TaskInspector"</span> для команды: одна цифра отвечает за статус задачи (<span class="code-text-orange">new</span>, <span class="code-text-orange">in_progress</span>, <span class="code-text-orange">done</span>), а второе число — за набор флагов (<span class="code-text-orange">срочно</span>, <span class="code-text-orange">есть дедлайн</span>, <span class="code-text-orange">заблокировано</span>).
+</p>
+<p>
+Менеджеру нужно видеть это в понятном текстовом виде: статус — одним словом, а флаги — одной строкой через <span class="code-text-red">|</span> и в фиксированном порядке.
+</p>
+<p>
+Программа читает <span class="code-text-orange">statusCode</span> и <span class="code-text-orange">flagsCode</span>, затем печатает две строки: <span class="code-text-green">status=...</span> и <span class="code-text-green">flags=...</span>.
+</p>
+<p>
+Если статус неизвестен — <span class="code-text-green">unknown</span>. Если ни один известный флаг не включён — <span class="code-text-green">none</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>В программе должны быть объявлены два разных пользовательских типа: Status (на базе int) и TaskFlags (на базе uint), без использования &amp;ldquo;голых&amp;rdquo; int/uint для логики статуса/флагов.</li>
+<li>Должны быть объявлены константы StatusNew, StatusInProgress, StatusDone через iota для типа Status.</li>
+<li>Должны быть объявлены константы FlagUrgent, FlagHasDeadline, FlagBlocked для типа TaskFlags через выражения вида 1 &lt;&lt; iota.</li>
+<li>Программа должна читать два числа statusCode и flagsCode через fmt.Scan(&amp;statusCode, &amp;flagsCode).</li>
+<li>Должна быть реализована функция statusText(s Status) string, которая использует switch и возвращает "unknown" в ветке default для неизвестного значения.</li>
+<li>Должна быть реализована функция flagsText(f TaskFlags) string, которая проверяет включённость флагов побитовыми операциями (f &amp; FlagX) и сравнением результата с 0, формирует строку флагов в порядке urgent, затем deadline, затем blocked, соединяя включённые флаги символом &amp;#39;|&amp;#39; без пробелов; если не включён ни один известный флаг, функция должна вернуть "none".</li>
+</ol>
+</body>
+</html>

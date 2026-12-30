@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Завершение процессов определённого пользователя</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Завершение процессов определённого пользователя</h1>
+<p>Создайте нового пользователя с помощью команды `adduser` (при наличии прав суперпользователя). Затем выполните вход от имени этого пользователя (или используйте `su`) и запустите несколько процессов:</p>
+<pre class='language-bash line-numbers'><code>sleep 800 &amp;
+sleep 900 &amp;
+</code></pre>
+<p>Вернитесь к суперпользователю или основному пользователю и завершите все процессы, принадлежащие новому пользователю, с помощью `pkill -u username` (замените `username` на имя нового пользователя). Процессы завершены должны быть завершены.</p>
+<h2>Требования</h2>
+<ol>
+<li>Необходимо создать нового пользователя с помощью команды `adduser`, если у пользователя имеются права суперпользователя.</li>
+<li>Необходимо войти в систему под созданным пользователем, используя его учетные данные, или переключиться к нему с помощью команды `su`.</li>
+<li>От имени нового пользователя требуется запустить два фоновых процесса с использованием команды `sleep 800 &amp;` и `sleep 900 &amp;`.</li>
+<li>Использовать команду `pkill -u username` (где `username` &amp;mdash; имя нового пользователя) для завершения всех процессов, запущенных этим пользователем.</li>
+</ol>
+</body>
+</html>

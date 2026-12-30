@@ -1,0 +1,44 @@
+// package main
+
+// import "fmt"
+
+// func main() {
+// 	var systemTag string
+// 	fmt.Scan(&systemTag)
+
+// 	// Ответ по умолчанию: "не найдено" (паттерн index-or-minus-one)
+// 	answer := -1
+
+// 	for i, v := range systemTag {
+// 		_ = i
+// 		_ = v
+// 		// TODO: Найдите индекс первого символа '-' одним проходом по строке через range.
+// 		// TODO: При первом обнаружении: присвойте answer индекс i и завершите цикл через break.
+// 	}
+
+// 	fmt.Println(answer)
+// }
+
+
+// #_____________________________
+package main
+
+import "fmt"
+
+func main() {
+	var systemTag string
+	fmt.Scan(&systemTag)
+
+	// Ответ по умолчанию: "не найдено" (паттерн index-or-minus-one) 
+	answer := -1
+
+	// Один проход по строке: i — индекс (в байтах), v — символ.
+	for i, v := range systemTag {
+		if v == '-' { // сравнение строго как в требовании
+			answer = i
+			break // важно: останавливаемся на первом дефисе
+		}
+	}
+
+	fmt.Println(answer)
+}

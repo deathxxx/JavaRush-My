@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Проверка типов</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Проверка типов</h1>
+<p>Вы настраиваете <strong>“диагностический режим”</strong> для учебного проекта: программа читает значения, а затем печатает и сами значения, и их типы. Это помогает быстро увидеть, как <span class="code-text-orange">Go</span> воспринимает введённые данные.</p>
+<p>Программа должна считать из <span class="code-text-orange">stdin</span> два значения: целое число <span class="code-text-orange">x</span> и строку <span class="code-text-orange">s</span> (одно слово). Затем вывести две строки:</p>
+<ol>
+<li><span class="code-text-green">x=&lt;значение&gt;</span> <span class="code-text-orange">type=</span>&lt;тип&gt;</li>
+<li><span class="code-text-green">s=&lt;значение&gt;</span> <span class="code-text-orange">type=</span>&lt;тип&gt;</li>
+</ol>
+<p>Для значения используйте <span class="code-text-green">%v</span>, а для типа — <span class="code-text-green">%T</span>. <strong>Важно:</strong> в каждой строке значение и тип должны относиться к одной и той же переменной (то есть переменная передаётся два раза: один раз под <span class="code-text-green">%v</span>, второй — под <span class="code-text-green">%T</span>).</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin два значения: целое число x и строку s (одно слово), используя fmt.Scan или fmt.Fscan.</li>
+<li>Программа должна формировать весь вывод только с помощью fmt.Printf; использование fmt.Println (и аналогов для печати строк целиком) не допускается.</li>
+<li>Программа должна вывести строку формата `x=%v type=%T\n`, где в качестве аргументов под `%v` и под `%T` передаётся одна и та же переменная x (то есть x указывается два раза в вызове fmt.Printf).</li>
+<li>Программа должна вывести строку формата `s=%v type=%T\n`, где в качестве аргументов под `%v` и под `%T` передаётся одна и та же переменная s (то есть s указывается два раза в вызове fmt.Printf).</li>
+</ol>
+</body>
+</html>

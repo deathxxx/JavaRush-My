@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Анализ HTML для извлечения нескольких элементов</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Анализ HTML для извлечения нескольких элементов</h1>
+Напишите программу, которая загружает HTML с URL &quot;http://example.com&quot; с помощью библиотеки requests. Используя BeautifulSoup, извлеките и выведите на экран все ссылки (теги a) и их атрибуты href. Программа должна корректно обрабатывать отсутствие атрибута href.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна использовать библиотеку requests для загрузки HTML-страницы с URL "http://example.com".</li>
+<li>Программа должна использовать библиотеку BeautifulSoup для анализа загруженного HTML-кода.</li>
+<li>Программа должна извлекать все теги &lt;a&gt; из загруженной HTML-страницы.</li>
+<li>Для каждого найденного тега &lt;a&gt; программа должна извлекать значение атрибута href.</li>
+<li>Программа должна корректно обрабатывать случаи, когда у тега &lt;a&gt; отсутствует атрибут href, и не должна вызывать ошибки в таких случаях.</li>
+<li>Программа должна выводить извлеченные ссылки и их href-атрибуты на экран.</li>
+</ol>
+</body>
+</html>

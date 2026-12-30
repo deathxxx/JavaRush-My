@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Маршрут посылки</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Маршрут посылки</h1>
+<p>Вы делаете консольный трекер заказов. У заказа есть статус (<span class="code-text-green">"new"</span>, <span class="code-text-green">"canceled"</span>, <span class="code-text-green">"done"</span>) и два флага: оплачено ли (<span class="code-text-orange">paid</span>) и отправлено ли (<span class="code-text-orange">shipped</span>). По этим данным нужно вывести одно понятное слово для экрана оператора — и при этом не утонуть во вложенных проверках.</p>
+<p>Программа читает: <span class="code-text-orange">status</span> (строка), <span class="code-text-orange">paid</span> (<span class="code-text-neon">0</span> или <span class="code-text-neon">1</span>), <span class="code-text-orange">shipped</span> (<span class="code-text-neon">0</span> или <span class="code-text-neon">1</span>). <span class="code-text-orange">status</span> может быть <span class="code-text-green">"new"</span>, <span class="code-text-green">"canceled"</span> или <span class="code-text-green">"done"</span>.</p>
+<ul>
+<li>Если <span class="code-text-orange">status</span> равен <span class="code-text-green">"canceled"</span>, программа должна вывести <span class="code-text-green">"canceled"</span> и завершить работу (значения <span class="code-text-orange">paid</span>/<span class="code-text-orange">shipped</span> в этом случае игнорируются).</li>
+<li>Если <span class="code-text-orange">status</span> не равен <span class="code-text-green">"new"</span>, <span class="code-text-green">"canceled"</span> или <span class="code-text-green">"done"</span>, программа должна вывести <span class="code-text-green">"invalid status"</span> и завершить работу.</li>
+<li>Если <span class="code-text-orange">paid</span> или <span class="code-text-orange">shipped</span> не равны <span class="code-text-neon">0</span>/<span class="code-text-neon">1</span>, программа должна вывести <span class="code-text-green">"invalid flags"</span> и завершить работу.</li>
+</ul>
+<p><strong>Дальше правила такие:</strong></p>
+<ul>
+<li>Для <span class="code-text-orange">status</span> == <span class="code-text-green">"new"</span>:
+    <ul>
+<li><span class="code-text-orange">paid</span> == <span class="code-text-neon">0</span> → <span class="code-text-green">"waiting_payment"</span></li>
+<li><span class="code-text-orange">paid</span> == <span class="code-text-neon">1</span> и <span class="code-text-orange">shipped</span> == <span class="code-text-neon">0</span> → <span class="code-text-green">"waiting_shipment"</span></li>
+<li><span class="code-text-orange">paid</span> == <span class="code-text-neon">1</span> и <span class="code-text-orange">shipped</span> == <span class="code-text-neon">1</span> → <span class="code-text-green">"in_transit"</span></li>
+</ul>
+</li>
+<li>Для <span class="code-text-orange">status</span> == <span class="code-text-green">"done"</span>:
+    <ul>
+<li><span class="code-text-orange">paid</span> == <span class="code-text-neon">0</span> или <span class="code-text-orange">shipped</span> == <span class="code-text-neon">0</span> → <span class="code-text-green">"invalid state"</span></li>
+<li><span class="code-text-orange">paid</span> == <span class="code-text-neon">1</span> и <span class="code-text-orange">shipped</span> == <span class="code-text-neon">1</span> → <span class="code-text-green">"completed"</span></li>
+</ul>
+</li>
+</ul>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать три значения через fmt.Scan(&amp;status, &amp;paid, &amp;shipped), где status &amp;mdash; строка, paid и shipped &amp;mdash; целые флаги (0 или 1).</li>
+<li>Если status == "canceled", программа должна вывести "canceled" и немедленно завершить работу (paid/shipped игнорируются). Если status не равен "new", "canceled" или "done", программа должна вывести "invalid status" и немедленно завершить работу. Если paid или shipped не равны 0 или 1, программа должна вывести "invalid flags" и немедленно завершить работу.</li>
+<li>После успешной валидации программа должна определить и вывести ровно одно итоговое слово по правилам: для status == "new": waiting_payment / waiting_shipment / in_transit в зависимости от paid/shipped; для status == "done": вывести "invalid state", если paid == 0 или shipped == 0, иначе "completed" при paid == 1 и shipped == 1.</li>
+<li>В решении нельзя использовать switch и нельзя использовать циклы; ранние выходы должны быть реализованы через guard clauses (печать + return), а основная логика после валидации должна оставаться плоской и читаемой.</li>
+</ol>
+</body>
+</html>

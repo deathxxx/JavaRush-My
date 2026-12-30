@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ремонт карты</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Ремонт карты</h1>
+<p>В вашей игре карта уровня хранится строкой: символ <span class="code-text-red">#</span> означает сломанную плитку, и движок требует заменить её на <span class="code-text-red">*</span>, чтобы пометить как “временно закрыто”. При этом разработчикам важно знать, сколько плиток пришлось заменить, чтобы оценить масштаб проблемы.</p>
+<p>Программа читает из <span class="code-text-orange">stdin</span> одну строку <span class="code-text-orange">levelRow</span> без пробелов и строит новую строку <span class="code-text-orange">fixedRow</span>, проходя по <span class="code-text-orange">levelRow</span> циклом <span class="code-text-orange">for range</span>. Каждый символ <span class="code-text-red">'#'</span> заменяется на <span class="code-text-red">'*'</span>, остальные символы копируются без изменений. После обработки нужно вывести: в первой строке <span class="code-text-orange">fixedRow</span>, во второй строке — количество замен <span class="code-text-orange">replacedCount</span>.</p>
+<pre class="language-go line-numbers"><code>
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать пакет fmt и прочитать из stdin одну строку levelRow без пробелов с помощью fmt.Scan.</li>
+<li>Программа должна обойти levelRow циклом вида for _, v := range levelRow, используя v как текущий символ (rune).</li>
+<li>При обходе, если v == &amp;#39;#&amp;#39;, программа должна добавить в fixedRow символ "*" и увеличить счётчик replacedCount на 1; иначе программа должна добавить в fixedRow string(v) без изменений.</li>
+<li>Программа должна собрать новую строку fixedRow последовательно по мере обхода исходной строки, сохраняя порядок символов и выполняя только описанные замены.</li>
+<li>Программа должна вывести fixedRow в первой строке, а replacedCount &amp;mdash; во второй строке.</li>
+</ol>
+</body>
+</html>

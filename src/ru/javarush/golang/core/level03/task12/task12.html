@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Проверка деления</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Проверка деления</h1>
+<p>
+Вы пишете маленький <span class="code-text-green">“санитайзер”</span> для расчётов: система получает <span class="code-text-orange">a</span>, делитель <span class="code-text-orange">denom</span> и порог <span class="code-text-orange">limit</span>. Нужно проверить сразу два условия: делитель не ноль, и результат целочисленного деления меньше порога. Но главное — сделать это безопасно: деление должно выполняться только тогда, когда делить можно.
+</p>
+<p>
+Программа читает три целых числа: <span class="code-text-orange">a</span>, <span class="code-text-orange">denom</span> и <span class="code-text-orange">limit</span>. Затем формирует единое условие так, чтобы <span class="code-text-orange">a</span><span class="code-text-red">/</span><span class="code-text-orange">denom</span> вычислялось только при <span class="code-text-orange">denom</span> <span class="code-text-red">!=</span> <span class="code-text-neon">0</span>, используя короткое вычисление через <span class="code-text-red">&amp;&amp;</span>:
+</p>
+<pre class="language-go line-numbers"><code>denom != 0 &amp;&amp; (a/denom &lt; limit)
+</code></pre>
+<p>
+Если условие истинно — вывести <span class="code-text-green">OK</span>, иначе — <span class="code-text-green">FAIL</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать через fmt.Scan три значения типа int: a, denom и limit.</li>
+<li>Программа должна использовать условие строго в виде: denom != 0 &amp;&amp; (a/denom &lt; limit), где скобки вокруг (a/denom &lt; limit) обязательны.</li>
+<li>Программа должна применять оператор &amp;&amp; так, чтобы выражение a/denom никогда не вычислялось при denom == 0, и деление на ноль было невозможно при любых входных данных.</li>
+<li>Программа должна использовать конструкцию if/else для вывода результата в зависимости от истинности условия.</li>
+</ol>
+</body>
+</html>

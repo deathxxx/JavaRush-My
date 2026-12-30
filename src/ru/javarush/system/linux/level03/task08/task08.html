@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Мониторинг логов в реальном времени</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Мониторинг логов в реальном времени</h1>
+<p>Организуйте просмотр логов в реальном времени для сервиса `ssh`. Откройте второе окно терминала, перезапустите сервис `ssh` и проверьте, как это отображается в логах.</p>
+<h2>Требования</h2>
+<ol>
+<li>Для мониторинга логов в реальном времени необходимо использовать команду `journalctl` с соответствующими параметрами.</li>
+<li>Логи должны быть отфильтрованы для сервиса `ssh` с использованием флага `-u`.</li>
+<li>Логи должны отображаться в режиме реального времени с использованием флага `-f`.</li>
+<li>Сервис `ssh` должен быть перезапущен в другом терминале для проверки, как это отображается в логах.</li>
+<li>Изменения, связанные с перезапуском `ssh`, должны отображаться в логах.</li>
+<li>Запуск операций по перезапуску `ssh` должен быть выполнен в отдельном окне терминала, чтобы логирование можно было наблюдать параллельно.</li>
+<li>Пользователь должен выполнять команды с правами администратора для корректного доступа к логам и управления сервисами.</li>
+</ol>
+</body>
+</html>

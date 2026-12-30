@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Проверка логина</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Проверка логина</h1>
+<p>Вы делаете регистрацию в маленьком консольном сервисе. Пользователь вводит логин без пробелов (ASCII), а вы должны проверить, подходит ли он под правила <span class="code-text-green">"простого идентификатора"</span>, чтобы дальше его можно было безопасно использовать как имя переменной/ключ.</p>
+<p><strong>Правила такие:</strong></p>
+<ul>
+<li>первый символ — буква <span class="code-text-orange">A–Z</span>, <span class="code-text-orange">a–z</span> или <span class="code-text-orange">_</span>.</li>
+<li>Все остальные символы — буквы <span class="code-text-orange">A–Z</span>, <span class="code-text-orange">a–z</span>, цифры <span class="code-text-orange">0–9</span> или <span class="code-text-orange">_</span>.</li>
+</ul>
+<p>Если строка корректна, выведите <span class="code-text-green">OK</span>. Если нет — выведите <span class="code-text-green">INVALID N</span>, где <span class="code-text-orange">N</span> это индекс первого неправильного символа.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать пакет fmt и считать одну строку логина (без пробелов) через fmt.Scan.</li>
+<li>Проверка логина должна выполняться одним проходом по строке циклом `for i, v := range login`, без создания копий строки и без дополнительных проходов.</li>
+<li>Для символа с индексом `i == 0` программа должна отдельно проверить допустимость: `A&amp;ndash;Z`, `a&amp;ndash;z` или `_` (через сравнения вида `v &gt;= &amp;#39;a&amp;#39; &amp;&amp; v &lt;= &amp;#39;z&amp;#39;` и аналогичные).</li>
+<li>Для всех символов с индексом `i &gt; 0` программа должна проверять допустимость: `A&amp;ndash;Z`, `a&amp;ndash;z`, `0&amp;ndash;9` или `_` (также через сравнения по диапазонам символов).</li>
+<li>При обнаружении первого недопустимого символа программа должна запомнить его индекс `i` и немедленно завершить цикл через `break`, не продолжая проверку.</li>
+</ol>
+</body>
+</html>

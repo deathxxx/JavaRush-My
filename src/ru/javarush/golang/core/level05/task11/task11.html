@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Первый дефис</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Первый дефис</h1>
+<p>
+Вы принимаете <span class="code-text-green">“системный идентификатор”</span> в виде строки без пробелов (ASCII). Иногда в него вставляют дефис <span class="code-text-red">`-`</span>, чтобы отделить префикс.
+Вам нужно быстро найти, где впервые появился дефис, чтобы потом разрезать строку (в следующих задачах), но пока — просто вывести позицию.
+</p>
+<p>
+Программа читает строку <span class="code-text-orange">systemTag</span> и выводит индекс первого символа <span class="code-text-red">-</span>. Если дефиса нет — выводит <span class="code-text-neon">-1</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать одну строку systemTag из stdin через fmt.Scan (строка без пробелов, ASCII).</li>
+<li>Программа должна использовать переменную answer, которая до начала поиска инициализируется значением -1.</li>
+<li>Поиск первого дефиса должен выполняться одним проходом по строке с циклом вида for i, v := range systemTag, где i &amp;mdash; индекс символа, v &amp;mdash; текущий символ.</li>
+<li>При первом обнаружении дефиса сравнение должно выполняться как v == &amp;#39;-&amp;#39;, после чего answer должен получить значение i, и цикл должен завершиться через break (чтобы не искать дальше).</li>
+<li>Программа должна вывести в stdout ровно одно число (answer) и перевод строки.</li>
+</ol>
+</body>
+</html>

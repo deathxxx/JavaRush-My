@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Счётчик скидок</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Счётчик скидок</h1>
+<p>
+В отчёте магазина вам нужно понять, сколько покупок прошло по <span class="code-text-green">“чётному”</span> коду акции: акция считается чётной, если её код делится на <span class="code-text-neon">2</span> без остатка. Коды приходят потоком — хранить их все не нужно, достаточно сразу считать результат.
+</p>
+<p>
+Программа читает целое число <span class="code-text-orange">codesCount</span>, а затем читает <span class="code-text-orange">codesCount</span> целых чисел и считает, сколько среди них чётных. Ввод: сначала <span class="code-text-orange">codesCount</span>, затем <span class="code-text-orange">codesCount</span> чисел. Программа должна вывести одно целое число — количество чётных среди введённых. Если <span class="code-text-orange">codesCount</span> равно <span class="code-text-neon">0</span>, результатом является <span class="code-text-neon">0</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать целое число codesCount, затем прочитать ровно codesCount целых чисел, используя fmt.Scan.</li>
+<li>Программа должна использовать один цикл for, который выполняется codesCount раз, чтобы последовательно обработать каждый код акции.</li>
+<li>Внутри цикла программа должна определять чётность кода условием x%2 == 0.</li>
+<li>Программа должна хранить количество чётных кодов в переменной-счётчике (например, evenCodesCount), начинать с 0 и увеличивать на 1 (evenCodesCount++) при выполнении условия чётности.</li>
+<li>Программа не должна использовать слайсы/массивы или другие структуры для сохранения всех введённых кодов; обработка должна выполняться по мере чтения.</li>
+</ol>
+</body>
+</html>

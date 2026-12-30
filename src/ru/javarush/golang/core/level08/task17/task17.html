@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Светофор переводчик</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Светофор переводчик</h1>
+<p>Вы подключились к контроллеру перекрёстка: он присылает короткий числовой код цвета, а оператору нужно видеть понятный текст — <span class="code-text-green">red</span>, <span class="code-text-green">yellow</span> или <span class="code-text-green">green</span>. Иногда контроллер может прислать мусорный код, и тогда важно честно показать <span class="code-text-green">unknown</span>, а не угадывать.</p>
+<p>Напишите программу, которая читает <span class="code-text-orange">lightCode</span>, превращает его в ваш enum-тип <span class="code-text-orange">Light</span>, прогоняет через функцию расшифровки и печатает ровно одну строку с результатом.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна объявить пользовательский тип `type Light int`.</li>
+<li>Программа должна объявить константы `LightRed`, `LightYellow`, `LightGreen` через `iota` строго в порядке red, yellow, green, чтобы значения соответствовали `0, 1, 2`.</li>
+<li>Программа должна реализовать функцию `lightText(l Light) string`, которая возвращает ровно одну из строк: `red`, `yellow`, `green` или `unknown` в зависимости от значения `l`.</li>
+<li>В логике определения текста (и в других проверках по коду цвета) нельзя использовать числовые литералы `0/1/2`; сравнения и ветвления должны опираться только на `LightRed/LightYellow/LightGreen`.</li>
+<li>Программа должна прочитать `lightCode` через `fmt.Scan`, преобразовать его в `Light(lightCode)` в `main`, и вывести через `fmt.Println` ровно одну строку &amp;mdash; результат вызова `lightText(...)`.</li>
+</ol>
+</body>
+</html>

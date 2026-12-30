@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Перестановка мест</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Перестановка мест</h1>
+<p>Вы пишете мини-игру <span class="code-text-green">"перемешай рычаги"</span>: на вход приходит два целых числа <span class="code-text-orange">a</span> и <span class="code-text-orange">b</span> — значения в двух слотах. По сценарию игрок нажимает кнопку, и значения должны поменяться местами мгновенно, без <span class="code-text-green">"третьего кармана"</span> для временного хранения.</p>
+<p>Программа должна считать из <span class="code-text-orange">stdin</span> два целых числа <span class="code-text-orange">a</span> и <span class="code-text-orange">b</span>, затем обменять их местами с помощью множественного присваивания в одной строке (идея вида <span class="code-text-user">a, b = b, a</span>), не используя третью временную переменную.</p>
+<p>После обмена программа должна вывести одну строку формата:<br/>
+<span class="code-text-orange">a</span>=&lt;значение&gt; <span class="code-text-orange">b</span>=&lt;значение&gt;
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать пакет fmt и считать из stdin два целых числа a и b с помощью fmt.Scan.</li>
+<li>Программа должна поменять местами значения a и b, не используя третью временную переменную (tmp или аналог).</li>
+<li>Обмен значений должен быть выполнен одной операцией множественного присваивания в одной строке (например, a, b = b, a).</li>
+<li>После обмена программа должна вывести ровно одну строку строго в формате: a=&lt;значение&gt; b=&lt;значение&gt;, где между частями ровно один пробел.</li>
+<li>Вывод должен завершаться переводом строки, а значения должны выводиться как целые числа (int) через %d или эквивалентным способом.</li>
+</ol>
+</body>
+</html>

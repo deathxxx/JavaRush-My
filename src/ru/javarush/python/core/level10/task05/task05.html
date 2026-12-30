@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Обработка исключений.</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Обработка исключений.</h1>
+Напишите функцию safe_division, которая принимает два числа и выполняет их деление.
+Обработайте исключения, которые могут возникнуть при делении на ноль
+и при передаче некорректных значений (например, строки вместо чисел).
+Функция должна возвращать сообщение об ошибке или результат деления.
+<h2>Требования</h2>
+<ol>
+<li>Функция safe_division должна обрабатывать исключение ZeroDivisionError, которое возникает при делении на ноль, и возвращать сообщение об ошибке.</li>
+<li>Функция safe_division должна обрабатывать исключение TypeError, которое возникает при передаче некорректных значений (например, строк вместо чисел), и возвращать соответствующее сообщение об ошибке.</li>
+<li>Функция safe_division должна возвращать результат деления в случае, если входные данные корректны и деление не на ноль.</li>
+<li>Функция должна иметь блок try-except, который корректно обрабатывает все возможные исключения, связанные с некорректным вводом и делением на ноль.</li>
+</ol>
+</body>
+</html>

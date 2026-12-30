@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лента новостей</title>
+</head>
+<body>
+    <h1>Лента новостей</h1>
+    <div id="loading">Загрузка...</div>
+    <div id="news"></div>
+    <script>
+        // Новости приходят не сразу, а по одной, как ответы сервера
+        const items = [
+            {text: "Курс доллара вырос", type: "finance"},
+            {text: "Завтра ожидается дождь", type: "weather"},
+            {text: "Сборная выиграла матч", type: "sport"},
+            {text: "Вышла новая версия Python", type: "tech"}
+        ];
+        const news = document.getElementById("news");
+        items.forEach((item, i) => {
+            setTimeout(() => {
+                const div = document.createElement("div");
+                div.className = "dynamic-content";
+                div.setAttribute("data-type", item.type);
+                div.textContent = item.text;
+                news.appendChild(div);
+                if (i === items.length - 1) {
+                    // Все элементы загружены: индикатор загрузки убираем
+                    document.getElementById("loading").remove();
+                }
+            }, 1000 * (i + 1));
+        });
+    </script>
+</body>
+</html>

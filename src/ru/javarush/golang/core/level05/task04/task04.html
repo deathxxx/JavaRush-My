@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Чётный режим</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Чётный режим</h1>
+<p>У вас есть устройство, которое работает только на <span class="code-text-green">“чётных шагах”</span> (<span class="code-text-neon">0</span>, <span class="code-text-neon">2</span>, <span class="code-text-neon">4</span>, ...). Оператор вводит верхнюю границу <span class="code-text-orange">N</span>, а программа должна вывести все чётные значения от <span class="code-text-neon">0</span> до <span class="code-text-orange">N</span> включительно — чтобы по этому списку можно было проверить, какие режимы доступны.</p>
+<p>Если <span class="code-text-orange">N</span> <span class="code-text-red">=</span> <span class="code-text-neon">0</span>, нужно вывести только <span class="code-text-neon">0</span>. Если <span class="code-text-orange">N</span> <span class="code-text-red">=</span> <span class="code-text-neon">7</span>, нужно вывести <span class="code-text-neon">0 2 4 6</span>. Все числа печатаются в одной строке через пробел, без пробела после последнего числа, и с переводом строки в конце.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать одно целое число N из stdin с помощью fmt.Scan.</li>
+<li>Программа должна использовать цикл вида for init; cond; post со счётчиком, который инициализируется значением 0 и увеличивается на 2 на каждой итерации (например, i = i + 2).</li>
+<li>Программа должна вывести все чётные числа от 0 до N включительно в порядке возрастания; условие цикла должно допускать вывод N, если N &amp;mdash; чётное.</li>
+<li>Все числа должны быть напечатаны в одной строке, разделённые ровно одним пробелом, без пробела после последнего числа, и с переводом строки в конце.</li>
+</ol>
+</body>
+</html>

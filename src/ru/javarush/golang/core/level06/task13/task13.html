@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Паспортное приветствие</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Паспортное приветствие</h1>
+<p>Вы пишете консольный <span class="code-text-green">“мини-регистратор”</span> для мероприятия: человек вводит имя (одно слово) и возраст (целое число), а вы печатаете аккуратное приветствие по шаблону, которое сразу можно показать на бейдже.</p>
+<p>Программа должна считать имя и возраст, а затем вывести ровно одну строку строго в формате:<br/>
+<span class="code-text-green">Hello, &lt;name&gt;! Age=&lt;age&gt;</span><br/>
+В конце строки должен быть перевод строки.</p>
+<p>Печатать нужно через <span class="code-text-orange">fmt.Printf</span>, используя <span class="code-text-green">%s</span> для имени и <span class="code-text-green">%d</span> для возраста — как в настоящем шаблоне отчёта.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin два значения: имя (одно слово) и возраст (целое число) с помощью fmt.Scan или fmt.Fscan.</li>
+<li>Имя должно храниться в переменной типа string, возраст &amp;mdash; в переменной типа int.</li>
+<li>Программа должна вывести результат ровно одной строкой, используя fmt.Printf.</li>
+<li>В выводе должны использоваться спецификаторы %s для имени и %d для возраста, а количество спецификаторов должно совпадать с количеством переданных аргументов.</li>
+</ol>
+</body>
+</html>

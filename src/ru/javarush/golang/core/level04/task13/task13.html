@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Билетная очередь</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Билетная очередь</h1>
+<p>Вы пишете маленький <span class="code-text-green">"автомат талонов"</span> в МФЦ: оператор вводит <span class="code-text-orange">n</span>, и автомат должен выдать ровно <span class="code-text-orange">n</span> талонов с номерами, начиная с нуля. Здесь легко ошибиться на границе и выдать лишний талон или недодать один — а очередь это не простит.</p>
+<p>Программа читает целое число <span class="code-text-orange">ticketsCount</span> и выводит ровно <span class="code-text-orange">ticketsCount</span> строк. На <span class="code-text-orange">i</span>‑й строке (нумерация с нуля) программа печатает число <span class="code-text-orange">i</span>, то есть при <span class="code-text-orange">ticketsCount</span> <span class="code-text-red">=</span> <span class="code-text-neon">5</span> должны появиться <span class="code-text-neon">0</span>, <span class="code-text-neon">1</span>, <span class="code-text-neon">2</span>, <span class="code-text-neon">3</span>, <span class="code-text-neon">4</span> — каждое на отдельной строке. Если <span class="code-text-orange">ticketsCount</span> меньше либо равно <span class="code-text-neon">0</span>, программа должна вывести одну строку: <span class="code-text-green">empty</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать одно целое число `ticketsCount` из стандартного ввода с помощью `fmt.Scan`.</li>
+<li>Если `ticketsCount &lt;= 0`, программа должна вывести ровно одну строку `empty` и не запускать цикл вывода талонов.</li>
+<li>Если `ticketsCount &gt; 0`, программа должна использовать цикл `for` со счётчиком для генерации номеров талонов.</li>
+<li>При `ticketsCount &gt; 0` программа должна вывести числа строго в диапазоне от `0` до `ticketsCount-1` включительно, без пропуска и без лишнего значения.</li>
+<li>При `ticketsCount &gt; 0` программа должна напечатать ровно `ticketsCount` строк в stdout, по одному числу на каждой строке, в порядке возрастания начиная с 0.</li>
+</ol>
+</body>
+</html>

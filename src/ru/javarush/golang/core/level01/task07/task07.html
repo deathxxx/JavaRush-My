@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Печать фактов</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Печать фактов</h1>
+<p>Представьте, что вы делаете маленькую табличку‑подсказку для профиля: возраст и текущий год. Вам важно печатать <strong>«фразу + число» одной командой</strong>, не склеивая строку вручную, чтобы <span class="code-text-orange">Go</span> сам аккуратно расставил пробелы.</p>
+<p>Напишите минимальную программу, которая выводит две осмысленные строки, используя передачу нескольких аргументов в <span class="code-text-user">fmt.Println</span>. В каждой строке часть текста должна быть строковым литералом, а часть — числом (типа <span class="code-text-orange">int</span>), переданными отдельными аргументами.</p>
+<p>Программа должна выводить:</p>
+<pre><code>Мой возраст: 28
+Сейчас на дворе 2026 год.
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>В решении должны присутствовать `package main`, импорт `import "fmt"` и функция `func main()`.</li>
+<li>Внутри `main` должно быть ровно 2 вызова `fmt.Println` (не больше и не меньше).</li>
+<li>Каждый вызов `fmt.Println` должен получать минимум 2 аргумента, где текст передаётся строковым литералом, а число &amp;mdash; отдельным аргументом.</li>
+<li>Значения `28` и `2026` должны быть переданы как числовые литералы (типа `int`), а не как строки в кавычках.</li>
+</ol>
+</body>
+</html>

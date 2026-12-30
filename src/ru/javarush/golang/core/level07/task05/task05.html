@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Два датчика</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Два датчика</h1>
+<p>Вы подключаете к проекту два виртуальных датчика, которые оба показывают <span class="code-text-viola">0.1</span>, но один работает в стандартной точности, а второй — в облегчённом режиме и хранит данные как <span class="code-text-orange">float32</span>. Ваша задача — вывести показания и типы так, чтобы сразу было видно: одинаковая запись в коде ещё не означает одинаковый тип.</p>
+<p>Программа не читает ввод. Она создаёт переменную <span class="code-text-orange">defaultReading</span> через <span class="code-text-orange">:=</span> со значением <span class="code-text-viola">0.1</span> и переменную <span class="code-text-orange">liteReading</span> с явным типом <span class="code-text-orange">float32</span> и тем же значением. Затем печатает две строки одинакового формата: значение и тип.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна быть объявлена в пакете main и содержать функцию func main().</li>
+<li>В main нужно создать переменную defaultReading с помощью короткого объявления (:=) и присвоить ей значение 0.1 (без явного указания типа).</li>
+<li>В main нужно создать переменную liteReading с явным типом float32 и присвоить ей значение 0.1.</li>
+<li>Для печати результата программа должна использовать fmt.Printf (а не Print/Println) и импортировать только пакет fmt без дополнительных импортов.</li>
+<li>Каждая из двух выводимых строк должна содержать одновременно значение переменной и её тип, причём тип должен выводиться через плейсхолдер %T; формат обеих строк должен быть одинаковым.</li>
+</ol>
+</body>
+</html>

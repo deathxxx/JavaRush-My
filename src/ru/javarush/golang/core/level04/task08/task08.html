@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Поиск честного чека</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Поиск честного чека</h1>
+<p>
+Вы подключаете кассовый терминал к потоку чисел: иногда там встречаются мусорные значения (слишком большие или неположительные), а вам нужен первый <strong>“честный чек”</strong> по правилам. Как только подходящий чек найден — дальше читать поток уже не нужно, можно сразу остановиться и показать результат.
+</p>
+<p>
+Вводится последовательность целых чисел. Остановка чтения происходит при вводе <span class="code-text-neon">0</span> или при завершении ввода (ошибка чтения). Программа должна искать первое <strong>“валидное”</strong> число, которое одновременно: положительное, не больше <span class="code-text-neon">10000</span> и делится на <span class="code-text-neon">13</span> без остатка. Все числа, не попадающие в диапазон <span class="code-text-neon">1..10000</span>, должны игнорироваться с помощью <span class="code-text-orange">continue</span> и не участвовать в нумерации.
+</p>
+<p>
+Как только найдено подходящее число, программа должна немедленно завершить цикл через <span class="code-text-orange">break</span> и вывести строку <span class="code-text-green">FOUND &lt;value&gt; &lt;index&gt;</span>, где <span class="code-text-orange">index</span> — порядковый номер среди валидных чисел (в диапазоне <span class="code-text-neon">1..10000</span>), начиная с <span class="code-text-neon">1</span>. Если подходящее число не найдено, программа должна вывести <span class="code-text-green">NOT FOUND</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна использовать бесконечный цикл for { ... } для последовательного чтения чисел из stdin.</li>
+<li>Каждую итерацию программа должна читать одно целое число через fmt.Scan; цикл должен завершаться, если введено 0 или если fmt.Scan вернул ошибку чтения (например, EOF).</li>
+<li>Если число не попадает в диапазон 1..10000 (то есть &lt;= 0 или &gt; 10000), программа должна пропускать его с помощью continue, не выполняя дальнейшие проверки и не меняя счётчик нумерации.</li>
+<li>Программа должна вести счётчик index, который увеличивается только для чисел в диапазоне 1..10000; нумерация начинается с 1 и отражает порядковый номер среди таких &amp;ldquo;валидных по диапазону&amp;rdquo; чисел.</li>
+<li>При обработке очередного числа из диапазона 1..10000 программа должна проверить делимость на 13 без остатка; при нахождении первого подходящего числа цикл должен немедленно завершиться через break, а результат должен быть сохранён для вывода.</li>
+</ol>
+</body>
+</html>

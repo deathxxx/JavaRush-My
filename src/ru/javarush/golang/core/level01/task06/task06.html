@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Две строки</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Две строки</h1>
+<p>Вы настраиваете консольный <strong>логгер‑черновик</strong> и хотите наглядно почувствовать разницу между <span class="code-text-orange">fmt.Print</span> и <span class="code-text-orange">fmt.Println</span>: один печатает без перевода строки, другой — сразу завершает строку.</p>
+<p>Внутри <span class="code-text-orange">func main()</span> используйте ровно три команды вывода в таком порядке, чтобы получить две строки текста. Для одной команды используйте <span class="code-text-orange">fmt.Println</span>, а для двух других — <span class="code-text-orange">fmt.Print</span>.</p>
+<p>Программа должна выводить:</p>
+<pre><code>AmigoThe
+Best
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Код должен содержать `package main`, импорт `import "fmt"` и точку входа `func main()`.</li>
+<li>Внутри `main` должно быть выполнено ровно 3 вызова функций вывода из пакета `fmt` (не больше и не меньше).</li>
+<li>Из трёх вызовов ровно один должен быть `fmt.Println`, а два остальных &amp;mdash; `fmt.Print` (и должны быть использованы именно эти функции).</li>
+<li>Программа должна вывести ровно две строки: первая &amp;mdash; `AmigoThe` (без пробелов), вторая &amp;mdash; `Best`, и между ними должен быть ровно один перевод строки.</li>
+</ol>
+</body>
+</html>

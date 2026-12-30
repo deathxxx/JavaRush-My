@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Очки игрока</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Очки игрока</h1>
+<p>Вы настраиваете прототип игры: у игрока есть счёт, который меняется после событий — бонус, штраф, усиление и деление награды на команду. В <span class="code-text-orange">Go</span> для такого часто используют сокращённые операции присваивания: они короче и читаются как «изменить текущее значение».</p>
+<p>Создайте переменную <span class="code-text-orange">playerScore</span> типа <span class="code-text-orange">int</span> со стартовым значением <span class="code-text-neon">10</span>. Затем выполните над ней операции строго в указанном порядке, используя сокращённые операции присваивания:</p>
+<ul>
+<li><span class="code-text-orange">playerScore</span> <span class="code-text-red">+=</span> <span class="code-text-neon">7</span></li>
+<li><span class="code-text-orange">playerScore</span> <span class="code-text-red">-=</span> <span class="code-text-neon">3</span></li>
+<li><span class="code-text-orange">playerScore</span> <span class="code-text-red">*=</span> <span class="code-text-neon">2</span></li>
+<li><span class="code-text-orange">playerScore</span> <span class="code-text-red">/=</span> <span class="code-text-neon">4</span></li>
+</ul>
+<p>После каждого шага выведите значение счёта отдельной строкой.</p>
+<p><strong>Программа должна вывести 4 строки:</strong></p>
+<pre><code>score=17
+score=14
+score=28
+score=7
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Код должен находиться в package main и содержать функцию func main(), а также импортировать пакет fmt.</li>
+<li>В main должна быть объявлена переменная playerScore типа int с начальным значением 10.</li>
+<li>Значение playerScore должно изменяться строго в указанном порядке и только через операторы +=, -=, *=, /= (без записи вида playerScore = playerScore + ...).</li>
+<li>Операции над playerScore должны быть выполнены последовательно: сначала += 7, затем -= 3, затем *= 2, затем /= 4, без перестановок и пропусков.</li>
+</ol>
+</body>
+</html>

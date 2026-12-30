@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Сумма переводов</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Сумма переводов</h1>
+<p>
+Вы пишете микросервисную <b>“заглушку” для переводов</b>: два значения приходят как текстовые токены 
+<span class="code-text-orange">aStr</span> и <span class="code-text-orange">bStr</span>, и каждое из них нужно попытаться распарсить отдельно. 
+Даже если где-то ошибка, программа всё равно должна посчитать сумму (в Go при ошибке 
+<span class="code-text-user">Atoi</span> число будет <span class="code-text-neon">0</span>) и честно вывести обе ошибки для диагностики.
+</p>
+<p>
+Программа должна прочитать две строки, распарсить их двумя независимыми вызовами 
+<span class="code-text-orange">strconv</span>.<span class="code-text-user">Atoi</span> в 
+(<span class="code-text-orange">a</span>, <span class="code-text-orange">errA</span>) и 
+(<span class="code-text-orange">b</span>, <span class="code-text-orange">errB</span>), посчитать 
+<span class="code-text-orange">sum</span> = <span class="code-text-orange">a</span> <span class="code-text-red">+</span> <span class="code-text-orange">b</span>, 
+собрать строку <span class="code-text-green">"sum="</span> <span class="code-text-red">+</span> <span class="code-text-orange">&lt;sum&gt;</span> через 
+<span class="code-text-orange">strconv</span>.<span class="code-text-user">Itoa</span>, и вывести три строки:
+</p>
+<pre><code>sum=&lt;число&gt;
+errA=&lt;ошибка или &lt;nil&gt;&gt;
+errB=&lt;ошибка или &lt;nil&gt;&gt;
+</code></pre>
+<p>
+Подсказка: превратить ошибку в строку поможет <span class="code-text-orange">fmt</span>.<span class="code-text-user">Sprint</span>(<span class="code-text-orange">errA</span>) — он возвращает текст ошибки, а для <span class="code-text-orange">nil</span> возвращает <span class="code-text-green">&lt;nil&gt;</span>.
+Вызов <span class="code-text-orange">errA</span>.<span class="code-text-user">Error</span>() здесь не подойдёт: если ошибки нет, <span class="code-text-orange">errA</span> равна <span class="code-text-orange">nil</span>, и программа упадёт с паникой.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать ровно две строки (aStr и bStr) из stdin с помощью fmt.Scan, без чтения дополнительных значений.</li>
+<li>Каждая из двух строк должна быть распарсена отдельным вызовом strconv.Atoi с получением пары (число, ошибка): (a, errA) для aStr и (b, errB) для bStr.</li>
+<li>Ошибки парсинга должны сохраняться в две разные переменные с именами errA и errB (без переиспользования одной переменной ошибки для обоих разборов).</li>
+<li>Программа должна вычислять sum = a + b независимо от наличия ошибок парсинга; при ошибке Atoi соответствующее значение (a или b) должно учитываться как 0.</li>
+<li>Строка для вывода суммы должна быть собрана как "sum=" + strconv.Itoa(sum), то есть с использованием strconv.Itoa и оператора конкатенации строк.</li>
+<li>Программа должна вывести ровно три строки: sum=&lt;число&gt;, errA=&lt;ошибка или &lt;nil&gt;&gt; и errB=&lt;ошибка или &lt;nil&gt;&gt; (без пробелов вокруг =); для успешно разобранного значения на месте ошибки выводится &lt;nil&gt;, и программа не должна падать с паникой, когда ошибка равна nil.</li>
+</ol>
+</body>
+</html>

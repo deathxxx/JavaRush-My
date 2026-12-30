@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Долгая копилка</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Долгая копилка</h1>
+<p>Вы моделируете <span class="code-text-green">“копилку”</span>, куда много раз подряд добавляют по <span class="code-text-viola">0.1</span>. Кажется, что через <span class="code-text-orange">n</span> шагов должно получиться ровно <span class="code-text-orange">n</span><span class="code-text-red">/</span><span class="code-text-neon">10</span>. Но в реальной арифметике <span class="code-text-orange">float32</span> и <span class="code-text-orange">float64</span> могут накопить разные погрешности, и вы хотите это измерить.</p>
+<p>Программа читает целое число <span class="code-text-orange">steps</span> (тип <span class="code-text-orange">int</span>). Затем считает две суммы: <span class="code-text-orange">sum64</span> в <span class="code-text-orange">float64</span> и <span class="code-text-orange">sum32</span> в <span class="code-text-orange">float32</span>, каждый раз добавляя <span class="code-text-viola">0.1</span> ровно <span class="code-text-orange">steps</span> раз. После этого вычисляет ожидаемое <span class="code-text-orange">expected</span> = <span class="code-text-orange">float64</span>(<span class="code-text-orange">steps</span>) <span class="code-text-red">/</span> <span class="code-text-viola">10.0</span>, а также отклонения <span class="code-text-orange">delta64</span> и <span class="code-text-orange">delta32</span> (абсолютная разница), причём абсолютное значение делается через <span class="code-text-orange">if</span>, без <span class="code-text-orange">math.Abs</span>. Итог — четыре строки с точностью 17 знаков.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать целое число steps типа int с помощью fmt.Scan(&amp;steps).</li>
+<li>Программа должна завести переменные sum64 (тип float64, начальное значение 0.0) и sum32 (тип float32, начальное значение 0) и прибавить к каждой по 0.1 ровно steps раз.</li>
+<li>Добавление 0.1 в обе суммы должно выполняться циклом вида for i := 0; i &lt; steps; i++.</li>
+<li>Программа должна вычислить expected как float64(steps)/10.0 и посчитать delta64 и delta32 как абсолютную разницу между суммой и expected, получая модуль через if без использования math.Abs.</li>
+<li>При вычислении delta32 программа должна явно преобразовать sum32 в float64 перед сравнением/вычитанием с expected.</li>
+</ol>
+</body>
+</html>

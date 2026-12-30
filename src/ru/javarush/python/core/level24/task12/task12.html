@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Комплексное обходное решение защиты от ботов</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Комплексное обходное решение защиты от ботов</h1>
+Создайте скрипт, который подключается к веб-сайту, использующему защиту от ботов. Программа должна:
+1. При каждом запросе на целевой сайт менять User-Agent и использовать случайные задержки, чтобы имитировать поведение реального пользователя.
+2. Использовать сервис 2Captcha для решения CAPTCHA, если целевой сайт требует ввести CAPTCHA для доступа.
+После успешного обхода защиты скрипт должен вывести содержимое целевой страницы в формате HTML.
+Важно: Паузы и смена User-Agent нужны только для запросов к целевому сайту. Запросы к 2Captcha не требуют пауз или смены User-Agent.
+<h2>Требования</h2>
+<ol>
+<li>Скрипт должен менять User-Agent перед каждым новым запросом к целевому сайту, чтобы имитировать разные устройства или браузеры. Это условие не распространяется на запросы к сервису 2Captcha.</li>
+<li>Скрипт должен добавлять случайные паузы перед каждым запросом к целевому сайту, чтобы снизить вероятность обнаружения автоматических действий. Для запросов к 2Captcha задержки не требуются.</li>
+<li>Скрипт должен отправлять запрос на решение CAPTCHA в сервис 2Captcha с указанием site-key и pageurl, получать решение и использовать его для обхода CAPTCHA на целевом сайте.</li>
+<li>Скрипт должен подключаться к указанному URL целевого сайта и обрабатывать ответы сервера, включая выполнение CAPTCHA-запроса при необходимости.</li>
+<li>После успешного обхода всех защит скрипт должен вывести HTML-контент целевой страницы.</li>
+</ol>
+</body>
+</html>

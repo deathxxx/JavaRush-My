@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Базовая пагинация с BeautifulSoup</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Базовая пагинация с BeautifulSoup</h1>
+Используя библиотеку BeautifulSoup, напишите простую программу, которая собирает названия всех статей с первых трех страниц учебного блога, где URL страниц имеет формат: `http://example.com/blog?page=1`, `http://example.com/blog?page=2`, и так далее. Выведите названия статей на экран.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать библиотеку BeautifulSoup для выполнения парсинга HTML-контента с веб-страниц.</li>
+<li>Программа должна уметь генерировать URL-адреса для первых трех страниц учебного блога, используя формат `http://example.com/blog?page=&lt;номер страницы&gt;`.</li>
+<li>Программа должна извлекать названия статей с каждой из трёх страниц и сохранять их для последующего вывода.</li>
+<li>Программа должна правильно обрабатывать HTML-контент страниц для нахождения необходимых элементов, содержащих названия статей.</li>
+<li>Программа должна выводить все собранные названия статей на экран после завершения обработки всех трёх страниц.</li>
+</ol>
+</body>
+</html>

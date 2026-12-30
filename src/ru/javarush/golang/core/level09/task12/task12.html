@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Разбор команды</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Разбор команды</h1>
+<p>
+Вы пишете консольный калькулятор <strong>«для инженеров»</strong>: пользователь вводит три токена (<span class="code-text-orange">a op b</span>), а вы должны сначала аккуратно разобрать ввод (включая ошибки), а потом вычислить результат (включая деление на ноль). Чтобы код было удобно читать, вы делаете отдельную функцию разбора с именами результатов прямо в сигнатуре.
+</p>
+<p>
+Программа читает три токена: <span class="code-text-orange">aToken</span>, <span class="code-text-orange">opToken</span>, <span class="code-text-orange">bToken</span>. Сделайте функцию <span class="code-text-user">parseExpr</span>(<span class="code-text-orange">aS</span>, <span class="code-text-orange">opS</span>, <span class="code-text-orange">bS</span> <span class="code-text-orange">string</span>) (<span class="code-text-orange">a</span> <span class="code-text-orange">int</span>, <span class="code-text-orange">op</span> <span class="code-text-orange">string</span>, <span class="code-text-orange">b</span> <span class="code-text-orange">int</span>, <span class="code-text-orange">err</span> <span class="code-text-orange">error</span>), где имена результатов показывают, что именно возвращается. Если оператор неизвестен или число не парсится — верните ненулевую ошибку. В <span class="code-text-user">parseExpr</span> на ошибках используйте явный <span class="code-text-orange">return</span> со значениями (без naked <span class="code-text-orange">return</span>), чтобы поведение было однозначным. Отдельно сделайте <span class="code-text-user">calc</span>(<span class="code-text-orange">a</span> <span class="code-text-orange">int</span>, <span class="code-text-orange">op</span> <span class="code-text-orange">string</span>, <span class="code-text-orange">b</span> <span class="code-text-orange">int</span>) (<span class="code-text-orange">int</span>, <span class="code-text-orange">error</span>): она считает результат и возвращает ошибку при делении на ноль или неизвестном операторе, и тоже использует только явные <span class="code-text-orange">return</span> со значениями.
+</p>
+<p>
+<strong>Формат вывода:</strong>
+</p>
+<ul>
+<li>при успехе: <span class="code-text-green">result: &lt;число&gt;</span></li>
+<li>при ошибке: <span class="code-text-green">error: &lt;текст ошибки&gt;</span></li>
+</ul>
+<h2>Требования</h2>
+<ol>
+<li>В коде должна быть реализована функция `parseExpr(aS, opS, bS string) (a int, op string, b int, err error)`, где имена возвращаемых значений соответствуют смыслу результата (a, op, b, err).</li>
+<li>Функция `parseExpr` должна преобразовывать `aS` и `bS` в `int` с помощью `strconv.Atoi`; при ошибке парсинга должна возвращать ненулевую ошибку через `err`.</li>
+<li>Функция `parseExpr` должна считать допустимым оператором только один из: `+`, `-`, `*`, `/`; при любом другом значении `opS` должна возвращать ошибку.</li>
+<li>Во всех ошибочных ветках внутри `parseExpr` должен использоваться только явный `return` с конкретными возвращаемыми значениями (запрещён `return` без значений).</li>
+<li>В коде должна быть реализована функция `calc(a int, op string, b int) (int, error)` (без именованных результатов), которая выполняет вычисление по оператору и возвращает ошибку при неизвестном операторе.</li>
+<li>Функция `calc` должна возвращать ошибку, если `op == "/"` и `b == 0`.</li>
+</ol>
+</body>
+</html>

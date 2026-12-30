@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Среднее по датчикам</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Среднее по датчикам</h1>
+<p>Вы снимаете показания с трёх датчиков (например, температуры или скорости ветра). Для пользователя в интерфейсе нужно показать красивое среднее значение — всего с двумя знаками после точки. Но для отладки вам важно видеть <span class="code-text-green">“сырое”</span> значение с хвостом, чтобы понимать, нет ли накопленной погрешности.</p>
+<p>
+Программа читает из <span class="code-text-orange">stdin</span> три числа <span class="code-text-orange">firstMeasure</span>, <span class="code-text-orange">secondMeasure</span>, <span class="code-text-orange">thirdMeasure</span> (все <span class="code-text-orange">float64</span>), считает <span class="code-text-orange">average = (firstMeasure + secondMeasure + thirdMeasure) / 3</span> и выводит две строки. Обе начинаются с <span class="code-text-green">avg=</span>: сначала “красиво” (2 знака), затем диагностически (17 знаков).
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать три значения через fmt.Scan(&amp;firstMeasure, &amp;secondMeasure, &amp;thirdMeasure).</li>
+<li>Переменные firstMeasure, secondMeasure, thirdMeasure (и average) должны иметь тип float64.</li>
+<li>Значение average должно вычисляться строго как (firstMeasure + secondMeasure + thirdMeasure) / 3.</li>
+<li>Первая строка вывода должна быть напечатана форматом "avg=%.2f\n" с подстановкой average.</li>
+<li>Вторая строка вывода должна быть напечатана форматом "avg=%.17f\n" с подстановкой average.</li>
+</ol>
+</body>
+</html>

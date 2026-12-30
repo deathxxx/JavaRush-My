@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Касса и кешбэк</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Касса и кешбэк</h1>
+<p>Вы пишете маленький модуль для приложения <span class="code-text-green">"кошелёк"</span>, которое показывает, сколько денег осталось после покупки. Пользователь вводит три целых числа: <span class="code-text-orange">budget</span> (сколько было денег), <span class="code-text-orange">purchase</span> (сколько потратили) и <span class="code-text-orange">cashback</span> (сколько вернулось кешбэком).</p>
+<p>Посчитайте остаток по-честному “как в жизни”: сначала считаем, что остаток равен <span class="code-text-orange">budget</span>, потом уменьшаем его на <span class="code-text-orange">purchase</span>, а затем увеличиваем на <span class="code-text-orange">cashback</span>. В конце выведите одно целое число — итоговый остаток.</p>
+<p>В этой задаче важно не запутаться в переменных: переменную остатка нужно создать один раз, а дальше только обновлять через оператор <span class="code-text-red">=</span> (без повторных объявлений).</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin три целых числа `budget`, `purchase`, `cashback` с помощью `fmt.Scan`.</li>
+<li>Переменные `budget`, `purchase`, `cashback` должны быть объявлены в `main` через `var` с явным типом `int`.</li>
+<li>Переменная `rest` должна быть создана один раз через `:=` на основе `budget` (то есть стартовое значение остатка равно `budget`).</li>
+<li>Дальнейшие изменения `rest` должны выполняться только оператором присваивания `=`: сначала уменьшить на `purchase`, затем увеличить на `cashback` (без использования `:=` для `rest` повторно).</li>
+<li>Программа должна вывести итоговое значение `rest` ровно один раз с переводом строки, используя `fmt.Println`.</li>
+</ol>
+</body>
+</html>

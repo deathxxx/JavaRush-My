@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Частотный анализ продаж по продуктам и месяцам с использованием crosstab</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Частотный анализ продаж по продуктам и месяцам с использованием crosstab</h1>
+Используя библиотеку pandas, создайте DataFrame на основе следующих данных о продажах:
+```
+data = {
+    &apos;Продукт&apos;: [&apos;Апельсин&apos;, &apos;Яблоко&apos;, &apos;Банан&apos;, &apos;Апельсин&apos;, &apos;Банан&apos;, &apos;Яблоко&apos;],
+    &apos;Месяц&apos;: [&apos;Январь&apos;, &apos;Январь&apos;, &apos;Январь&apos;, &apos;Февраль&apos;, &apos;Февраль&apos;, &apos;Февраль&apos;],
+    &apos;Продажи&apos;: [150, 200, 250, 130, 180, 210]
+}
+```
+С помощью метода crosstab создайте таблицу, которая показывает общую сумму продаж для каждого продукта по месяцам. В таблице строки должны представлять продукты, а столбцы — месяцы. Выведите результат в виде таблицы, где ячейки содержат сумму продаж для каждого продукта по каждому месяцу.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать библиотеку pandas для работы с данными в формате DataFrame.</li>
+<li>Программа должна создать DataFrame из предоставленного словаря data, который содержит информацию о продажах продуктов по месяцам.</li>
+<li>Программа должна использовать метод crosstab для создания таблицы, которая показывает общую сумму продаж для каждого продукта по месяцам.</li>
+<li>Программа должна указать параметры values и aggfunc=&amp;#39;sum&amp;#39; для метода crosstab, чтобы выполнить суммирование значений продаж для каждого продукта по месяцам. Параметр values должен быть установлен на столбец Продажи, а aggfunc &amp;mdash; на &amp;#39;sum&amp;#39;.</li>
+<li>Таблица, отображающая общую сумму продаж каждого продукта по месяцам, должна быть выведена на экран.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Объединение данных из нескольких листов</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Объединение данных из нескольких листов</h1>
+Напишите программу, которая считывает данные из всех листов Excel-файла и объединяет их в один DataFrame. Каждый лист содержит данные о продажах, включая столбцы &quot;Product&quot;, &quot;Sales&quot; и &quot;Month&quot;. Выведите результаты на экран.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать библиотеку pandas для работы с данными Excel и манипуляции с DataFrame.</li>
+<li>Программа должна считывать данные из каждого листа Excel-файла. Это может быть осуществлено с помощью метода pandas read_excel с аргументом sheet_name=None для загрузки всех листов.</li>
+<li>После считывания данных из всех листов, программа должна объединить их в один DataFrame. Это можно сделать с помощью функции pandas concat.</li>
+<li>После объединения данных, программа должна вывести итоговый DataFrame на экран для просмотра результатов.</li>
+<li>Программа должна учесть, что каждый лист содержит столбцы "Product", "Sales" и "Month", и корректно с ними работать при объединении данных.</li>
+</ol>
+</body>
+</html>

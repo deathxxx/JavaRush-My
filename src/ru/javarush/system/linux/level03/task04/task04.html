@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Управление веб-сервером (потребуется установка nginx)</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Управление веб-сервером (потребуется установка nginx)</h1>
+<p>1. Установите веб-сервер `nginx` через ваш менеджер пакетов (например, `sudo apt install nginx`).  </p>
+<p>2. Запустите службу `nginx` через `systemctl`.  </p>
+<p>3. Перезапустите службу `nginx`.  </p>
+<p>4. Проверьте статус службы `nginx`.  </p>
+<p>5. Отключите автозапуск службы `nginx`.  </p>
+<p>6. Проверьте, что автозапуск отключён.  </p>
+<p>Подсказки:</p>
+<p>- Команда `systemctl status nginx` покажет, что служба активна.  </p>
+<p>- Команда `systemctl is-enabled nginx` должна указать, что автозапуск отключён.</p>
+<h2>Требования</h2>
+<ol>
+<li>Пользователь должен установить веб-сервер `nginx` через менеджер пакетов (например, командой `sudo apt install nginx`).</li>
+<li>Пользователь должен запустить службу `nginx` с помощью команды `systemctl start nginx`.</li>
+<li>Пользователь должен перезапустить службу `nginx` с использованием команды `systemctl restart nginx`.</li>
+<li>Пользователь должен проверить статус службы `nginx` с помощью команды `systemctl status nginx`.</li>
+<li>Пользователь должен отключить автозапуск службы `nginx` с использованием команды `systemctl disable nginx`.</li>
+<li>Пользователь должен проверить, что автозапуск службы отключён, с помощью команды `systemctl is-enabled nginx`.</li>
+</ol>
+</body>
+</html>

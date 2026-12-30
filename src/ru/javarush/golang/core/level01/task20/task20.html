@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Починка компиляции</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Починка компиляции</h1>
+<p>Представьте, что вы запускаете сборку перед релизом, а она падает из‑за трёх «классических» промахов: опечатка в функции печати, лишний импорт и переменная, которую забыли использовать. Ваша задача — привести файл в порядок и оставить короткие заметки <span class="code-text-gray">//</span>, чтобы следующий разработчик понял причины исправлений.</p>
+<p>Исправьте код так, чтобы он компилировался, и добавьте комментарии, объясняющие каждую правку. После исправлений программа должна печатать две строки: приветствие и статус успешной сборки.</p>
+<p><strong>После исправлений программа должна выводить ровно две строки:</strong></p>
+<pre><code>Hello, Gopher
+Build OK
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Код после правок должен собираться без ошибок компилятора Go.</li>
+<li>Вызов fmt.Prinln должен быть заменён на корректный вызов из пакета fmt, который выводит строку и переводит строку (например, fmt.Println).</li>
+<li>Импорт math не должен оставаться неиспользуемым &amp;mdash; его нужно либо удалить, либо действительно использовать без усложнения логики программы.</li>
+<li>Переменная tmp не должна оставаться неиспользуемой &amp;mdash; её нужно либо удалить, либо явно &amp;ldquo;использовать&amp;rdquo; через blank identifier (например, `_ = tmp`).</li>
+<li>В коде должны быть добавлены минимум 3 комментария вида `//`, и каждый из них должен объяснять одно из исправлений: опечатку в печати, проблему с импортом, проблему с переменной.</li>
+</ol>
+</body>
+</html>

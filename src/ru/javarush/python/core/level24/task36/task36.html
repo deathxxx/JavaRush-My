@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Устойчивая загрузка с ретраями и таймаутами</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Устойчивая загрузка с ретраями и таймаутами</h1>
+Разработайте скрипт, который пытается загрузить данные с указанного URL с помощью requests. Используйте как ретраи с urllib3 (до 5 попыток) для HTTP-ошибок, так и таймауты (10 секунд для каждого запроса). Скрипт должен сообщить об успешной загрузке данных или вывести причину сбоя на экран в случае ошибки.
+<h2>Требования</h2>
+<ol>
+<li>Скрипт должен загружать данные с указанного URL, применяя библиотеку requests.</li>
+<li>Для обработки HTTP-ошибок необходимо использовать ретраи с помощью urllib3, с максимальным количеством попыток равным 5.</li>
+<li>Каждый запрос должен иметь установленный таймаут в 10 секунд для предотвращения длительного ожидания ответа.</li>
+<li>Скрипт должен выводить сообщение об успешной загрузке данных в случае успешного выполнения запроса.</li>
+<li>Если загрузка данных не удалась, скрипт должен вывести на экран причину сбоя, будь то HTTP-ошибка или ошибка таймаута.</li>
+</ol>
+</body>
+</html>

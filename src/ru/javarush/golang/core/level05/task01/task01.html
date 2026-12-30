@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Журнал испытаний</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Журнал испытаний</h1>
+<p>Вы пишете маленькую консольную утилиту для инженера-испытателя: он запускает тестовый стенд, а программа должна аккуратно записать в лог, сколько раз стенд <span class="code-text-green">"провернул цикл"</span>.</p>
+<p>Инженер вводит число <span class="code-text-orange">N</span>, и вы печатаете ровно <span class="code-text-orange">N</span> строк — каждая строка показывает номер итерации, чтобы потом легко сверять отчёты.</p>
+<p>На каждой строке должен быть строго текст вида <span class="code-text-green">Iteration &lt;номер&gt;</span>, где нумерация начинается с <span class="code-text-neon">1</span>.</p>
+<p>Если инженер ввёл <span class="code-text-neon">0</span>, значит испытание не запускалось — в этом случае программа вообще ничего не печатает.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать одно целое число N из стандартного ввода, используя fmt.Scan.</li>
+<li>Программа должна использовать цикл вида for init; cond; post, где счётчик объявлен прямо в init (например, i := 1), шаг &amp;mdash; i++, а условие обеспечивает выполнение ровно N итераций.</li>
+<li>На первой напечатанной строке должен быть номер 1, далее номера должны увеличиваться на 1 на каждой итерации, пока не будет выведен номер N.</li>
+<li>На каждой итерации программа должна печатать ровно одну строку строго вида Iteration &lt;номер&gt; с переводом строки (без дополнительных символов, слов, пробелов или пустых строк).</li>
+<li>Если введено N = 0, программа не должна печатать вообще ничего (никаких строк, включая перевод строки).</li>
+</ol>
+</body>
+</html>

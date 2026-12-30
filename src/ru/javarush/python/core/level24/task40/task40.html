@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Обработка ошибок в кэшированном запросе</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Обработка ошибок в кэшированном запросе</h1>
+Создайте программу, которая использует requests-cache для кэширования данных с сайта https://jsonplaceholder.typicode.com/comments. Настройте ведение логов, чтобы отслеживать процесс извлечения данных и возможные ошибки. Программа должна кэшировать данные на 90 секунд и выводить информацию о каждом запросе: извлечены ли данные из кэша или получены с сервера, а также, если возникла ошибка, выводить ее описание.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать и использовать библиотеку requests-cache для кэширования HTTP-запросов.</li>
+<li>Программа должна настроить requests-cache таким образом, чтобы данные кэшировались на 90 секунд.</li>
+<li>Программа должна отправлять запросы к URL https://jsonplaceholder.typicode.com/comments для извлечения данных.</li>
+<li>Программа должна вести логи, отслеживая процесс извлечения данных, включая информацию о том, были ли данные извлечены из кэша или получены с сервера.</li>
+<li>В случае возникновения ошибок при запросе, программа должна уметь их обрабатывать и выводить описание ошибок.</li>
+<li>Программа должна выводить информацию о каждом запросе, указав, были ли данные извлечены из кэша или получены с сервера, и, если возникла ошибка, описание этой ошибки.</li>
+</ol>
+</body>
+</html>

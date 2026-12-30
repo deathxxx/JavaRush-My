@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Датчик шума</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Датчик шума</h1>
+<p>
+Вы подключили поток данных с датчика: он выдаёт <span class="code-text-neon">целые числа</span>. Часть значений — <strong>“шум”</strong>, который нужно игнорировать: всё, что по модулю больше <span class="code-text-neon">1000</span>. Остальные значения считаются <strong>“принятыми”</strong>: их нужно учитывать в сумме и счётчике. А ещё есть особый сигнал <span class="code-text-neon">777</span>: если он пришёл среди принятых значений, нужно завершить обработку сразу (как аварийная остановка). Ещё одна команда остановки — <span class="code-text-neon">0</span>, она тоже завершает ввод, но в статистику не входит.
+</p>
+<p>
+Программа читает числа до тех пор, пока не встретит <span class="code-text-neon">0</span>, или пока ввод не закончится, или пока не будет принят <span class="code-text-neon">777</span>. Шумовые значения (меньше <span class="code-text-neon">-1000</span> или больше <span class="code-text-neon">1000</span>) пропускаются. Для принятых значений увеличивается счётчик и накапливается сумма. В конце выводятся две величины в одной строке через пробел: <span class="code-text-orange">количество_принятых</span> <span class="code-text-orange">сумма</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна читать из stdin целые числа по одному до завершения обработки (0, конец ввода или ошибка чтения, или принятое 777).</li>
+<li>Обработка ввода должна быть реализована через бесконечный цикл for { ... } с управлением завершением через break.</li>
+<li>Если очередное чтение числа завершается ошибкой (err != nil, включая EOF), программа должна завершить цикл типичным для Go способом (проверка err и break), без panic.</li>
+<li>Если прочитанное число x больше 1000 или меньше -1000, оно должно пропускаться через continue и не должно влиять ни на сумму, ни на счётчик.</li>
+<li>Если прочитанное число равно 0, цикл должен завершаться через break, при этом 0 не должен учитываться в сумме и счётчике.</li>
+<li>Все значения из диапазона [-1000; 1000] должны увеличивать счётчик и добавляться к сумме; если принятое значение равно 777, оно должно сначала быть учтено (в сумме и счётчике), а затем цикл должен завершиться через break.</li>
+</ol>
+</body>
+</html>

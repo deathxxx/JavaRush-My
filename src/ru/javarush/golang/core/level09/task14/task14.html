@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Быстрый отчёт</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Быстрый отчёт</h1>
+<p>
+Вы пишете консольный отчёт для маленькой команды: в начале строки нужен <span class="code-text-green">«префикс»</span> (например, название отдела), а дальше — сумма нескольких чисел.
+Самое важное требование от тимлида: в <span class="code-text-user">printSum</span> нельзя пересчитывать сумму вручную — нужно использовать уже готовую <span class="code-text-user">sum(nums ...<span class="code-text-orange">int</span>)</span> и прокинуть все числа дальше через <span class="code-text-orange">nums...</span>, чтобы не плодить дублирование логики.
+</p>
+<p>
+Реализуйте <span class="code-text-user">sum(nums ...<span class="code-text-orange">int</span>) <span class="code-text-orange">int</span></span>, которая возвращает сумму всех чисел (а пустой вызов <span class="code-text-user">sum()</span> возвращает <span class="code-text-neon">0</span>).
+Реализуйте <span class="code-text-user">printSum(prefix <span class="code-text-orange">string</span>, nums ...<span class="code-text-orange">int</span>)</span>, которая печатает строку вида <span class="code-text-green">"&lt;prefix&gt; &lt;sum&gt;\n"</span>, получая сумму вызовом <span class="code-text-user">sum(nums...)</span>.
+Программа читает <span class="code-text-orange">prefix</span> и <span class="code-text-orange">count</span> (<span class="code-text-neon">0</span>..<span class="code-text-neon">3</span>), затем читает нужное количество чисел и вызывает <span class="code-text-user">printSum</span> с <span class="code-text-neon">0</span>..<span class="code-text-neon">3</span> аргументами.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Должна быть реализована функция sum(nums ...int) int, возвращающая сумму всех переданных чисел; при пустом вызове sum() должна возвращать 0.</li>
+<li>Должна быть реализована функция printSum(prefix string, nums ...int), принимающая префикс и 0..N целых чисел.</li>
+<li>Функция printSum должна получать сумму исключительно вызовом sum(nums...) с прокидыванием аргументов через nums...; ручной подсчёт в printSum и вызов вида sum(nums) не допускаются.</li>
+<li>Программа должна прочитать prefix и count (0..3), затем прочитать ровно count целых чисел и вызвать printSum: при count==0 как printSum(prefix), при count==1/2/3 как printSum(prefix, a) / printSum(prefix, a, b) / printSum(prefix, a, b, c).</li>
+</ol>
+</body>
+</html>

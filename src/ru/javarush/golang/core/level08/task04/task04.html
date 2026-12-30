@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Диски и блоки</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Диски и блоки</h1>
+<p>Вы отвечаете за загрузку файлов в облачное хранилище. Файл приходит размером <span class="code-text-orange">fileSize</span> байт, а хранится он блоками по <span class="code-text-orange">blockSize</span> байт. Чтобы не потерять хвост, блоки нужно считать с округлением вверх по формуле: <span class="code-text-red">(</span><span class="code-text-orange">fileSize</span> <span class="code-text-red">+</span> <span class="code-text-orange">blockSize</span> <span class="code-text-red">-</span> <span class="code-text-neon">1</span><span class="code-text-red">)</span> <span class="code-text-red">/</span> <span class="code-text-orange">blockSize</span>.</p>
+<p><strong>Но есть правила безопасности:</strong> если размер файла отрицательный или размер блока некорректный, нужно сразу сказать, что запрос плохой. А ещё ваш старый отчётный модуль умеет печатать количество блоков только в диапазоне <span class="code-text-neon">0…255</span>, поэтому при слишком большом числе блоков надо вывести отдельное сообщение.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать из stdin два значения через fmt.Scan в переменные fileSize и blockSize типа int64.</li>
+<li>Если fileSize &lt; 0 или blockSize &lt;= 0, программа должна вывести INVALID одной строкой и не выполнять вычисление блоков.</li>
+<li>При корректных входных данных программа должна вычислить blocks по формуле (fileSize + blockSize - 1) / blockSize, используя только целочисленную арифметику.</li>
+<li>В программе должна быть задана typed-константа const MaxBlocks uint8 = 255.</li>
+<li>Сравнение вычисленного blocks с MaxBlocks должно быть выполнено с корректным согласованием типов (без ошибок компиляции и без некорректных неявных преобразований).</li>
+</ol>
+</body>
+</html>

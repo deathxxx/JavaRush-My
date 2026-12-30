@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Маршрут стрелками</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Маршрут стрелками</h1>
+<p>Вы рисуете в консоли «маршрут‑строку» для отладки: старт, переходы стрелками и финиш. Первая строка должна собираться из нескольких частей без пробелов между ними, как будто вы по кусочкам печатаете одну линию интерфейса.</p>
+<p>Напишите минимальную программу на <span class="code-text-orange">Go</span>, которая собирает первую строку вывода из трёх частей с помощью <span class="code-text-user">fmt.Print</span> и <span class="code-text-user">fmt.Println</span>. После первой строки обязательно должен быть перевод строки. Вторая строка должна выводиться отдельной командой и быть ровно <span class="code-text-green">Done</span>.</p>
+<p><strong>Программа должна выводить:</strong></p>
+<pre><code>Start-&gt;Go-&gt;End
+Done
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>В решении должны присутствовать `package main`, импорт `import "fmt"` и точка входа `func main()`.</li>
+<li>Функция `main` должна содержать ровно четыре вызова печати (четыре отдельные команды вывода) и никаких других операторов.</li>
+<li>Первые две команды вывода должны быть `fmt.Print`, а третья &amp;mdash; `fmt.Println`, чтобы собрать первую строку `Start-&gt;Go-&gt;End` без пробелов и завершить её переводом строки.</li>
+<li>Четвёртая команда вывода должна быть ровно `fmt.Println("Done")`, чтобы напечатать вторую строку `Done` с переводом строки.</li>
+</ol>
+</body>
+</html>

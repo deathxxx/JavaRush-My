@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Заказ финальность</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Заказ финальность</h1>
+<p>Вы делаете консольную диагностику для магазина: по числовому <span class="code-text-orange">statusCode</span> нужно вывести название статуса заказа, а затем — понять, финальный он или нет. Финальные статусы — это те, после которых заказ уже не «двигается»: он либо доставлен, либо отменён. Все остальные (и любые неизвестные коды) считаются не финальными.</p>
+<p>Программа читает один код, печатает имя статуса в первой строке, а во второй — <span class="code-text-green">final</span> или <span class="code-text-green">not_final</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>В программе должен быть объявлен пользовательский тип type OrderStatus int для представления статуса заказа.</li>
+<li>Должны быть объявлены константы Created, Paid, Shipped, Delivered, Cancelled через iota строго в этом порядке, чтобы значения были created=0, paid=1, shipped=2, delivered=3, cancelled=4.</li>
+<li>Должна быть реализована функция statusName(s OrderStatus) string, которая возвращает человекочитаемое имя статуса через switch по enum-константам, а для всех неизвестных значений возвращает "unknown" через ветку default.</li>
+<li>Должна быть реализована функция isFinal(s OrderStatus) bool, которая возвращает true только для статусов Delivered и Cancelled, а для всех остальных (включая unknown) возвращает false.</li>
+<li>Программа должна прочитать один числовой statusCode с использованием fmt.Scan(&amp;statusCode) (один вводимый код).</li>
+</ol>
+</body>
+</html>

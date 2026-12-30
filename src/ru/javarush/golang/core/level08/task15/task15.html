@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Команды доступа</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Команды доступа</h1>
+<p>Вы делаете мини‑утилиту админа, которая управляет правами доступа в стиле Unix, но в упрощённой форме: всего три флага — <span class="code-text-orange">R</span>, <span class="code-text-orange">W</span>, <span class="code-text-orange">X</span>, и они живут в одном числе <span class="code-text-orange">raw</span> (от <span class="code-text-neon">0</span> до <span class="code-text-neon">7</span>).</p>
+<p>Пользователь вводит текущую маску, операцию (<span class="code-text-orange">set</span>, <span class="code-text-orange">clear</span>, <span class="code-text-orange">toggle</span>, <span class="code-text-orange">check</span>) и имя флага (<span class="code-text-orange">R</span>, <span class="code-text-orange">W</span>, <span class="code-text-orange">X</span>). Для операций изменения вы печатаете новую маску в десятичном и двоичном виде (ширина <span class="code-text-neon">3</span>), а для <span class="code-text-orange">check</span> — просто <span class="code-text-green">on</span> или <span class="code-text-green">off</span>. Если команда или флаг неизвестны — печатайте <span class="code-text-red">error</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin три значения в указанном порядке: raw (тип uint), op (string) и flag (string), используя fmt.Scan.</li>
+<li>Программа должна объявить три константы-флага R, W, X как разные биты с помощью выражения 1 &lt;&lt; iota (например, R=1, W=2, X=4).</li>
+<li>Программа должна сопоставить введённую строку flag с соответствующей маской (R/W/X); если flag неизвестен &amp;mdash; вывести ровно error и завершить обработку.</li>
+<li>Программа должна выполнить операцию над текущим значением raw в зависимости от op: - set: установить бит флага (через value | mask) - clear: очистить бит флага (обязательно через value &amp;^ mask) - toggle: инвертировать бит флага (обязательно через value ^ mask) - check: проверить установлен ли бит (обязательно через (value &amp; mask) != 0) Если op неизвестен &amp;mdash; вывести ровно error.</li>
+<li>Для операций set/clear/toggle программа должна вывести новую маску (тип uint) в десятичном виде и в двоичном виде шириной 3 бита, используя форматирование %03b для двоичного представления.</li>
+<li>Для операции check программа должна вывести только on, если флаг установлен, иначе off; никаких дополнительных чисел/строк выводить не нужно.</li>
+</ol>
+</body>
+</html>

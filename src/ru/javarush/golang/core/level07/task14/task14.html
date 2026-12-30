@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Деление отчёта</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Деление отчёта</h1>
+<p>Вы делите <span class="code-text-green">"общий объём"</span> на <span class="code-text-green">"число частей"</span> и замечаете, что в отчётах могут быть два разных смысла: иногда нужна целая часть (для грубой статистики), а иногда нужна дробь (для точного анализа). И самое важное — преобразование в <span class="code-text-orange">float64</span> нужно сделать до деления, иначе дробная часть потеряется.</p>
+<p>Программа читает из <span class="code-text-orange">stdin</span> два целых числа <span class="code-text-orange">totalUnits</span> и <span class="code-text-orange">partsCount</span> (оба <span class="code-text-orange">int</span>, причём <span class="code-text-orange">partsCount != 0</span>). Затем вычисляет <span class="code-text-orange">integerQuotient = totalUnits / partsCount</span> и <span class="code-text-orange">floatQuotient = float64(totalUnits) / float64(partsCount)</span>. Печатает два результата в двух строках: сначала целочисленный, затем дробный.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin два значения через fmt.Scan и сохранить их в переменные totalUnits и partsCount типа int (гарантируется, что partsCount != 0).</li>
+<li>Программа должна вычислить integerQuotient как результат целочисленного деления totalUnits / partsCount без каких-либо преобразований типов.</li>
+<li>Программа должна вычислить floatQuotient как float64(totalUnits) / float64(partsCount), при этом оба операнда должны быть приведены к float64 до выполнения операции деления.</li>
+<li>Программа должна вывести два результата в stdout в двух отдельных строках: сначала integerQuotient, затем floatQuotient.</li>
+<li>Программа должна использовать только пакет fmt и не импортировать другие пакеты.</li>
+</ol>
+</body>
+</html>

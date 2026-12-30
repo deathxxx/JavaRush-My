@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Перезапуск и устранение ошибок</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Перезапуск и устранение ошибок</h1>
+<p>1. Используя команду `systemctl`, перезапустите службу `cron`.  </p>
+<p>2. Проверьте её статус через `systemctl status cron` и убедитесь, что служба активна.  </p>
+<p>3. Остановите службу, а затем проверьте состояние всех завершённых с ошибкой служб с помощью команды, отображающей список `--failed`.  </p>
+<p>Подсказка: Служба `cron` должна быть указана как неактивная, а список ошибочных служб (если отсутствуют другие ошибки) — пуст.</p>
+<h2>Требования</h2>
+<ol>
+<li>Задача должна быть выполнена с применением команды `systemctl` для управления службами.</li>
+<li>Служба `cron` должна быть перезапущена с применением специфического подкомандного аргумента команды `systemctl`.</li>
+<li>После перезапуска необходимо использовать команду `systemctl status cron`, чтобы убедиться, что служба активна.</li>
+<li>Служба `cron` должна быть остановлена с использованием соответственного аргумента команды `systemctl`.</li>
+<li>После остановки службы необходимо проверить состояние всех завершённых с ошибкой служб, используя команду с аргументом `--failed`.</li>
+<li>Служба `cron` должна быть указана как неактивная после её остановки.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Работа с параметрами запроса</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Работа с параметрами запроса</h1>
+Напишите программу, которая запрашивает у пользователя userId, отправляет GET-запрос к API https://jsonplaceholder.typicode.com/posts с этим параметром и получает список всех постов указанного пользователя. Программа должна вывести заголовки (title) всех постов для введённого userId.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна запрашивать у пользователя input для получения значения параметра userId.</li>
+<li>Программа должна отправлять GET-запрос к API по адресу https://jsonplaceholder.typicode.com/posts с использованием параметра userId.</li>
+<li>Программа должна правильно обрабатывать JSON-ответ от API и извлекать информацию о постах.</li>
+<li>Программа должна корректно извлекать заголовки (title) всех постов из ответа на запрос для указанного userId.</li>
+<li>Программа должна выводить на экран заголовки (title) всех постов для введённого userId.</li>
+</ol>
+</body>
+</html>

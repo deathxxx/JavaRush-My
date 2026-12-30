@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Отчёт поездки</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Отчёт поездки</h1>
+<p>Представьте, что вы делаете консольный отчёт для такси‑сервиса: нужно посчитать стоимость по километражу, а ещё показать среднюю скорость поездки. Параллельно вы тренируетесь собирать строковый заголовок по частям — как будто он приходит из разных модулей.</p>
+<p>Создайте переменные типа <span class="code-text-orange">float64</span>:</p>
+<pre class="language-go line-numbers"><code>
+<span class="code-text-orange">distanceKm</span> = <span class="code-text-viola">12.5</span>
+<span class="code-text-orange">timeHours</span> = <span class="code-text-viola">0.5</span>
+<span class="code-text-orange">pricePerKm</span> = <span class="code-text-viola">30.0</span>
+</code></pre>
+<p>Затем вычислите:</p>
+<pre class="language-go line-numbers"><code>
+<span class="code-text-orange">total</span> = <span class="code-text-orange">distanceKm</span> <span class="code-text-red">*</span> <span class="code-text-orange">pricePerKm</span>
+<span class="code-text-orange">speed</span> = <span class="code-text-orange">distanceKm</span> <span class="code-text-red">/</span> <span class="code-text-orange">timeHours</span>
+</code></pre>
+<p>Также создайте строковую переменную <span class="code-text-orange">reportTitle</span>, собрав её из двух частей с помощью <span class="code-text-red">+=</span> так, чтобы получилась строка: <span class="code-text-green">Trip report</span></p>
+<p><strong>Программа должна вывести 3 строки:</strong></p>
+<pre><code>Trip report
+total=375
+speed=25
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Код должен быть в package main и содержать func main(), а также импортировать пакет fmt для вывода.</li>
+<li>В main должны быть созданы переменные distanceKm, timeHours, pricePerKm типа float64 со значениями 12.5, 0.5 и 30.0 соответственно (явно через var/тип или через := с дробными литералами).</li>
+<li>Переменная total должна вычисляться строго как distanceKm * pricePerKm, а переменная speed &amp;mdash; строго как distanceKm / timeHours.</li>
+<li>Должна быть строковая переменная reportTitle (тип string), которая формируется из двух частей с использованием операции += так, чтобы итоговое значение было ровно "Trip report" (нельзя задавать заголовок одной строковой константой).</li>
+</ol>
+</body>
+</html>

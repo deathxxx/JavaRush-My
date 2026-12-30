@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Печать диапазона</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Печать диапазона</h1>
+<p>
+Вы пишете консольный инструмент для проверки датчика: он выдаёт два целых числа <span class="code-text-orange">A</span> и <span class="code-text-orange">B</span>, и оператор просит <strong>“показать весь диапазон”</strong> — чтобы глазами увидеть, что границы корректные. Числа должны идти подряд, без пропусков.
+</p>
+<p>
+Программа читает <span class="code-text-orange">A</span> и <span class="code-text-orange">B</span> (гарантируется <span class="code-text-orange">A</span> <span class="code-text-red">&lt;=</span> <span class="code-text-orange">B</span>) и выводит все целые числа от <span class="code-text-orange">A</span> до <span class="code-text-orange">B</span> включительно в одну строку через пробел. После последнего числа должен быть перевод строки, а лишнего пробела в конце быть не должно.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать два целых числа A и B из stdin (допускается ввод через fmt.Scan), при этом можно полагаться на условие, что A &lt;= B.</li>
+<li>Программа должна вывести все целые числа от A до B включительно в одной строке, разделяя числа одним пробелом.</li>
+<li>Для перебора чисел программа должна использовать цикл for со счётчиком, который начинается с A и увеличивается до B включительно.</li>
+<li>Программа не должна печатать пробел после последнего числа и должна завершать вывод переводом строки; в выводе не должно быть никаких дополнительных слов или символов кроме чисел, пробелов между ними и финального &amp;#39;\n&amp;#39;.</li>
+<li>Если A равно B, программа должна вывести ровно одно число (A) и перевод строки.</li>
+</ol>
+</body>
+</html>

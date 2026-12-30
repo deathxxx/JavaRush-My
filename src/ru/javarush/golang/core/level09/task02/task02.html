@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>План комнаты</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>План комнаты</h1>
+<p>Вы помогаете друзьям быстро прикинуть ремонт: они измерили комнату рулеткой и хотят сразу увидеть площадь и периметр, чтобы понять, сколько нужно напольного покрытия и плинтусов.</p>
+<p>Данные приходят как <span class="code-text-neon">целые числа</span> (в условных единицах), и расчёты тоже должны быть <span class="code-text-neon">целочисленными</span>.</p>
+<p>Программа читает из <span class="code-text-orange">stdin</span> два целых числа: <span class="code-text-orange">roomWidth</span> и <span class="code-text-orange">roomHeight</span>. Выносите математику в две отдельные функции: одна считает <b>площадь</b>, другая — <b>периметр</b>. Затем печатаете отчёт в двух строках с фиксированными подписями.</p>
+<h2>Требования</h2>
+<ol>
+<li>В коде должны быть реализованы две функции с точными сигнатурами `rectArea(width, height int) int` и `rectPerimeter(width, height int) int`.</li>
+<li>Каждая из функций `rectArea` и `rectPerimeter` должна возвращать ровно одно значение типа `int` через `return`.</li>
+<li>Внутри `rectArea` и `rectPerimeter` не должно быть чтения из stdin и печати в stdout (никаких `fmt.Scan/Print*` в этих функциях).</li>
+<li>Функция `main` должна считать из stdin два целых числа (ширину и высоту) с помощью `fmt.Scan`.</li>
+<li>`main` должна напечатать ровно две строки без лишнего текста: первая строка в формате `area=&lt;значение&gt;`, вторая строка в формате `perimeter=&lt;значение&gt;`.</li>
+</ol>
+</body>
+</html>

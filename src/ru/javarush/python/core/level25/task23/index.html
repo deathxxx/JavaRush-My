@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Button</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            setTimeout(function() {
+                let button = document.createElement('button');
+                button.id = 'submit';
+                button.innerText = 'Submit';
+                document.body.appendChild(button);
+            }, 5000);
+        });
+    </script>
+</head>
+<body>
+    <h1>Button will appear after 5 seconds</h1>
+</body>
+</html>

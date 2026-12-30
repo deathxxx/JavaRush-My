@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Возраст из анкеты</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Возраст из анкеты</h1>
+<p>Вы получаете анкету пользователя, но возраст приходит строкой: кто-то вводит <span class="code-text-green">"21"</span>, а кто-то — <span class="code-text-green">"двадцать один"</span>. Вам нужно аккуратно попробовать распарсить число и в случае ошибки честно сообщить, что данные невалидны.</p>
+<p>Программа читает одну строку <span class="code-text-orange">ageStr</span> (одно “слово” без пробелов). Затем пытается преобразовать её в целое число через <span class="code-text-user">strconv.Atoi</span>, используя <span class="code-text-orange">if</span> с инициализатором вида: <span class="code-text-orange">if</span> <span class="code-text-orange">age</span>, <span class="code-text-orange">err</span> := ...; <span class="code-text-orange">err</span> != <span class="code-text-orange">nil</span> { ... } <span class="code-text-orange">else</span> { ... }</p>
+<p><strong>Правила вывода:</strong></p>
+<ul>
+<li>Если строка не преобразуется в число, вывести <span class="code-text-green">INVALID</span>.</li>
+<li>Если число получилось, но оно меньше <span class="code-text-neon">0</span>, вывести <span class="code-text-green">INVALID</span>.</li>
+<li>Иначе вывести категорию:<br/>
+<span class="code-text-green">FREE</span> (<span class="code-text-orange">age</span> <span class="code-text-red">&lt;</span> <span class="code-text-neon">7</span>), 
+    <span class="code-text-green">CHILD</span> (<span class="code-text-orange">age</span> <span class="code-text-red">&lt;</span> <span class="code-text-neon">18</span>), 
+    <span class="code-text-green">ADULT</span> (иначе).
+  </li>
+</ul>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать одну строку ageStr через fmt.Scan (одно слово без пробелов).</li>
+<li>Программа должна пытаться распарсить возраст с помощью конструкции вида: if age, err := strconv.Atoi(ageStr); err != nil { ... } else { ... }.</li>
+<li>Если парсинг завершился ошибкой (err != nil) или если распарсенное число age &lt; 0, программа должна вывести INVALID.</li>
+<li>Если данные валидны, программа должна определить категорию по возрасту в порядке сверху вниз: FREE при age &lt; 7, иначе CHILD при age &lt; 18, иначе ADULT, используя цепочку else if.</li>
+<li>Переменные age и err должны быть объявлены внутри if с инициализатором и не должны использоваться вне соответствующего блока if/else.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Сумма и лидер</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Сумма и лидер</h1>
+<p>Вы пишете утилиту для ведущего викторины: он вводит, сколько ответов пришло, а затем сами результаты, чтобы быстро увидеть общую сумму баллов и самый сильный результат.</p>
+<p>Программа должна считать из <span class="code-text-orange">stdin</span> целое число <span class="code-text-orange">n</span>, а затем прочитать <span class="code-text-orange">n</span> целых чисел. После этого выведите в одной строке два числа через пробел: сумму всех введённых чисел и максимальное из них. Если <span class="code-text-orange">n</span> равно <span class="code-text-neon">0</span>, выведите <span class="code-text-neon">0</span> <span class="code-text-neon">0</span>.</p>
+<p>Здесь важно, чтобы <strong>“накопители”</strong> жили дольше цикла: переменные <span class="code-text-orange">sum</span> и <span class="code-text-orange">max</span> должны быть объявлены снаружи, а переменная для текущего числа — внутри тела цикла.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin целое число n, затем (если n &gt; 0) считать ровно n целых чисел, используя fmt.Scan для всех операций ввода.</li>
+<li>Если n равно 0, программа должна вывести строку "0 0" (два числа через пробел и перевод строки) и не выполнять чтение последующих чисел.</li>
+<li>Программа должна объявить переменную sum до цикла и на каждой итерации увеличивать её через обычное присваивание (оператор =), добавляя очередное введённое число.</li>
+<li>Программа должна объявить переменную max до цикла и корректно инициализировать её без использования заведомо маленьких &amp;ldquo;магических&amp;rdquo; констант (например, через присваивание первому введённому числу при n &gt; 0), затем обновлять max при необходимости в цикле.</li>
+<li>Программа должна использовать цикл for с индексом/счётчиком от 0 до n-1, при этом переменная для текущего числа (например, x) должна объявляться внутри тела цикла через `var x int`.</li>
+</ol>
+</body>
+</html>

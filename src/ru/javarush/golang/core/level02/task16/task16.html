@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Зарплата и налог</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Зарплата и налог</h1>
+<p>Вы делаете консольный расчёт для бухгалтерского черновика. Три числа приходят как строки: <span class="code-text-orange">baseStr</span> (оклад), <span class="code-text-orange">bonusStr</span> (премия) и <span class="code-text-orange">taxRateStr</span> (ставка налога в процентах). Их нужно распарсить, посчитать общий доход, налог и “чистыми”, а параллельно — вывести, были ли ошибки парсинга по каждому полю.</p>
+<p>Программа должна прочитать три строки, распарсить их через <span class="code-text-user">strconv.Atoi</span> в <span class="code-text-orange">base</span>, <span class="code-text-orange">bonus</span>, <span class="code-text-orange">rate</span> и ошибки <span class="code-text-orange">errBase</span>, <span class="code-text-orange">errBonus</span>, <span class="code-text-orange">errRate</span>. Затем вычислить:</p>
+<pre class="language-go line-numbers"><code>
+income = base + bonus
+tax = income * rate / 100
+net = income - tax
+</code></pre>
+<p>и вывести четыре строки:</p>
+<pre><code>income=&lt;income&gt;
+tax=&lt;tax&gt;
+net=&lt;net&gt;
+errs=&lt;errBase&gt;|&lt;errBonus&gt;|&lt;errRate&gt;
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать ровно три значения типа string через fmt.Scan в переменные baseStr, bonusStr и taxRateStr (или эквивалентные по смыслу).</li>
+<li>Программа должна выполнить три отдельных вызова strconv.Atoi &amp;mdash; по одному для baseStr, bonusStr и taxRateStr &amp;mdash; сохранив результаты в base, bonus, rate и соответствующие ошибки errBase, errBonus, errRate.</li>
+<li>Программа должна вычислить income = base + bonus, tax = income * rate / 100 и net = income - tax, используя только int-арифметику; деление при вычислении tax должно быть целочисленным (оператор / без использования float-типов).</li>
+<li>Программа должна формировать строки для income, tax и net через strconv.Itoa и конкатенацию строк, без пробелов вокруг символа &amp;#39;=&amp;#39; (например, "income="+strconv.Itoa(income)).</li>
+</ol>
+</body>
+</html>

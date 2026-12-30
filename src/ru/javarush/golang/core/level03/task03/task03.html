@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Датчик температуры</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Датчик температуры</h1>
+<p>Вы настраиваете <span class="code-text-green">"умный термометр"</span> для лаборатории. Он получает температуру в целых градусах, а дальше система хочет сразу четыре простых булевых сигнала: холодно ли <span class="code-text-green">"ниже нуля"</span>, кипит ли <span class="code-text-green">"сотка и выше"</span>, и попадает ли значение в комфортные границы.</p>
+<p>Программа читает одно целое число <span class="code-text-orange">currentTemperature</span>. Далее она вычисляет четыре булевых значения:</p>
+<ul>
+<li><span class="code-text-orange">isFreezing</span> — <span class="code-text-orange">currentTemperature</span> меньше <span class="code-text-neon">0</span></li>
+<li><span class="code-text-orange">isBoiling</span> — <span class="code-text-orange">currentTemperature</span> больше или равно <span class="code-text-neon">100</span></li>
+<li><span class="code-text-orange">isComfortLow</span> — <span class="code-text-orange">currentTemperature</span> больше или равно <span class="code-text-neon">18</span></li>
+<li><span class="code-text-orange">isComfortHigh</span> — <span class="code-text-orange">currentTemperature</span> меньше или равно <span class="code-text-neon">26</span></li>
+</ul>
+<p>После этого программа выводит эти четыре значения на одной строке через пробел в указанном порядке.</p>
+<p>
+<strong>Ввод:</strong> одно целое число.<br/>
+<strong>Вывод:</strong> 4 булевых значения.
+</p>
+<p><b>Пример ввода:</b></p>
+<pre><code>20</code></pre>
+<p><b>Пример вывода:</b></p>
+<pre><code>false false true true</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать одно целое число `currentTemperature` с помощью `fmt.Scan`, при этом переменная `currentTemperature` должна иметь тип `int`.</li>
+<li>Программа должна вычислить четыре значения типа `bool` через операции сравнения и сохранить каждое в отдельную переменную: `isFreezing` (`currentTemperature &lt; 0`), `isBoiling` (`currentTemperature &gt;= 100`), `isComfortLow` (`currentTemperature &gt;= 18`), `isComfortHigh` (`currentTemperature &lt;= 26`).</li>
+<li>В решении не должны использоваться `if/else`, а также логические операторы `&amp;&amp;`, `||`, `!` &amp;mdash; только сравнения (`&lt;`, `&lt;=`, `&gt;=`, при необходимости `&gt;`).</li>
+<li>Программа должна вывести ровно 4 значения `true/false` в одной строке, разделяя их одним пробелом, строго в порядке: `isFreezing`, `isBoiling`, `isComfortLow`, `isComfortHigh`.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Автоматизированное взаимодействие с формами на динамической странице</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Автоматизированное взаимодействие с формами на динамической странице</h1>
+Создайте автоматизированный скрипт с использованием Selenium, который выполняет следующие действия на веб-странице:
+1. Открывает страницу, где содержится форма с динамически загружаемым полем.
+2. Дожидается загрузки поля с id &quot;dynamic_form_field&quot;.
+3. Заполняет поле текстом &quot;Автоматизированный ввод&quot;.
+4. Дожидается появления кнопки с id &quot;submit_button&quot; и нажимает на неё.
+5. Выводит на экран текст сообщения о успешной отправке формы, появившегося после нажатия кнопки.
+Скрипт должен обрабатывать все необходимые задержки и ожидания.
+<h2>Требования</h2>
+<ol>
+<li>Скрипт должен использовать библиотеку Selenium для автоматизации взаимодействия с веб-страницей.</li>
+<li>Скрипт должен правильно использовать методы ожидания (например, WebDriverWait) для обработки динамической загрузки элемента с id "dynamic_form_field" и кнопки с id "submit_button".</li>
+<li>Скрипт должен находить динамически загружаемое поле с id "dynamic_form_field" и заполнять его текстом "Автоматизированный ввод".</li>
+<li>Скрипт должен находить кнопку с id "submit_button" и выполнять нажатие, после загрузки этой кнопки.</li>
+<li>Скрипт должен уметь извлечь и вывести на экран текст сообщения о успешной отправке формы, который появляется после нажатия кнопки.</li>
+<li>Скрипт должен корректно обработать все необходимые задержки и ожидания для того, чтобы все динамические элементы загружались и становились доступными для взаимодействия.</li>
+</ol>
+</body>
+</html>

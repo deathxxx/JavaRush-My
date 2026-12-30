@@ -1,0 +1,23 @@
+# Создание сокет-сервера
+
+# Напишите программу, которая создает сокет-сервер, принимает входящие соединения от клиентов и отвечает им "Hello, client!".
+
+# Напишите тут ваш код
+
+
+#_____________________________
+import socket
+
+def start_server(host='127.0.0.1', port=65432):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind((host, port))
+        s.listen()
+        print(f"Server listening on {host}:{port}")
+        
+        while True:
+            conn, addr = s.accept()
+            with conn:
+                print(f"Connected by {addr}")
+                conn.sendall(b"Hello, client!")
+
+start_server()

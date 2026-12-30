@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Одна операция</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Одна операция</h1>
+<p>Вы делаете «карманный калькулятор» для админки: на вход приходит выражение из трёх токенов — два числа и оператор. Это должно работать безопасно: если пользователь ввёл не число, неизвестную операцию или попытался поделить на ноль — вы не падаете, а печатаете понятную ошибку и завершаетесь.</p>
+<p>Программа читает три токена через <span class="code-text-orange">fmt.Scan</span>: <span class="code-text-orange">aStr</span>, <span class="code-text-orange">operator</span>, <span class="code-text-orange">bStr</span>. Парсинг и вычисление разнесены по функциям: строгий парсер числа, безопасное деление и вычисление одной операции. При успехе выводите <span class="code-text-orange">result = &lt;число&gt;</span>, при любой ошибке — <span class="code-text-orange">error: &lt;текст ошибки&gt;</span> и сразу выходите.</p>
+<p>Поддерживаемые операторы: <span class="code-text-red">+</span>, <span class="code-text-red">-</span>, <span class="code-text-red">*</span>, <span class="code-text-red">/</span> (деление целочисленное). Отрицательные числа — корректный ввод. Тексты ошибок:</p>
+<ul>
+<li>токен не является целым числом — <span class="code-text-green">invalid integer</span>;</li>
+<li>оператор не из списка — <span class="code-text-green">unknown operator</span>;</li>
+<li>деление на ноль — <span class="code-text-green">division by zero</span>.</li>
+</ul>
+<p>Например, ввод <span class="code-text-orange">8 * 3</span> печатает <span class="code-text-orange">result = 24</span>, <span class="code-text-orange">-6 / 4</span> — <span class="code-text-orange">result = -1</span>, <span class="code-text-orange">x + 1</span> — <span class="code-text-orange">error: invalid integer</span>, <span class="code-text-orange">7 % 2</span> — <span class="code-text-orange">error: unknown operator</span>, <span class="code-text-orange">7 / 0</span> — <span class="code-text-orange">error: division by zero</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна быть в package main и импортировать ровно (как минимум) пакеты fmt, strconv и errors.</li>
+<li>В main программа должна прочитать ровно три значения через fmt.Scan в переменные aStr, op (operator) и bStr (в этом порядке), без использования чтения из stdin другими способами.</li>
+<li>Должна быть реализована функция parseIntStrict, которая принимает строку, парсит её в int через strconv и возвращает (value, nil) при успехе, либо (0, error) при любой ошибке парсинга.</li>
+<li>Должна быть реализована функция safeDivInt, которая выполняет целочисленное деление a/b и при b == 0 возвращает (0, errors.New("division by zero")), иначе возвращает (result, nil).</li>
+<li>Должна быть реализована функция calcOneOp с контрактом (value, error), которая выполняет одну операцию над числами a и b по оператору op; при неизвестном операторе она должна возвращать (0, error), а для деления должна использовать safeDivInt (а не делить напрямую).</li>
+<li>Каждая из функций parseIntStrict, safeDivInt и calcOneOp при любой ошибке должна возвращать zero value результата и не-nil error (ошибки не должны &amp;ldquo;прятаться&amp;rdquo; через bool/спец-значения).</li>
+<li>При успехе программа выводит строку result = &lt;число&gt;, при любой ошибке &amp;mdash; строку error: &lt;текст ошибки&gt; и сразу завершается. Тексты ошибок: invalid integer (токен не является целым числом), unknown operator (оператор не из +, -, *, /), division by zero (деление на ноль).</li>
+</ol>
+</body>
+</html>

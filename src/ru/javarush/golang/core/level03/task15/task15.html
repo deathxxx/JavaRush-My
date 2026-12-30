@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Скидка магазина</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Скидка магазина</h1>
+<p>Вы собираете финальную цену товара в онлайн-магазине. Пользователь вводит базовую цену, промокод и флаг <span class="code-text-green">"студент/не студент"</span>. <strong>Важно:</strong> любые странные данные (не тот промокод, цена <span class="code-text-neon">0</span>, флаг <span class="code-text-neon">2</span>) должны отсекаться сразу, чтобы расчёт скидок не пытался работать с мусором.</p>
+<p>Программа читает <span class="code-text-orange">price</span> (целое число), <span class="code-text-orange">promo</span> (строка) и <span class="code-text-orange">isStudent</span> (целое число <span class="code-text-neon">0</span> или <span class="code-text-neon">1</span>). <span class="code-text-orange">promo</span> может быть <span class="code-text-green">SAVE10</span>, <span class="code-text-green">SAVE20</span> или <span class="code-text-red">-</span> (минус означает “нет промокода”).</p>
+<p>Если <span class="code-text-orange">price</span> меньше или равен <span class="code-text-neon">0</span>, программа должна вывести <span class="code-text-green">invalid price</span> и завершить работу. Если <span class="code-text-orange">isStudent</span> не равен <span class="code-text-neon">0</span> и не равен <span class="code-text-neon">1</span>, программа должна вывести <span class="code-text-green">invalid student flag</span> и завершить работу. Если <span class="code-text-orange">promo</span> не равен <span class="code-text-green">SAVE10</span>, <span class="code-text-green">SAVE20</span> или <span class="code-text-red">-</span>, программа должна вывести <span class="code-text-green">invalid promo</span> и завершить работу.</p>
+<p>
+Скидка по промокоду: <span class="code-text-green">SAVE10</span> даёт <span class="code-text-neon">10</span>%, <span class="code-text-green">SAVE20</span> даёт <span class="code-text-neon">20</span>%, <span class="code-text-red">-</span> даёт <span class="code-text-neon">0</span>%. Если <span class="code-text-orange">isStudent</span> равен <span class="code-text-neon">1</span> и <span class="code-text-orange">promo</span> не <span class="code-text-green">SAVE20</span>, добавляется ещё <span class="code-text-neon">5</span>% скидки. Итоговая цена вычисляется целыми числами:
+</p>
+<pre><code>final = price - price*discount/100</code></pre>
+<p>Программа должна вывести <span class="code-text-orange">final</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin через fmt.Scan три значения: price (int), promo (string) и isStudent (int).</li>
+<li>Если price &lt;= 0 &amp;mdash; вывести ровно строку "invalid price" и завершить программу через return; если isStudent не 0 и не 1 &amp;mdash; вывести "invalid student flag" и завершить; если promo не "SAVE10", не "SAVE20" и не "-" &amp;mdash; вывести "invalid promo" и завершить.</li>
+<li>Программа должна вычислить discount (в процентах) без вложенной &amp;ldquo;пирамиды&amp;rdquo; if: базовая скидка зависит только от promo (SAVE10=10, SAVE20=20, "-"=0), затем при isStudent==1 и promo!="SAVE20" добавляется ещё 5%.</li>
+<li>Итоговая цена должна вычисляться как final = price - price*discount/100 с использованием int-арифметики (естественное округление вниз за счёт целочисленного деления).</li>
+</ol>
+</body>
+</html>

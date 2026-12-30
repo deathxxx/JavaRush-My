@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Добавление в группу и проверка прав доступа</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Добавление в группу и проверка прав доступа</h1>
+<p>1. Создайте новую группу с именем `testgroup` (используйте `sudo groupadd testgroup`).  </p>
+<p>2. Добавьте текущего пользователя в группу `testgroup` (используйте `sudo usermod -aG testgroup $(whoami)`).  </p>
+<p>3. Проверьте обновленный список групп для текущего пользователя с помощью команды `groups`.  </p>
+<p>4. Подтвердите принадлежность к новой группе, выполнив команду `id`.</p>
+<h2>Требования</h2>
+<ol>
+<li>Пользователь должен создать новую группу с именем `testgroup` с помощью команды `sudo groupadd testgroup`.</li>
+<li>Пользователь должен добавить текущего пользователя в группу `testgroup`, используя команду `sudo usermod -aG testgroup $(whoami)`.</li>
+<li>Пользователь должен выполнить команду `groups` для проверки обновленного списка групп для текущего пользователя.</li>
+<li>Пользователь должен выполнить команду `id` и убедиться, что новая группа `testgroup` включена в список групп для текущего пользователя.</li>
+<li>Для выполнения задач пользователь должен использовать команды с привилегиями `sudo`.</li>
+<li>В задаче необходимо применять команду `$(whoami)` для указания текущего пользователя.</li>
+<li>Пользователь должен убедиться, что группа `testgroup` отображается в выводе команд `groups` и `id`.</li>
+</ol>
+</body>
+</html>

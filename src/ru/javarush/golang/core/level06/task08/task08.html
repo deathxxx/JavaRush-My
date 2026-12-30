@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Статус задачи</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Статус задачи</h1>
+<p>Вы делаете простую консольную панель для трекера задач. Пользователь вводит: 
+<span class="code-text-orange">title</span> (одно слово), 
+<span class="code-text-orange">planned</span> (сколько дней планировали, <span class="code-text-orange">int</span>), 
+<span class="code-text-orange">spent</span> (сколько реально потратили часов или дней, <span class="code-text-orange">float64</span>) и 
+<span class="code-text-orange">done</span> (готово ли, <span class="code-text-orange">bool</span>).
+</p>
+<p>Дальше нужно вычислить:</p>
+<ul>
+<li><span class="code-text-orange">isBig</span>: <span class="code-text-orange">planned</span> <span class="code-text-red">&gt;=</span> <span class="code-text-neon">5</span></li>
+<li><span class="code-text-orange">isLong</span>: <span class="code-text-orange">spent</span> <span class="code-text-red">&gt;=</span> <span class="code-text-viola">3.0</span></li>
+<li><span class="code-text-orange">needsAttention</span>: <span class="code-text-red">(!</span><span class="code-text-orange">done</span><span class="code-text-red">)</span> <span class="code-text-red">&amp;&amp;</span> <span class="code-text-red">(</span><span class="code-text-orange">isBig</span> <span class="code-text-red">||</span> <span class="code-text-orange">isLong</span><span class="code-text-red">)</span></li>
+</ul>
+<p><strong>И вывести:</strong></p>
+<ol>
+<li>строку статуса: либо <span class="code-text-orange">&lt;title&gt;: DONE</span>, либо <span class="code-text-orange">&lt;title&gt;: IN PROGRESS</span></li>
+<li>строку <span class="code-text-orange">isBig=&lt;значение&gt;</span></li>
+<li>строку <span class="code-text-orange">needsAttention=&lt;значение&gt;</span></li>
+</ol>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin четыре значения в порядке: title (string, одно слово), planned (int), spent (float64), done (bool) с использованием чтения до пробела для title (fmt.Scan).</li>
+<li>Программа должна вычислить isBig типа bool как результат int-сравнения planned &gt;= 5.</li>
+<li>Программа должна вычислить isLong как результат float64-сравнения spent &gt;= 3.0 и использовать его только для расчёта needsAttention.</li>
+<li>Программа должна вычислить needsAttention типа bool по формуле (!done) &amp;&amp; (isBig || isLong), используя операции !, &amp;&amp;, || и круглые скобки.</li>
+<li>Программа должна сформировать строку статуса конкатенацией через + в формате либо "&lt;title&gt;: DONE", либо "&lt;title&gt;: IN PROGRESS" в зависимости от значения done.</li>
+</ol>
+</body>
+</html>

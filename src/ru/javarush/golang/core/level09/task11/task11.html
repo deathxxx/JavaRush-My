@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Тихий парсер</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Тихий парсер</h1>
+<p>Вы делаете предобработку пользовательского ввода: в одном поле человек может написать что угодно, но вы хотите попробовать интерпретировать это как целое число и получить <strong>«мягкий» ответ</strong> — получилось или нет — без печати изнутри функции.</p>
+<p>Программа читает одну строку-токен <span class="code-text-orange">rawText</span> и пытается распарсить её как <span class="code-text-orange">int</span>. Создайте функцию <span class="code-text-user">parseIntSafe(s string) (n int, ok bool)</span>: она возвращает <span class="code-text-orange">ok == true</span>, если парсинг успешен, и <span class="code-text-orange">ok == false</span> иначе. При <span class="code-text-orange">ok == false</span> значение <span class="code-text-orange">n</span> должно быть <span class="code-text-neon">0</span>. Внутри используйте <span class="code-text-user">strconv.Atoi</span>, а именованные результаты <span class="code-text-orange">n</span> и <span class="code-text-orange">ok</span> присваивайте через <span class="code-text-red">=</span> (не через <span class="code-text-red">:=</span>), чтобы случайно не создать новые переменные. В конце используйте <span class="code-text-orange">return</span> без значений.</p>
+<p><strong>Формат вывода:</strong></p>
+<ul>
+<li>если <span class="code-text-orange">ok == true</span>: <span class="code-text-green">ok: &lt;n&gt;</span></li>
+<li>если <span class="code-text-orange">ok == false</span>: <span class="code-text-green">error</span></li>
+</ul>
+<h2>Требования</h2>
+<ol>
+<li>В программе должна быть реализована функция parseIntSafe(s string) (n int, ok bool) с именованными результатами n и ok.</li>
+<li>Функция parseIntSafe должна пытаться распарсить входную строку s в int с помощью strconv.Atoi.</li>
+<li>Если парсинг успешен, функция должна вернуть ok=true и n равным распарсенному числу; если парсинг неуспешен, функция должна вернуть ok=false и n=0.</li>
+<li>Внутри parseIntSafe присваивание значениям n и ok должно выполняться через оператор = (без использования :=), чтобы не создавать новые переменные и не затенять именованные результаты.</li>
+<li>Завершение функции parseIntSafe должно выполняться оператором return без указания возвращаемых значений (используются текущие значения именованных результатов n и ok).</li>
+</ol>
+</body>
+</html>

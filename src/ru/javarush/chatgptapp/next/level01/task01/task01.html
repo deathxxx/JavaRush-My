@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hello World Page</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Hello World Page</h1>
+<p>Создайте страницу на <span class="code-text-orange">Next 16</span> + <span class="code-text-orange">React 19</span> по адресу <span class="code-text-green">"/"</span>, которая отображает заголовок <span class="code-text-green">“Hello, ChatGPT!”</span>.</p>
+<p>Под заголовком разместите кнопку <span class="code-text-green">“Change text”</span>. При нажатии текст меняется на <span class="code-text-green">“Hello, Next 16!”</span> и обратно при повторном клике.</p>
+<p>Текущее значение текста отображается на странице и обновляется синхронно.</p>
+<p><strong>Вся логика должна быть локальной и детерминированной</strong>, без <span class="code-text-orange">API</span>, без внешних библиотек, без <span class="code-text-orange">any</span> и небезопасных кастов.</p>
+<p>Состояние хранится в <span class="code-text-user">useState</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Нужно создать страницу Next 16, доступную по адресу `/` (корневой роут приложения), которая рендерится как стандартная страница Next (например, через `app/page.tsx` в App Router).</li>
+<li>Страница должна быть реализована как client component (т.к. требуется `useState`) и хранить состояние текста только в `useState`.</li>
+<li>При первом рендере на странице должен отображаться заголовок с текстом &amp;ldquo;Hello, ChatGPT!&amp;rdquo;.</li>
+<li>Под заголовком должна быть размещена кнопка с подписью &amp;ldquo;Change text&amp;rdquo;.</li>
+<li>По нажатию на кнопку значение текста должно переключаться с &amp;ldquo;Hello, ChatGPT!&amp;rdquo; на &amp;ldquo;Hello, Next 16!&amp;rdquo;, а при повторном нажатии &amp;mdash; обратно на &amp;ldquo;Hello, ChatGPT!&amp;rdquo; (и далее циклично).</li>
+<li>Текущее значение текста должно быть отображено на странице и обновляться синхронно при изменении состояния (без задержек, асинхронных промежуточных состояний и без необходимости перезагрузки страницы).</li>
+<li>Вся логика должна быть локальной и детерминированной: без API-вызовов, без `fetch`, без серверных действий, без зависимости от внешних данных, случайности или времени.</li>
+<li>Код должен быть написан на TypeScript без использования `any` и без небезопасных кастов (например, &amp;ldquo;продавливания&amp;rdquo; типов через сомнительные `as ...`), с корректной типизацией состояния и обработчика клика.</li>
+<li>Нельзя использовать сторонние библиотеки (UI-киты, стейт-менеджеры, утилиты и т.д.); только Next 16 + React 19 и стандартные возможности платформы.</li>
+</ol>
+</body>
+</html>

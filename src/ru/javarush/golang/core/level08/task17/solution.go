@@ -1,0 +1,67 @@
+// package main
+
+// import "fmt"
+
+// // Light — наш enum-тип для кода светофора.
+// type Light int
+
+// const (
+// 	LightRed Light = iota
+// 	LightYellow
+// 	LightGreen
+// )
+
+// // lightText превращает код в человекочитаемый текст.
+// func lightText(l Light) string {
+// 	// TODO: Реализуйте расшифровку кода светофора в текст.
+// 	// TODO: Функция должна возвращать ровно одну из строк: "red", "yellow", "green" или "unknown".
+// 	// TODO: В логике нельзя использовать числовые литералы 0/1/2 — сравнивайте только с LightRed/LightYellow/LightGreen.
+// 	return "unknown"
+// }
+
+// func main() {
+// 	var lightCode int
+// 	fmt.Scan(&lightCode)
+
+// 	// По условию: преобразование делаем в main.
+// 	fmt.Println(lightText(Light(lightCode)))
+// }
+
+
+// #_____________________________
+package main
+
+import "fmt"
+
+// Light — наш enum-тип для кода светофора.
+type Light int
+
+const (
+	// Важно: порядок red, yellow, green и значения 0,1,2 задаются iota.
+	LightRed Light = iota
+	LightYellow
+	LightGreen
+)
+
+// lightText превращает код в человекочитаемый текст.
+func lightText(l Light) string {
+	// Никаких "магических" чисел — сравниваем только с enum-константами.
+	switch l {
+	case LightRed:
+		return "red"
+	case LightYellow:
+		return "yellow"
+	case LightGreen:
+		return "green"
+	default:
+		return "unknown"
+	}
+}
+
+func main() {
+	var lightCode int
+	fmt.Scan(&lightCode)
+
+	// По условию: преобразование делаем в main.
+	fmt.Println(lightText(Light(lightCode)))
+}

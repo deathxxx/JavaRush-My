@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Страницы книг</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Страницы книг</h1>
+<p>Вы помогаете библиотекарю быстро собрать статистику за день. В отчёте есть две цифры: сколько страниц в первой книге и сколько во второй. Нужно мгновенно получить общий объём, чтобы понять, <strong>“на сколько страниц”</strong> сегодня пополнилась полка.</p>
+<p>Программа читает из стандартного ввода два целых числа: <span class="code-text-orange">pagesFirstBook</span> и <span class="code-text-orange">pagesSecondBook</span>. После чтения она должна вычислить <span class="code-text-orange">totalPages</span> и вывести одно целое число — сумму страниц.</p>
+<p>
+Ввод: два целых числа через пробел или перевод строки.<br/>
+Вывод: одно целое число (сумма), затем перевод строки.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна быть объявлена в пакете main и содержать функцию func main().</li>
+<li>Программа должна считать из стандартного ввода два целых числа (pagesFirstBook и pagesSecondBook) с помощью fmt.Scan (числа могут быть разделены пробелом или переводом строки).</li>
+<li>Программа должна вычислить сумму страниц и сохранить результат в отдельную переменную с понятным именем (например, totalPages).</li>
+<li>Программа должна вывести ровно одно целое число &amp;mdash; сумму (totalPages) &amp;mdash; без дополнительных слов, используя fmt.Println (с переводом строки).</li>
+<li>Код должен быть визуально разделён комментариями этапов: // read, // parse, // compute, // print; при этом комментарий // parse должен присутствовать, но на этапе parse не должно быть преобразований типов (ввод уже int).</li>
+</ol>
+</body>
+</html>

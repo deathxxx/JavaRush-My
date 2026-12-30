@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Контроль переполнения</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Контроль переполнения</h1>
+<p>
+Вы пишете <span class="code-text-green">"шлюз"</span> между системами: старая часть приложения принимает значения как <span class="code-text-orange">int8</span> (очень маленький диапазон), а новая часть присылает их как <span class="code-text-orange">int64</span>. Вам нельзя просто привести тип — иначе при выходе за диапазон получится мусор. Нужна явная проверка границ.
+</p>
+<p>
+Программа читает одно целое число <span class="code-text-orange">incomingValue</span> (тип <span class="code-text-orange">int64</span>). Если оно лежит в диапазоне <span class="code-text-orange">int8</span> от <span class="code-text-neon">-128</span> до <span class="code-text-neon">127</span> включительно, программа преобразует его в <span class="code-text-orange">int8</span> и выводит число. Если не помещается — печатает <span class="code-text-green">"OVERFLOW"</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать одно целое число через fmt.Scan в переменную incomingValue типа int64.</li>
+<li>Программа должна проверить, что incomingValue находится в диапазоне от -128 до 127 включительно, используя явно заданные числовые границы -128 и 127.</li>
+<li>Программа должна использовать конструкцию if/else для выбора между успешным преобразованием и обработкой переполнения.</li>
+<li>Преобразование incomingValue к типу int8 должно выполняться только в ветке, где значение прошло проверку диапазона.</li>
+</ol>
+</body>
+</html>

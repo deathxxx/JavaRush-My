@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Касса до нуля</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Касса до нуля</h1>
+<p>Представьте маленькую кассу на мероприятии: волонтёр вводит суммы операций по одной (пополнения и возвраты могут быть и отрицательными), а когда смена заканчивается — вводит <span class="code-text-neon">0</span> как команду “стоп”. Ноль не является операцией, он только завершает ввод.</p>
+<p>Программа читает <span class="code-text-neon">целые числа</span> по одному, накапливает сумму и останавливается, когда встречает <span class="code-text-neon">0</span>. После остановки выводит итоговую сумму одной строкой.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна читать из stdin целые числа по одному (разделённые пробелами и/или переводами строк) до тех пор, пока не встретит число 0.</li>
+<li>Чтение каждого следующего числа должно выполняться внутри бесконечного цикла вида for { ... }.</li>
+<li>После чтения очередного числа программа должна проверить условие x == 0 и при выполнении завершить цикл через break, при этом значение 0 не должно добавляться к накопленной сумме.</li>
+<li>Программа должна накапливать сумму всех введённых чисел (включая отрицательные, если они введены) в переменной типа int.</li>
+<li>После завершения ввода программа должна вывести итоговую сумму одним числом и переводом строки.</li>
+</ol>
+</body>
+</html>

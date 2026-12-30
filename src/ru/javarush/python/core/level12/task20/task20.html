@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Исключение несериализуемых полей</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Исключение несериализуемых полей</h1>
+Напишите класс, который содержит несериализуемые поля, такие как открытые файлы или базы данных,
+и реализуйте методы __getstate__() и __setstate__(),
+чтобы исключить эти поля при сериализации и восстановить их при десериализации.
+<h2>Требования</h2>
+<ol>
+<li>Создайте класс, который содержит поля, не подлежащие сериализации, такие как открытые файлы, подключения к базам данных или другие ресурсы.</li>
+<li>Реализуйте метод __getstate__(), который будет вызываться при сериализации объекта.Метод должен возвращать словарь (или другой контейнер), содержащий только те поля, которые могут быть сериализованы.</li>
+<li>Реализуйте метод __setstate__(), который будет вызываться при десериализации объекта. Метод должен принимать один аргумент &amp;mdash; словарь состояний, созданный методом __getstate__(). Восстановите состояние объекта, используя переданный словарь. Вновь откройте или инициализируйте несериализуемые ресурсы, которые были исключены в __getstate__().</li>
+<li>Напишите демонстрационный код, который создаёт экземпляр класса, сериализует и десериализует его, показывая, что несериализуемые поля корректно исключены и восстановлены.</li>
+</ol>
+</body>
+</html>

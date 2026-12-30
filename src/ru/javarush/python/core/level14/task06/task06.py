@@ -1,0 +1,23 @@
+# Метод sleep()
+
+# Напишите асинхронную функцию, которая принимает строку и задержку в секундах, затем выводит строку после указанной задержки.
+# Создайте две задачи, каждая из которых вызывает эту функцию с разными строками и задержками.
+# Запустите их одновременно, используя метод asyncio.run().
+
+# Напишите тут ваш код
+
+
+#_____________________________
+import asyncio
+
+async def delayed_print(text, delay):
+    await asyncio.sleep(delay)
+    print(text)
+
+async def main():
+    task1 = asyncio.create_task(delayed_print("Hello after 2 seconds", 2))
+    task2 = asyncio.create_task(delayed_print("Hello after 5 seconds", 5))
+    await task1
+    await task2
+
+asyncio.run(main())

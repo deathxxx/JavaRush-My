@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Честный максимум</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Честный максимум</h1>
+<p>Вы пишете <strong>“умный” монитор показаний</strong>: приходит количество измерений <span class="code-text-orange">N</span>, затем сами значения (они могут быть отрицательными, например температура зимой). Нужно вывести максимальное значение.</p>
+<p>Главная ловушка новичка — нельзя просто стартовать максимумом <span class="code-text-neon">0</span>, потому что при всех отрицательных числах ответ будет неверным. Поэтому используйте две переменные, объявленные через <span class="code-text-orange">var</span> без явной инициализации:</p>
+<ul>
+<li><span class="code-text-orange">max</span> (<span class="code-text-orange">int</span>) — текущее максимальное значение,</li>
+<li><span class="code-text-orange">hasMax</span> (<span class="code-text-orange">bool</span>) — показывает, был ли <span class="code-text-orange">max</span> уже установлен данными.</li>
+</ul>
+<p>Если <span class="code-text-orange">N</span> равно <span class="code-text-neon">0</span>, программа должна вывести <span class="code-text-neon">0</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна читать из stdin сначала N (тип int), затем N целых значений, используя только fmt.Scan.</li>
+<li>Если введённое N равно 0, программа должна вывести 0 одной строкой и не пытаться читать значения измерений.</li>
+<li>Программа должна объявить две переменные без явной инициализации: max типа int и hasMax типа bool, и использовать их zero values (0 и false) для построения логики.</li>
+<li>При N &gt; 0 программа должна корректно находить максимум даже если все измерения отрицательные (то есть нельзя полагаться на стартовое значение 0 как на максимум).</li>
+<li>Программа должна использовать цикл for, который выполняется ровно N раз, чтобы последовательно считать все N измерений и обновлять максимум.</li>
+</ol>
+</body>
+</html>

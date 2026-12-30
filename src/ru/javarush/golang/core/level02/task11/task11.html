@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Диагностика ввода</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Диагностика ввода</h1>
+<p>
+Вы пишете маленький <strong>“диагностический режим”</strong> для ввода: программа пытается считать число и затем слово (например, команду). Чтобы понять, почему ввод иногда ломается, вы хотите увидеть не только значения, но и то, что вернул <span class="code-text-orange">fmt.Scan</span>: сколько токенов он реально прочитал (<span class="code-text-orange">count</span>) и какая ошибка получилась (<span class="code-text-orange">err</span>).
+</p>
+<p>
+Программа должна прочитать из <span class="code-text-orange">stdin</span> целое число <span class="code-text-orange">x</span> и строку <span class="code-text-orange">s</span> одним вызовом <span class="code-text-orange">fmt.Scan</span>, сохранить <span class="code-text-orange">count</span> и <span class="code-text-orange">err</span>, а затем вывести 4 строки в точном формате: сначала <span class="code-text-orange">count</span>, потом <span class="code-text-orange">err</span>, потом <span class="code-text-orange">x</span>, потом <span class="code-text-orange">s</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать из stdin целое число x и строку s одним вызовом, используя ровно конструкцию `count, err := fmt.Scan(&amp;x, &amp;s)` и сохранив оба результата (count и err).</li>
+<li>Переменные `x` и `s` должны быть объявлены до вызова `Scan`, при этом `x` имеет тип `int`, а `s` имеет тип `string`.</li>
+<li>В `fmt.Scan` должны передаваться именно адреса переменных: `&amp;x` и `&amp;s` (не значения и не другие переменные).</li>
+<li>Программа должна вывести ровно 4 строки и строго в указанном порядке: сначала `count`, затем `err`, затем `x`, затем `s`, используя точные подписи `count:`, `err:`, `x:`, `s:` (каждая строка содержит соответствующую подпись и значение).</li>
+</ol>
+</body>
+</html>

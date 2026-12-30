@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Комбинированное использование `chmod`, `chown`, и `umask`</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Комбинированное использование `chmod`, `chown`, и `umask`</h1>
+<p>1. Установите маску `0022` с помощью команды `umask`.</p>
+<p>2. Создайте директорию с именем `task4_dir` и файл внутри нее с именем `task4.txt`.</p>
+<p>3. Установите для владельца файла `task4.txt` права на чтение и выполнение, для группы - только право на выполнение, для остальных - права на чтение.</p>
+<p>4. Смените владельца файла `task4.txt` на пользователя `root` и группу - на `sudo` (используйте команду `sudo`).</p>
+<p>5. Проверьте права доступа и владельца файла `task4.txt` с помощью команды `ls -l task4_dir/task4.txt`.</p>
+<h2>Требования</h2>
+<ol>
+<li>Необходимо установить маску `0022` с использованием команды `umask`.</li>
+<li>Требуется создать директорию `task4_dir` и файл `task4.txt` внутри этой директории.</li>
+<li>Файлу `task4.txt` необходимо назначить права доступа: - Владельцу - чтение и выполнение. - Группе - выполнение. - Остальным пользователям - чтение.</li>
+<li>Владельцем файла `task4.txt` должен стать пользователь `root`, а группа должна быть изменена на `sudo` (командой `sudo chown`).</li>
+<li>Необходимо проверить права доступа, владельца и группу файла `task4.txt` с использованием команды `ls -l task4_dir/task4.txt`.</li>
+</ol>
+</body>
+</html>

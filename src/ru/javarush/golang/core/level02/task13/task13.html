@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Следующий пропуск</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Следующий пропуск</h1>
+<p>Вы делаете маленькую консольную утилиту для системы пропусков: оператор вводит <span class="code-text-orange">id</span> как текст (потому что иногда в поле попадают лишние символы), а программа пытается превратить это в число и показать, какой будет следующий номер.</p>
+<p>Программа должна считать одну строку <span class="code-text-orange">idStr</span>, распарсить её через <span class="code-text-user">strconv.Atoi</span>, получить <span class="code-text-orange">id</span> и <span class="code-text-orange">err</span>, затем вычислить <span class="code-text-orange">nextID</span> <span class="code-text-red">=</span> <span class="code-text-orange">id</span> <span class="code-text-red">+</span> <span class="code-text-neon">1</span> и вывести три строки в точном формате:</p>
+<pre><code>id = &lt;число&gt;
+nextID = &lt;число&gt;
+err = &lt;ошибка или &lt;nil&gt;&gt;
+</code></pre>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать ровно одно значение типа string (idStr) через fmt.Scan.</li>
+<li>Программа должна вызвать strconv.Atoi(idStr) и сохранить результаты в переменные id и err.</li>
+<li>Программа должна вычислить nextID как id + 1 (без дополнительных проверок).</li>
+<li>Программа должна вывести ровно три строки с помощью fmt.Println в точном формате, включая пробелы вокруг знака равенства: "id = &lt;число&gt;", "nextID = &lt;число&gt;", "err = &lt;ошибка или &lt;nil&gt;&gt;".</li>
+</ol>
+</body>
+</html>

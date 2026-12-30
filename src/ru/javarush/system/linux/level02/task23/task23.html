@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Завершение процессов по шаблону</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Завершение процессов по шаблону</h1>
+<p>Запустите следующие процессы:</p>
+<pre class='language-bash line-numbers'><code>sleep 500 &amp;
+sleep 600 &amp;
+sleep 700 &amp;
+</code></pre>
+<p>Используя команду `pkill` и шаблон, завершите все процессы, содержащие слово `sleep` в имени. Проверьте, что процессы завершены с помощью команды `ps`.</p>
+<h2>Требования</h2>
+<ol>
+<li>Необходимо запустить три процесса с использованием команды `sleep` с разным временем (500, 600, 700) в фоне.</li>
+<li>Для завершения процессов нужно использовать команду `pkill` с указанием шаблона `sleep`.</li>
+<li>Команда `pkill` должна завершить все процессы, содержащие слово `sleep` в имени.</li>
+<li>После выполнения команды `pkill` необходимо использовать команду `ps` для проверки, что процессы с именем `sleep` больше не активны.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Анализ и применение cookies для доступа к защищенному контенту</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Анализ и применение cookies для доступа к защищенному контенту</h1>
+Откройте DevTools на сайте, который требует авторизацию и использует cookies для управления сессиями. Используя вкладку Application, найдите необходимые cookies для доступа к закрытому контенту. Затем напишите Python-скрипт, который использует requests и передает эти cookies в заголовках запроса для доступа к защищенной странице. Скрипт должен успешно извлечь и вывести на экран данные с защищенной страницы.
+<h2>Требования</h2>
+<ol>
+<li>Скрипт должен содержать cookies, которыми сайт управляет сессией и доступом к защищенному контенту: их имена студент находит во вкладке Application в DevTools после входа на сайт. Значения этих cookies принадлежат сессии конкретного пользователя и истекают вместе с ней, поэтому заготовки на месте значений допустимы: действующие значения из своей сессии подставляют при запуске.</li>
+<li>Скрипт должен использовать библиотеку requests для отправки HTTP-запросов к защищенной странице.</li>
+<li>Куки должны быть переданы в заголовках HTTP-запроса, чтобы предоставить серверу необходимую информацию для доступа к защищенному контенту.</li>
+<li>Скрипт должен запрашивать защищенную страницу с этими cookies и получать ее содержимое, когда cookies действуют, а отказ в доступе (например, перенаправление на страницу входа) распознавать и сообщать о нем, не выдавая страницу входа за данные защищенной страницы. Заготовки на месте значений cookies этому требованию не противоречат.</li>
+<li>Извлеченные с защищенной страницы данные должны быть выведены на экран.</li>
+</ol>
+</body>
+</html>

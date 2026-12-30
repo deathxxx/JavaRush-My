@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Деление без риска</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Деление без риска</h1>
+<p>
+Вы пишете консольный <span class="code-text-green">“мини-делитель”</span> для инженеров. Но входные данные приходят как две строки (например, из копипаста). Вам нужно строго и по шагам:
+</p>
+<ul>
+<li>убедиться, что вообще прочитали два значения,</li>
+<li>отдельно распарсить каждое,</li>
+<li>отдельно проверить деление на ноль,</li>
+<li>и только потом — делить.</li>
+</ul>
+<p>
+Программа читает из <span class="code-text-orange">stdin</span> два значения: <span class="code-text-orange">aStr</span> и <span class="code-text-orange">bStr</span> (две строки) одной операцией <span class="code-text-user">fmt.Scan</span>.
+</p>
+<p>
+Если <span class="code-text-user">fmt.Scan</span> не смог прочитать два значения (<span class="code-text-orange">err</span> <span class="code-text-red">!=</span> <span class="code-text-orange">nil</span>), программа должна вывести:<br/>
+<span class="code-text-green">ошибка ввода</span><br/>
+и завершиться.
+</p>
+<p>
+Затем программа должна преобразовать <span class="code-text-orange">aStr</span> и <span class="code-text-orange">bStr</span> в <span class="code-text-orange">int</span> через <span class="code-text-user">strconv.Atoi</span>, отдельно проверяя ошибки. Если <span class="code-text-orange">aStr</span> не парсится, вывод:<br/>
+<span class="code-text-green">ошибка первого числа</span><br/>
+Если <span class="code-text-orange">bStr</span> не парсится, вывод:<br/>
+<span class="code-text-green">ошибка второго числа</span><br/>
+В обоих случаях программа завершает выполнение.
+</p>
+<p>
+Если оба числа успешно получены, но <span class="code-text-orange">b</span> равно <span class="code-text-neon">0</span>, программа должна вывести:<br/>
+<span class="code-text-green">деление на ноль</span><br/>
+и завершиться.
+</p>
+<p>
+Иначе программа должна вывести целочисленный результат <span class="code-text-orange">a</span> <span class="code-text-red">/</span> <span class="code-text-orange">b</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать из stdin ровно два значения одной операцией fmt.Scan в переменные aStr и bStr (без дополнительных попыток ввода и без циклов).</li>
+<li>Сразу после fmt.Scan программа должна проверить err; если err != nil, вывести точное сообщение "ошибка ввода" и завершить выполнение.</li>
+<li>Программа должна преобразовать aStr в int через strconv.Atoi и сразу после вызова отдельно проверить err; при ошибке вывести "ошибка первого числа" и завершить выполнение.</li>
+<li>Программа должна преобразовать bStr в int через strconv.Atoi и сразу после вызова отдельно проверить err; при ошибке вывести "ошибка второго числа" и завершить выполнение.</li>
+<li>После успешного парсинга обоих чисел программа должна отдельно проверить условие b == 0 (не как ошибку Atoi); если b == 0, вывести "деление на ноль" и завершить выполнение.</li>
+</ol>
+</body>
+</html>

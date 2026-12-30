@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Эхо терминала</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Эхо терминала</h1>
+<p>Вы проверяете, “живой” ли ввод в вашей консольной программе: вводите число — и ожидаете увидеть его обратно без лишних комментариев. Это как тест микрофона: сказал <span class="code-text-green">"семь"</span> — услышал <span class="code-text-green">"семь"</span>.</p>
+<p>Программа должна прочитать из стандартного ввода одно целое число <span class="code-text-orange">n</span> и вывести ровно это же число одной строкой.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна быть в пакете main и содержать функцию func main() как точку входа.</li>
+<li>Программа должна импортировать только пакет fmt и не использовать другие пакеты.</li>
+<li>Переменная для ввода числа должна быть объявлена до вызова чтения, например: var n int.</li>
+<li>Программа должна прочитать из стандартного ввода ровно одно целое число n с помощью fmt.Scan, передав в Scan адрес переменной (&amp;n).</li>
+</ol>
+</body>
+</html>

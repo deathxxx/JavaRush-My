@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Чек и отладка</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Чек и отладка</h1>
+<p>Вы пишете консольный прототип кассы. Пользователь вводит товар <span class="code-text-orange">item</span> (одно слово), количество <span class="code-text-orange">qty</span> и цену <span class="code-text-orange">price</span> (оба целые). Программа должна посчитать сумму <span class="code-text-orange">sum = qty * price</span>, напечатать “чек”, а затем — отладочную строку, где видны типы всех переменных (чтобы убедиться, что нигде не “поплыл” тип).</p>
+<p><strong>Нужно вывести три строки:</strong></p>
+<ol>
+<li>Item=<span class="code-text-orange">&lt;item&gt;</span> Qty=<span class="code-text-orange">&lt;qty&gt;</span> Price=<span class="code-text-orange">&lt;price&gt;</span></li>
+<li>Sum=<span class="code-text-orange">&lt;sum&gt;</span></li>
+<li>DEBUG: itemType=<span class="code-text-orange">&lt;тип&gt;</span> qtyType=<span class="code-text-orange">&lt;тип&gt;</span> priceType=<span class="code-text-orange">&lt;тип&gt;</span> sumType=<span class="code-text-orange">&lt;тип&gt;</span></li>
+</ol>
+<p>В строках 1–2 используйте <span class="code-text-orange">%s</span> и <span class="code-text-orange">%d</span>. В строке <span class="code-text-orange">DEBUG</span> используйте <span class="code-text-orange">%T</span> и выводите именно типы переменных.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать из stdin три значения через fmt.Scan (или fmt.Fscan): item (одно слово), qty (целое), price (целое).</li>
+<li>Программа должна хранить item в переменной типа string, а qty, price и sum &amp;mdash; в переменных типа int.</li>
+<li>Программа должна вычислить sum как результат умножения qty * price.</li>
+<li>Программа должна вывести ровно три строки в указанном порядке, без пропусков и без дополнительных строк: строку с Item/Qty/Price, затем строку с Sum, затем строку DEBUG.</li>
+<li>Первая строка должна иметь вид `Item=&lt;item&gt; Qty=&lt;qty&gt; Price=&lt;price&gt;`, а вторая &amp;mdash; `Sum=&lt;sum&gt;`; для вывода значений в этих строках нужно использовать fmt.Printf с плейсхолдерами %s (для item) и %d (для целых).</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Скидка с округлением</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Скидка с округлением</h1>
+<p>Вы делаете расчёт скидки для карточки лояльности. Сначала программа считает цену после скидки “как получится” (сырое значение), а затем обязана округлить её до 2 знаков именно как новое значение, чтобы дальше в системе работало уже округлённое число, а не просто красивый вывод.</p>
+<p>Программа читает <span class="code-text-orange">originalPrice</span> (тип <span class="code-text-orange">float64</span>) и <span class="code-text-orange">discountPercent</span> (тип <span class="code-text-orange">int</span>). Считает <span class="code-text-orange">discount</span> = <span class="code-text-orange">originalPrice</span> <span class="code-text-red">*</span> <span class="code-text-orange">float64</span>(<span class="code-text-orange">discountPercent</span>) <span class="code-text-red">/</span> <span class="code-text-neon">100</span> и <span class="code-text-orange">afterDiscount</span> = <span class="code-text-orange">originalPrice</span> <span class="code-text-red">-</span> <span class="code-text-orange">discount</span>. Затем создаёт отдельную переменную <span class="code-text-orange">roundedPrice</span>, где выполняет математическое округление до 2 знаков через <span class="code-text-user">math.Round</span>(<span class="code-text-orange">afterDiscount</span><span class="code-text-red">*</span><span class="code-text-neon">100</span>) <span class="code-text-red">/</span> <span class="code-text-neon">100</span>. В конце печатает три строки: сырое значение, сырое округлённое значение, и то же округлённое значение “для пользователя” с <span class="code-text-green">"%.2f"</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin через fmt.Scan два значения: originalPrice типа float64 и discountPercent типа int.</li>
+<li>Программа должна вычислить discount по формуле discount = originalPrice * float64(discountPercent) / 100 и afterDiscount = originalPrice - discount.</li>
+<li>Программа должна создать отдельную переменную roundedPrice и выполнить округление afterDiscount до 2 знаков как новое числовое значение через math.Round(afterDiscount*100) / 100 с использованием пакета math и функции math.Round.</li>
+<li>Программа должна вывести ровно три строки через fmt.Printf: (1) afterDiscount в формате %.17f, (2) roundedPrice в формате %.17f, (3) roundedPrice в формате %.2f (пользовательский вид).</li>
+<li>Форматирование вывода через %.2f должно применяться только для отображения и не должно заменять вычисление roundedPrice (нельзя получать &amp;ldquo;округлённое значение&amp;rdquo; повторным форматированием afterDiscount вместо math.Round).</li>
+</ol>
+</body>
+</html>

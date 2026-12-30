@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Удаление и восстановление файла</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Удаление и восстановление файла</h1>
+<p>1. Создайте директорию с именем task4 в домашней директории.</p>
+<p>2. Перейдите в созданную директорию.</p>
+<p>3. Создайте текстовый файл с именем testfile.txt и добавьте в него текст &quot;Hello, Linux World!&quot;.</p>
+<p>4. Создайте поддиректорию с именем backup внутри директории task4.</p>
+<p>5. Скопируйте файл testfile.txt в поддиректорию backup и назовите его backup_testfile.txt.</p>
+<p>6. Удалите файл testfile.txt из текущей директории.</p>
+<p>7. Скопируйте файл backup_testfile.txt из поддиректории backup обратно в текущую директорию и назовите его снова testfile.txt.</p>
+<p>8. Используя команду cat, проверьте содержимое восстановленного файла testfile.txt. Ожидаемый вывод: &quot;Hello, Linux World!&quot;.</p>
+<h2>Требования</h2>
+<ol>
+<li>Скрипт должен использовать команду mkdir для создания директории task4 в домашней директории.</li>
+<li>Скрипт должен использовать команду cd для перехода в созданную директорию task4.</li>
+<li>Скрипт должен использовать команду touch для создания файла testfile.txt и добавить текст "Hello, Linux World!" с помощью echo или текстового редактора.</li>
+<li>Скрипт должен создать поддиректорию backup внутри директории task4 с помощью команды mkdir.</li>
+<li>Скрипт должен скопировать файл testfile.txt в директорию backup под именем backup_testfile.txt с помощью команды cp.</li>
+<li>Скрипт должен удалить файл testfile.txt из текущей директории с помощью команды rm.</li>
+<li>Скрипт должен скопировать файл backup_testfile.txt из директории backup обратно в task4 и назвать его testfile.txt с помощью команды cp.</li>
+<li>Скрипт должен использовать команду cat для проверки содержимого файла testfile.txt, которое должно соответствовать "Hello, Linux World!".</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Поиск маркера</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Поиск маркера</h1>
+<p>
+Вы обрабатываете поток событий: первым числом приходит <span class="code-text-green">“маркер”</span> <span class="code-text-orange">target</span>, а дальше — длинная лента значений до конца файла. Вам нужно найти, на какой позиции после маркера впервые встретилось значение, равное <span class="code-text-orange">target</span>. Как только нашли — дальше читать уже не нужно: вы и так знаете ответ.
+</p>
+<p>
+Программа читает одно целое число <span class="code-text-orange">targetValue</span>, а затем читает целые числа до конца ввода (пока чтение успешно). Нужно найти позицию первого числа, равного <span class="code-text-orange">targetValue</span>. Позиция считается среди чисел, которые идут после <span class="code-text-orange">targetValue</span>, начиная с <span class="code-text-neon">1</span>.
+</p>
+<p>
+Программа должна вывести одно целое число: позицию первого совпадения, если <span class="code-text-orange">targetValue</span> встретился, или <span class="code-text-neon">-1</span>, если совпадений нет или после <span class="code-text-orange">targetValue</span> не было ни одного числа. Чтение должно выполняться в цикле, который завершается при ошибке ввода (EOF): стандартный паттерн <span class="code-text-green">“читаем, пока читается”</span>, после чего цикл завершается через <span class="code-text-orange">break</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать первое целое число targetValue с помощью fmt.Scan до начала обработки остального ввода.</li>
+<li>После чтения targetValue программа должна читать последующие целые числа в бесконечном цикле for { ... }, на каждой итерации проверять результат fmt.Scan и завершать цикл через break при любой ошибке чтения (в т.ч. EOF).</li>
+<li>Программа должна вести счётчик позиции (начиная с 1 для первого числа после targetValue) и увеличивать его на 1 для каждого успешно прочитанного числа.</li>
+<li>При первом прочитанном числе, равном targetValue, программа должна зафиксировать ответ (позицию) и немедленно прекратить дальнейшее чтение ввода (ранний выход из цикла через break), используя шаблон поиска с флагом found (bool).</li>
+</ol>
+</body>
+</html>

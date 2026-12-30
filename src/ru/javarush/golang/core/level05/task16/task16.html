@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Копим до цели</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Копим до цели</h1>
+<p>Вы делаете мини-симуляцию накоплений: есть стартовый баланс, есть цель, и есть фиксированное пополнение каждый <span class="code-text-green">"месяц"</span>. Менеджер хочет понять, за сколько месяцев накопления достигнут цели, но при этом важно не допустить бесконечный цикл, если пополнение неправильное.</p>
+<p>Вводятся три целых числа: <span class="code-text-orange">startBalance</span>, <span class="code-text-orange">targetBalance</span> и <span class="code-text-orange">monthlyAdd</span>. Каждый месяц баланс увеличивается на <span class="code-text-orange">monthlyAdd</span>. Нужно вывести, через сколько месяцев баланс станет больше либо равен цели. Если старт уже подходит, выводится <span class="code-text-neon">0</span>. Если <span class="code-text-orange">startBalance</span> <span class="code-text-red">&lt;</span> <span class="code-text-orange">targetBalance</span> и при этом <span class="code-text-orange">monthlyAdd</span> <span class="code-text-red">&lt;=</span> <span class="code-text-neon">0</span>, цель недостижима — нужно вывести <span class="code-text-neon">-1</span>, обработав это до запуска цикла.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна считать из stdin три целых числа: startBalance, targetBalance и monthlyAdd.</li>
+<li>Если startBalance &lt; targetBalance и monthlyAdd &lt;= 0, программа должна вывести -1 и завершиться, не входя в цикл накопления.</li>
+<li>Если startBalance &gt;= targetBalance (включая startBalance == targetBalance и targetBalance меньше startBalance), программа должна вывести 0 без выполнения цикла.</li>
+<li>Если требуется накопление (startBalance &lt; targetBalance и monthlyAdd &gt; 0), программа должна использовать цикл вида for condition { ... }, где условие контролирует завершение (баланс &lt; цели).</li>
+<li>На каждой итерации цикла программа должна увеличивать баланс на monthlyAdd и увеличивать счётчик месяцев на 1, чтобы гарантировать приближение к выполнению условия завершения.</li>
+</ol>
+</body>
+</html>

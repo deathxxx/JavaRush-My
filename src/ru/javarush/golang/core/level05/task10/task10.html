@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Охота за o</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Охота за o</h1>
+<p>В игре у вас есть ник игрока (одно слово, ASCII), и дизайнер просит статистику: сколько раз в нике встречается буква <span class="code-text-orange">o</span> (строчная латинская). Нужна максимально простая проверка — без готовых функций подсчёта.</p>
+<p>Программа читает строку <span class="code-text-orange">playerName</span> и выводит одно число — сколько раз встречается символ <span class="code-text-orange">o</span>.</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна импортировать пакет fmt и прочитать одну строку playerName из stdin с помощью fmt.Scan.</li>
+<li>Строка playerName должна обходиться ровно одним циклом вида for _, v := range playerName, при этом индекс обязательно игнорируется через _.</li>
+<li>Внутри цикла программа должна сравнивать текущий символ с &amp;#39;o&amp;#39; (в одинарных кавычках) через условие v == &amp;#39;o&amp;#39;.</li>
+<li>Для подсчёта должен использоваться счётчик типа int, который увеличивается на 1 при каждом совпадении с &amp;#39;o&amp;#39;.</li>
+<li>После завершения цикла программа должна вывести только итоговое количество вхождений, без дополнительных слов, пояснений или форматирования.</li>
+</ol>
+</body>
+</html>

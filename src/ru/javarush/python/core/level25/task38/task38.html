@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Закрытие зависших процессов браузера</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Закрытие зависших процессов браузера</h1>
+Напишите программу, которая после использования Selenium закрывает все зависшие процессы браузера Chrome. Используйте модуль `psutil` для поиска и завершения всех процессов с именем &quot;chrome&quot;. Программа должна открывать страницу с помощью Selenium и затем закрывать все возможные зависшие процессы Chrome в системе.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна использовать библиотеку Selenium для открытия веб-страницы в браузере Chrome.</li>
+<li>Программа должна импортировать модуль psutil для работы с процессами в системе.</li>
+<li>Программа должна находить все процессы с именем "chrome" с помощью модуля psutil.</li>
+<li>Программа должна корректно завершать все найденные процессы браузера Chrome после выполнения задачи с Selenium.</li>
+</ol>
+</body>
+</html>

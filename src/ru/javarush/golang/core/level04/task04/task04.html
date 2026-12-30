@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Рамка интерфейса</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Рамка интерфейса</h1>
+<p>
+Вы рисуете в консоли <strong>“рамку” для текстового интерфейса</strong>: по краям должна быть крепкая граница из 
+<span class="code-text-red">#</span>, а внутри — пустота, обозначенная точками 
+<span class="code-text-red">.</span>. Такой шаблон часто используют для макетов, чтобы сразу увидеть размеры.
+</p>
+<p>
+Программа читает два целых числа 
+<span class="code-text-orange">frameWidth</span> и 
+<span class="code-text-orange">frameHeight</span> (ширина и высота) и выводит “пустой” прямоугольник размером 
+<span class="code-text-orange">frameHeight</span> строк на 
+<span class="code-text-orange">frameWidth</span> символов. Граница прямоугольника рисуется 
+<span class="code-text-red">#</span>, а внутренние клетки — 
+<span class="code-text-red">.</span>. Считайте, что 
+<span class="code-text-orange">frameWidth</span> <span class="code-text-red">&gt;=</span>
+<span class="code-text-neon">2</span> и 
+<span class="code-text-orange">frameHeight</span> <span class="code-text-red">&gt;=</span>
+<span class="code-text-neon">2</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать из stdin два целых числа `frameWidth` и `frameHeight` (ширина и высота прямоугольника).</li>
+<li>Программа должна использовать два вложенных цикла вида `for init; cond; post`: внешний цикл перебирает строки `row` от 0 до `frameHeight-1`, внутренний &amp;mdash; столбцы `col` от 0 до `frameWidth-1`.</li>
+<li>Для каждой позиции (`row`, `col`) программа должна выбирать символ через `if`: печатать `#`, если это первая или последняя строка (`row == 0` или `row == frameHeight-1`) либо первый или последний столбец (`col == 0` или `col == frameWidth-1`), иначе печатать `.`.</li>
+<li>Программа должна вывести ровно `frameHeight` строк, и в каждой строке &amp;mdash; ровно `frameWidth` символов без пробелов и дополнительных символов.</li>
+</ol>
+</body>
+</html>

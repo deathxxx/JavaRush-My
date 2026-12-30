@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Асинхронное программирование</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Асинхронное программирование</h1>
+Напишите асинхронную программу, которая выполняет 30 задач параллельно.
+Каждая задача должна ожидать 2 секунды и затем выводить своё сообщение "Task n done", где n - номер задачи.
+Используйте модуль asyncio.
+<h2>Требования</h2>
+<ol>
+<li>Программа должна включать асинхронную функцию, которая будет ожидать 2 секунды и затем выводить сообщение "Task n done", где n - номер задачи.</li>
+<li>Асинхронная функция должна использовать asyncio.sleep для ожидания в течение 2 секунд.</li>
+<li>Программа должна создавать и запускать 30 задач параллельно с использованием asyncio.gather или asyncio.create_task.</li>
+<li>Каждая задача должна выводить сообщение "Task n done", где n - номер задачи (начиная с 1 и до 30).</li>
+<li>Помимо прочего, программа должна использовать asyncio.run для запуска основного асинхронного процесса, который будет управлять созданием и выполнением 30 задач.</li>
+</ol>
+</body>
+</html>

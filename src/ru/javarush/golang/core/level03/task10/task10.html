@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Вход на концерт</title>
+<style>
+body { max-width: 860px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; line-height: 1.5; }
+pre { background: #f5f5f5; padding: 12px; overflow-x: auto; }
+.code { font-family: 'Consolas'; }
+code { font-family: 'Consolas'; }
+pre { font-family: 'Consolas'; }
+.text-orange { color: #ee6109; }
+.code-text-orange { color: #ee6109; font-family: 'Consolas'; }
+.text-user { color: #003cab; }
+.code-text-user { color: #003cab; font-family: 'Consolas'; }
+.text-green { color: #008000; }
+.code-text-green { color: #008000; font-family: 'Consolas'; }
+.text-neon { color: #00838a; }
+.code-text-neon { color: #00838a; font-family: 'Consolas'; }
+.text-red { color: #ff0000; }
+.code-text-red { color: #ff0000; font-family: 'Consolas'; }
+.text-yellow { color: #7d5a09; }
+.code-text-yellow { color: #7d5a09; font-family: 'Consolas'; }
+.text-gray { color: #8c939c; }
+.code-text-gray { color: #8c939c; font-family: 'Consolas'; }
+.text-viola { color: #5500ab; }
+.code-text-viola { color: #5500ab; font-family: 'Consolas'; }
+</style>
+</head>
+<body>
+<h1>Вход на концерт</h1>
+<p>На входе в концертный зал два независимых признака: у человека может быть билет, а может быть VIP-пропуск. Охране не нужны ваши рассуждения — ей нужен чёткий флаг “пускаем/не пускаем”.</p>
+<p>
+Программа читает две строки: <span class="code-text-orange">ticketStr</span> и <span class="code-text-orange">vipStr</span>. Каждая строка равна либо <span class="code-text-green">"yes"</span>, либо <span class="code-text-green">"no"</span>.
+</p>
+<p>
+Далее программа превращает их в булевы значения:<br/>
+<span class="code-text-orange">hasTicket</span> <span class="code-text-red">:=</span> <span class="code-text-orange">ticketStr</span> <span class="code-text-red">==</span> <span class="code-text-green">"yes"</span><br/>
+<span class="code-text-orange">isVIP</span> <span class="code-text-red">:=</span> <span class="code-text-orange">vipStr</span> <span class="code-text-red">==</span> <span class="code-text-green">"yes"</span>
+</p>
+<p>
+После этого вычисляет <span class="code-text-orange">canEnter</span> по правилу: вход разрешён, если есть билет <b>ИЛИ</b> есть VIP (<span class="code-text-red">||</span>). Если <span class="code-text-orange">canEnter</span> истинно — вывести <span class="code-text-green">ENTER</span>, иначе — <span class="code-text-green">DENY</span>.
+</p>
+<h2>Требования</h2>
+<ol>
+<li>Программа должна прочитать ровно две строки (ticketStr и vipStr) с использованием fmt.Scan.</li>
+<li>Программа должна вычислить hasTicket как (ticketStr == "yes") и isVIP как (vipStr == "yes").</li>
+<li>Программа должна вычислить canEnter с использованием оператора || по правилу: canEnter истинно, если hasTicket || isVIP.</li>
+<li>Программа должна вывести ровно одно слово: ENTER если canEnter == true, иначе DENY.</li>
+</ol>
+</body>
+</html>
